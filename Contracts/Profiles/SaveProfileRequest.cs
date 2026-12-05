@@ -1,0 +1,23 @@
+using sinahm.Contracts.Common;
+
+namespace sinahm.Contracts.Profiles;
+
+public sealed record SaveProfileRequest : OrderedRequest
+{
+    public string FirstName { get; init; } = string.Empty;
+    public string LastName { get; init; } = string.Empty;
+    public bool IsAvailable { get; init; }
+    public string? PhotoUrl { get; init; }
+    public IReadOnlyList<ProfileTranslationRequest> Translations { get; init; } = [];
+}
+
+public sealed record ProfileTranslationRequest : ITranslationRequest
+{
+    public string LangCode { get; init; } = string.Empty;
+    public string Title { get; init; } = string.Empty;
+    public string Description { get; init; } = string.Empty;
+    public string AboutMe { get; init; } = string.Empty;
+    public string Location { get; init; } = string.Empty;
+    public IReadOnlyList<string> Hobbies { get; init; } = [];
+    public string? ResumeUrl { get; init; }
+}

@@ -1,0 +1,11 @@
+using sinahm.Contracts.Common;
+
+namespace sinahm.Contracts.Languages;
+
+public sealed record SaveLanguageRequest : OrderedRequest
+{
+    public string Name { get; init; } = string.Empty;
+    /// <summary>A1, A2, B1, B2, C1, C2, Native.</summary>
+    public string Level { get; init; } = string.Empty;
+    public string? Certificate { get; init; }
+}
