@@ -1,11 +1,11 @@
-using sinahm.Application.Abstractions.Messaging;
-using sinahm.Application.Common.Writing;
-using sinahm.Contracts.SupportedLanguages;
-using sinahm.Domain.Interfaces;
-using sinahm.Domain.Interfaces.Repositories;
-using sinahm.Domain.Model.Entities;
+using SinaHM.Application.Abstractions.Messaging;
+using SinaHM.Application.Common.Writing;
+using SinaHM.Contracts.SupportedLanguages;
+using SinaHM.Domain.Entities;
+using SinaHM.Domain.Interfaces;
+using SinaHM.Domain.Interfaces.Repositories;
 
-namespace sinahm.Application.Features.SupportedLanguages.Commands;
+namespace SinaHM.Application.Features.SupportedLanguages.Commands;
 
 /// <summary>Creates a site language. Returns the new id.</summary>
 public sealed record CreateSupportedLanguageCommand(SaveSupportedLanguageRequest Request) : ICommand<int>;
@@ -19,9 +19,12 @@ internal sealed class CreateSupportedLanguageCommandHandler(
     public async Task<int> HandleAsync(CreateSupportedLanguageCommand command, CancellationToken cancellationToken = default)
     {
         var entity = new SupportedLanguage();
-        await writer.ApplyAsync(entity, command.Request, cancellationToken);
-        await repository.AddAsync(entity, cancellationToken);
-        await unitOfWork.SaveChangesAsync(cancellationToken);
+        await unitOfWork.ExecuteInTransactionAsync(async ct =>
+        {
+            await writer.ApplyAsync(entity, command.Request, ct);
+            await repository.AddAsync(entity, ct);
+            await unitOfWork.SaveChangesAsync(ct);
+        }, cancellationToken);
         return entity.Id;
     }
 }

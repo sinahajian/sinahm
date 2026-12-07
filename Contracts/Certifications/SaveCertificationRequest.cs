@@ -1,8 +1,8 @@
-using sinahm.Contracts.Common;
+using SinaHM.Contracts.Common;
 
-namespace sinahm.Contracts.Certifications;
+namespace SinaHM.Contracts.Certifications;
 
-public sealed record SaveCertificationRequest : OrderedRequest
+public sealed record SaveCertificationRequest : SortableRequest
 {
     public string Institute { get; init; } = string.Empty;
     public string? Level { get; init; }

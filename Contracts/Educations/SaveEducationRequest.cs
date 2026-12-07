@@ -1,8 +1,8 @@
-using sinahm.Contracts.Common;
+using SinaHM.Contracts.Common;
 
-namespace sinahm.Contracts.Educations;
+namespace SinaHM.Contracts.Educations;
 
-public sealed record SaveEducationRequest : OrderedRequest
+public sealed record SaveEducationRequest : SortableRequest
 {
     /// <summary>Year, e.g. 2019.</summary>
     public int StartDate { get; init; }

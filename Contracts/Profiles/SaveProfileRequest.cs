@@ -1,8 +1,8 @@
-using sinahm.Contracts.Common;
+using SinaHM.Contracts.Common;
 
-namespace sinahm.Contracts.Profiles;
+namespace SinaHM.Contracts.Profiles;
 
-public sealed record SaveProfileRequest : OrderedRequest
+public sealed record SaveProfileRequest : SortableRequest
 {
     public string FirstName { get; init; } = string.Empty;
     public string LastName { get; init; } = string.Empty;

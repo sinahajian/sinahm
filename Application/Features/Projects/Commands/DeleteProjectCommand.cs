@@ -1,10 +1,10 @@
-using sinahm.Application.Abstractions.Messaging;
-using sinahm.Application.Common.Exceptions;
-using sinahm.Domain.Interfaces;
-using sinahm.Domain.Interfaces.Repositories;
-using sinahm.Domain.Model.Entities;
+using SinaHM.Application.Abstractions.Messaging;
+using SinaHM.Application.Common.Exceptions;
+using SinaHM.Domain.Entities;
+using SinaHM.Domain.Interfaces;
+using SinaHM.Domain.Interfaces.Repositories;
 
-namespace sinahm.Application.Features.Projects.Commands;
+namespace SinaHM.Application.Features.Projects.Commands;
 
 /// <summary>Deletes a project.</summary>
 public sealed record DeleteProjectCommand(int Id) : ICommand;

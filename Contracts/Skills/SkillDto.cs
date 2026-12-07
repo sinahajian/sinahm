@@ -1,4 +1,4 @@
-namespace sinahm.Contracts.Skills;
+namespace SinaHM.Contracts.Skills;
 
 /// <summary>Skill tree node (e.g. Backend → C#, EF Core).</summary>
 public sealed record SkillDto

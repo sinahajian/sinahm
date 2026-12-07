@@ -1,11 +1,11 @@
-using sinahm.Application.Common.Validation;
-using sinahm.Application.Common.Writing;
-using sinahm.Contracts.Projects;
-using sinahm.Domain.Interfaces.Repositories;
-using sinahm.Domain.Model.Entities;
-using sinahm.Domain.Model.Enums;
+using SinaHM.Application.Common.Validation;
+using SinaHM.Application.Common.Writing;
+using SinaHM.Contracts.Projects;
+using SinaHM.Domain.Entities;
+using SinaHM.Domain.Enums;
+using SinaHM.Domain.Interfaces.Repositories;
 
-namespace sinahm.Application.Features.Projects.Commands;
+namespace SinaHM.Application.Features.Projects.Commands;
 
 internal sealed class ProjectWriter(TranslationService translations, ISkillRepository skills) : IEntityWriter<Project, SaveProjectRequest>
 {

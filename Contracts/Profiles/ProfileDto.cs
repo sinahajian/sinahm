@@ -1,4 +1,4 @@
-namespace sinahm.Contracts.Profiles;
+namespace SinaHM.Contracts.Profiles;
 
 public sealed record ProfileDto
 {

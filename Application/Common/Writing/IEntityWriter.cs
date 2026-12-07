@@ -1,4 +1,4 @@
-namespace sinahm.Application.Common.Writing;
+namespace SinaHM.Application.Common.Writing;
 
 /// <summary>
 /// Validates a save request and copies it onto an entity. Shared by the Create and

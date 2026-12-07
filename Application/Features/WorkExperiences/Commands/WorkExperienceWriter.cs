@@ -1,10 +1,10 @@
-using sinahm.Application.Common.Validation;
-using sinahm.Application.Common.Writing;
-using sinahm.Contracts.WorkExperiences;
-using sinahm.Domain.Interfaces.Repositories;
-using sinahm.Domain.Model.Entities;
+using SinaHM.Application.Common.Validation;
+using SinaHM.Application.Common.Writing;
+using SinaHM.Contracts.WorkExperiences;
+using SinaHM.Domain.Entities;
+using SinaHM.Domain.Interfaces.Repositories;
 
-namespace sinahm.Application.Features.WorkExperiences.Commands;
+namespace SinaHM.Application.Features.WorkExperiences.Commands;
 
 internal sealed class WorkExperienceWriter(TranslationService translations, ISkillRepository skills)
     : IEntityWriter<WorkExperience, SaveWorkExperienceRequest>

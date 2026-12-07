@@ -1,11 +1,11 @@
-using sinahm.Application.Abstractions.Messaging;
-using sinahm.Application.Common.Writing;
-using sinahm.Contracts.Profiles;
-using sinahm.Domain.Interfaces;
-using sinahm.Domain.Interfaces.Repositories;
-using sinahm.Domain.Model.Entities;
+using SinaHM.Application.Abstractions.Messaging;
+using SinaHM.Application.Common.Writing;
+using SinaHM.Contracts.Profiles;
+using SinaHM.Domain.Entities;
+using SinaHM.Domain.Interfaces;
+using SinaHM.Domain.Interfaces.Repositories;
 
-namespace sinahm.Application.Features.Profiles.Commands;
+namespace SinaHM.Application.Features.Profiles.Commands;
 
 /// <summary>Creates a profile. Returns the new id.</summary>
 public sealed record CreateProfileCommand(SaveProfileRequest Request) : ICommand<int>;

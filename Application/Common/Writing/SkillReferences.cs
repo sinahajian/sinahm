@@ -1,8 +1,8 @@
-using sinahm.Application.Common.Validation;
-using sinahm.Domain.Interfaces.Repositories;
-using sinahm.Domain.Model.Entities;
+using SinaHM.Application.Common.Validation;
+using SinaHM.Domain.Entities;
+using SinaHM.Domain.Interfaces.Repositories;
 
-namespace sinahm.Application.Common.Writing;
+namespace SinaHM.Application.Common.Writing;
 
 internal static class SkillReferences
 {

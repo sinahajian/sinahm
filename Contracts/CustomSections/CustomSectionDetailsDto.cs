@@ -1,4 +1,4 @@
-namespace sinahm.Contracts.CustomSections;
+namespace SinaHM.Contracts.CustomSections;
 
 public sealed record CustomSectionDetailsDto
 {

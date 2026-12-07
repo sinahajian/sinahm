@@ -1,9 +1,9 @@
-using sinahm.Application.Abstractions.Messaging;
-using sinahm.Application.Mappings;
-using sinahm.Contracts.WorkExperiences;
-using sinahm.Domain.Interfaces.Repositories;
+using SinaHM.Application.Abstractions.Messaging;
+using SinaHM.Application.Mappings;
+using SinaHM.Contracts.WorkExperiences;
+using SinaHM.Domain.Interfaces.Repositories;
 
-namespace sinahm.Application.Features.WorkExperiences.Queries;
+namespace SinaHM.Application.Features.WorkExperiences.Queries;
 
 public sealed record GetWorkExperienceQuery(string LangCode) : IQuery<IReadOnlyList<WorkExperienceDto>>;
 

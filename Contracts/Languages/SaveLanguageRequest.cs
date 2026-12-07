@@ -1,8 +1,8 @@
-using sinahm.Contracts.Common;
+using SinaHM.Contracts.Common;
 
-namespace sinahm.Contracts.Languages;
+namespace SinaHM.Contracts.Languages;
 
-public sealed record SaveLanguageRequest : OrderedRequest
+public sealed record SaveLanguageRequest : SortableRequest
 {
     public string Name { get; init; } = string.Empty;
     /// <summary>A1, A2, B1, B2, C1, C2, Native.</summary>

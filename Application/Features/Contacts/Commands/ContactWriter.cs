@@ -1,10 +1,10 @@
-using sinahm.Application.Common.Validation;
-using sinahm.Application.Common.Writing;
-using sinahm.Contracts.Contacts;
-using sinahm.Domain.Model.Entities;
-using sinahm.Domain.Model.Enums;
+using SinaHM.Application.Common.Validation;
+using SinaHM.Application.Common.Writing;
+using SinaHM.Contracts.Contacts;
+using SinaHM.Domain.Entities;
+using SinaHM.Domain.Enums;
 
-namespace sinahm.Application.Features.Contacts.Commands;
+namespace SinaHM.Application.Features.Contacts.Commands;
 
 internal sealed class ContactWriter : IEntityWriter<Contact, SaveContactRequest>
 {

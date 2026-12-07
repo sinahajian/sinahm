@@ -1,4 +1,4 @@
-namespace sinahm.Application.Abstractions.Messaging;
+namespace SinaHM.Application.Abstractions.Messaging;
 
 /// <summary>A request that changes data and returns nothing.</summary>
 public interface ICommand

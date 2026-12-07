@@ -1,11 +1,11 @@
-using sinahm.Application.Abstractions.Messaging;
-using sinahm.Application.Common.Writing;
-using sinahm.Contracts.Educations;
-using sinahm.Domain.Interfaces;
-using sinahm.Domain.Interfaces.Repositories;
-using sinahm.Domain.Model.Entities;
+using SinaHM.Application.Abstractions.Messaging;
+using SinaHM.Application.Common.Writing;
+using SinaHM.Contracts.Educations;
+using SinaHM.Domain.Entities;
+using SinaHM.Domain.Interfaces;
+using SinaHM.Domain.Interfaces.Repositories;
 
-namespace sinahm.Application.Features.Educations.Commands;
+namespace SinaHM.Application.Features.Educations.Commands;
 
 /// <summary>Creates a education entry. Returns the new id.</summary>
 public sealed record CreateEducationCommand(SaveEducationRequest Request) : ICommand<int>;

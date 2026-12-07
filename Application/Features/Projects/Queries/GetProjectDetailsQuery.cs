@@ -1,9 +1,9 @@
-using sinahm.Application.Abstractions.Messaging;
-using sinahm.Application.Mappings;
-using sinahm.Contracts.Projects;
-using sinahm.Domain.Interfaces.Repositories;
+using SinaHM.Application.Abstractions.Messaging;
+using SinaHM.Application.Mappings;
+using SinaHM.Contracts.Projects;
+using SinaHM.Domain.Interfaces.Repositories;
 
-namespace sinahm.Application.Features.Projects.Queries;
+namespace SinaHM.Application.Features.Projects.Queries;
 
 /// <summary>One visible project with its skills. Null if not found or hidden.</summary>
 public sealed record GetProjectDetailsQuery(int Id, string LangCode) : IQuery<ProjectDetailsDto?>;

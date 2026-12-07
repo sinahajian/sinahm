@@ -1,9 +1,5 @@
-using sinahm.Domain.Model.Entities;
-using sinahm.Domain.Model.Enums;
+using SinaHM.Domain.Entities;
 
-namespace sinahm.Domain.Interfaces.Repositories;
+namespace SinaHM.Domain.Interfaces.Repositories;
 
-public interface IResearchRepository : ITranslatableRepository<Research>
-{
-    Task<IReadOnlyList<Research>> GetByStatusAsync(ResearchStatus status, string langCode, CancellationToken cancellationToken = default);
-}
+public interface IResearchRepository : ITranslatableRepository<Research>;

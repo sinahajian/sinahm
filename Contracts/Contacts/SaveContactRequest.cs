@@ -1,8 +1,8 @@
-using sinahm.Contracts.Common;
+using SinaHM.Contracts.Common;
 
-namespace sinahm.Contracts.Contacts;
+namespace SinaHM.Contracts.Contacts;
 
-public sealed record SaveContactRequest : OrderedRequest
+public sealed record SaveContactRequest : SortableRequest
 {
     /// <summary>Email, Phone, LinkedIn, GitHub, Instagram, Website, Other.</summary>
     public string Type { get; init; } = string.Empty;

@@ -1,11 +1,11 @@
-using sinahm.Application.Abstractions.Messaging;
-using sinahm.Application.Common.Writing;
-using sinahm.Contracts.Certifications;
-using sinahm.Domain.Interfaces;
-using sinahm.Domain.Interfaces.Repositories;
-using sinahm.Domain.Model.Entities;
+using SinaHM.Application.Abstractions.Messaging;
+using SinaHM.Application.Common.Writing;
+using SinaHM.Contracts.Certifications;
+using SinaHM.Domain.Entities;
+using SinaHM.Domain.Interfaces;
+using SinaHM.Domain.Interfaces.Repositories;
 
-namespace sinahm.Application.Features.Certifications.Commands;
+namespace SinaHM.Application.Features.Certifications.Commands;
 
 /// <summary>Creates a certification. Returns the new id.</summary>
 public sealed record CreateCertificationCommand(SaveCertificationRequest Request) : ICommand<int>;

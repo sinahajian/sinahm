@@ -1,9 +1,9 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using sinahm.Application.Abstractions.Messaging;
-using sinahm.Application.Common.Writing;
+using SinaHM.Application.Abstractions.Messaging;
+using SinaHM.Application.Common.Writing;
 
-namespace sinahm.Application;
+namespace SinaHM.Application;
 
 public static class DependencyInjection
 {

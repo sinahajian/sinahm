@@ -1,0 +1,12 @@
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+**/.vs/
+**/.vscode/
+**/.idea/
+**/*.user
+.git/
+.env
+SinaHM.Web/.env*
+!SinaHM.Web/.env.example

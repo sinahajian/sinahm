@@ -1,9 +1,9 @@
-using sinahm.Application.Abstractions.Messaging;
-using sinahm.Application.Mappings;
-using sinahm.Contracts.Contacts;
-using sinahm.Domain.Interfaces.Repositories;
+using SinaHM.Application.Abstractions.Messaging;
+using SinaHM.Application.Mappings;
+using SinaHM.Contracts.Contacts;
+using SinaHM.Domain.Interfaces.Repositories;
 
-namespace sinahm.Application.Features.Contacts.Queries;
+namespace SinaHM.Application.Features.Contacts.Queries;
 
 public sealed record GetContactQuery : IQuery<IReadOnlyList<ContactDto>>;
 

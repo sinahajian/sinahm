@@ -1,4 +1,4 @@
-namespace sinahm.Contracts.SupportedLanguages;
+namespace SinaHM.Contracts.SupportedLanguages;
 
 /// <summary>A UI language the site can be shown in (for the language switcher).</summary>
 public sealed record SupportedLanguageDto

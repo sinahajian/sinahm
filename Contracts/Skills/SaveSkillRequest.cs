@@ -1,8 +1,8 @@
-using sinahm.Contracts.Common;
+using SinaHM.Contracts.Common;
 
-namespace sinahm.Contracts.Skills;
+namespace SinaHM.Contracts.Skills;
 
-public sealed record SaveSkillRequest : OrderedRequest
+public sealed record SaveSkillRequest : SortableRequest
 {
     public int? ParentId { get; init; }
     /// <summary>Beginner, Elementary, Intermediate, Advanced, Expert – or null.</summary>

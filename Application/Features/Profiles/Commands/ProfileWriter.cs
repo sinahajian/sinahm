@@ -1,9 +1,9 @@
-using sinahm.Application.Common.Validation;
-using sinahm.Application.Common.Writing;
-using sinahm.Contracts.Profiles;
-using sinahm.Domain.Model.Entities;
+using SinaHM.Application.Common.Validation;
+using SinaHM.Application.Common.Writing;
+using SinaHM.Contracts.Profiles;
+using SinaHM.Domain.Entities;
 
-namespace sinahm.Application.Features.Profiles.Commands;
+namespace SinaHM.Application.Features.Profiles.Commands;
 
 internal sealed class ProfileWriter(TranslationService translations) : IEntityWriter<Profile, SaveProfileRequest>
 {

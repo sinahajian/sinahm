@@ -1,0 +1,18 @@
+@import 'tailwindcss';
+@import './base.css';
+@import './navigation.css';
+@import './hero.css';
+@import './shared.css';
+@import './projects.css';
+@import './skills.css';
+@import './architecture.css';
+@import './resume.css';
+@import './resume-page.css';
+@import './contact.css';
+@import './pages.css';
+@import './responsive.css';
+
+@theme {
+  --font-sans: 'Inter Variable', 'Vazirmatn', system-ui, sans-serif;
+  --color-accent: #a6c5ff;
+}

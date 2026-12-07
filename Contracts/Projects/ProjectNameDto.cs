@@ -1,4 +1,6 @@
-namespace sinahm.Contracts.Projects;
+using SinaHM.Contracts.Common;
+
+namespace SinaHM.Contracts.Projects;
 
 /// <summary>Project list / card item.</summary>
 public sealed record ProjectNameDto
@@ -10,4 +12,8 @@ public sealed record ProjectNameDto
     public required string Type { get; init; }
     public required string Status { get; init; }
     public bool IsFeatured { get; init; }
+    public string? GitHubUrl { get; init; }
+    public string? DemoUrl { get; init; }
+    public required IReadOnlyList<SkillSummaryDto> TechnologySkills { get; init; }
+    public required IReadOnlyList<SkillSummaryDto> ArchitectureSkills { get; init; }
 }

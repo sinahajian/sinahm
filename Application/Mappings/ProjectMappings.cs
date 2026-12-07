@@ -1,8 +1,8 @@
-using sinahm.Contracts.Projects;
-using sinahm.Domain.Model.Common;
-using sinahm.Domain.Model.Entities;
+using SinaHM.Contracts.Projects;
+using SinaHM.Domain.Common;
+using SinaHM.Domain.Entities;
 
-namespace sinahm.Application.Mappings;
+namespace SinaHM.Application.Mappings;
 
 internal static class ProjectMappings
 {
@@ -18,6 +18,10 @@ internal static class ProjectMappings
             Type = project.Type.ToString(),
             Status = project.Status.ToString(),
             IsFeatured = project.IsFeatured,
+            GitHubUrl = project.GitHubUrl,
+            DemoUrl = project.DemoUrl,
+            TechnologySkills = project.TechnologySkills.ToSkillSummaryDtos(langCode),
+            ArchitectureSkills = project.ArchitectureSkills.ToSkillSummaryDtos(langCode),
         };
     }
 

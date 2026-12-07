@@ -1,11 +1,11 @@
-using sinahm.Application.Abstractions.Messaging;
-using sinahm.Application.Common.Writing;
-using sinahm.Contracts.CustomSections;
-using sinahm.Domain.Interfaces;
-using sinahm.Domain.Interfaces.Repositories;
-using sinahm.Domain.Model.Entities;
+using SinaHM.Application.Abstractions.Messaging;
+using SinaHM.Application.Common.Writing;
+using SinaHM.Contracts.CustomSections;
+using SinaHM.Domain.Entities;
+using SinaHM.Domain.Interfaces;
+using SinaHM.Domain.Interfaces.Repositories;
 
-namespace sinahm.Application.Features.CustomSections.Commands;
+namespace SinaHM.Application.Features.CustomSections.Commands;
 
 /// <summary>Creates a custom section. Returns the new id.</summary>
 public sealed record CreateCustomSectionCommand(SaveCustomSectionRequest Request) : ICommand<int>;

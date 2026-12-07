@@ -1,9 +1,9 @@
-using sinahm.Application.Abstractions.Messaging;
-using sinahm.Application.Mappings;
-using sinahm.Contracts.Languages;
-using sinahm.Domain.Interfaces.Repositories;
+using SinaHM.Application.Abstractions.Messaging;
+using SinaHM.Application.Mappings;
+using SinaHM.Contracts.Languages;
+using SinaHM.Domain.Interfaces.Repositories;
 
-namespace sinahm.Application.Features.Languages.Queries;
+namespace SinaHM.Application.Features.Languages.Queries;
 
 /// <summary>Languages the profile owner speaks (not the site's UI languages).</summary>
 public sealed record GetLanguageQuery : IQuery<IReadOnlyList<LanguageDto>>;

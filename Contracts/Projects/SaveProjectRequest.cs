@@ -1,8 +1,8 @@
-using sinahm.Contracts.Common;
+using SinaHM.Contracts.Common;
 
-namespace sinahm.Contracts.Projects;
+namespace SinaHM.Contracts.Projects;
 
-public sealed record SaveProjectRequest : OrderedRequest
+public sealed record SaveProjectRequest : SortableRequest
 {
     public IReadOnlyList<int> TechnologySkillIds { get; init; } = [];
     public IReadOnlyList<int> ArchitectureSkillIds { get; init; } = [];

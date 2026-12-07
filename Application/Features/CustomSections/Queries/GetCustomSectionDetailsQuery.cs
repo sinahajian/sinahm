@@ -1,9 +1,9 @@
-using sinahm.Application.Abstractions.Messaging;
-using sinahm.Application.Mappings;
-using sinahm.Contracts.CustomSections;
-using sinahm.Domain.Interfaces.Repositories;
+using SinaHM.Application.Abstractions.Messaging;
+using SinaHM.Application.Mappings;
+using SinaHM.Contracts.CustomSections;
+using SinaHM.Domain.Interfaces.Repositories;
 
-namespace sinahm.Application.Features.CustomSections.Queries;
+namespace SinaHM.Application.Features.CustomSections.Queries;
 
 /// <summary>One visible custom section with its visible items. Null if not found or hidden.</summary>
 public sealed record GetCustomSectionDetailsQuery(string Slug, string LangCode) : IQuery<CustomSectionDetailsDto?>;

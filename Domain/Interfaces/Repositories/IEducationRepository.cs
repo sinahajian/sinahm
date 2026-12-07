@@ -1,7 +1,5 @@
-using sinahm.Domain.Model.Entities;
+using SinaHM.Domain.Entities;
 
-namespace sinahm.Domain.Interfaces.Repositories;
+namespace SinaHM.Domain.Interfaces.Repositories;
 
-public interface IEducationRepository : ITranslatableRepository<Education>
-{
-}
+public interface IEducationRepository : ITranslatableRepository<Education>;

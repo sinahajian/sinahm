@@ -1,12 +1,12 @@
-using sinahm.Application.Abstractions.Messaging;
-using sinahm.Application.Common.Exceptions;
-using sinahm.Application.Common.Writing;
-using sinahm.Contracts.SupportedLanguages;
-using sinahm.Domain.Interfaces;
-using sinahm.Domain.Interfaces.Repositories;
-using sinahm.Domain.Model.Entities;
+using SinaHM.Application.Abstractions.Messaging;
+using SinaHM.Application.Common.Exceptions;
+using SinaHM.Application.Common.Writing;
+using SinaHM.Contracts.SupportedLanguages;
+using SinaHM.Domain.Entities;
+using SinaHM.Domain.Interfaces;
+using SinaHM.Domain.Interfaces.Repositories;
 
-namespace sinahm.Application.Features.SupportedLanguages.Commands;
+namespace SinaHM.Application.Features.SupportedLanguages.Commands;
 
 /// <summary>Replaces all fields of a site language.</summary>
 public sealed record UpdateSupportedLanguageCommand(int Id, SaveSupportedLanguageRequest Request) : ICommand;
@@ -19,10 +19,13 @@ internal sealed class UpdateSupportedLanguageCommandHandler(
 {
     public async Task HandleAsync(UpdateSupportedLanguageCommand command, CancellationToken cancellationToken = default)
     {
-        var entity = await repository.GetByIdAsync(command.Id, cancellationToken)
-                     ?? throw new NotFoundException(nameof(SupportedLanguage), command.Id);
+        await unitOfWork.ExecuteInTransactionAsync(async ct =>
+        {
+            var entity = await repository.GetByIdAsync(command.Id, ct)
+                         ?? throw new NotFoundException(nameof(SupportedLanguage), command.Id);
 
-        await writer.ApplyAsync(entity, command.Request, cancellationToken);
-        await unitOfWork.SaveChangesAsync(cancellationToken);
+            await writer.ApplyAsync(entity, command.Request, ct);
+            await unitOfWork.SaveChangesAsync(ct);
+        }, cancellationToken);
     }
 }

@@ -1,4 +1,4 @@
-namespace sinahm.Contracts.Certifications;
+namespace SinaHM.Contracts.Certifications;
 
 public sealed record CertificationDto
 {

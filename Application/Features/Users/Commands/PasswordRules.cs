@@ -1,6 +1,6 @@
-using sinahm.Application.Common.Validation;
+using SinaHM.Application.Common.Validation;
 
-namespace sinahm.Application.Features.Users.Commands;
+namespace SinaHM.Application.Features.Users.Commands;
 
 internal static class PasswordRules
 {

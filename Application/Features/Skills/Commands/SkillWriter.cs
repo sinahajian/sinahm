@@ -1,11 +1,11 @@
-using sinahm.Application.Common.Validation;
-using sinahm.Application.Common.Writing;
-using sinahm.Contracts.Skills;
-using sinahm.Domain.Interfaces.Repositories;
-using sinahm.Domain.Model.Entities;
-using sinahm.Domain.Model.Enums;
+using SinaHM.Application.Common.Validation;
+using SinaHM.Application.Common.Writing;
+using SinaHM.Contracts.Skills;
+using SinaHM.Domain.Entities;
+using SinaHM.Domain.Enums;
+using SinaHM.Domain.Interfaces.Repositories;
 
-namespace sinahm.Application.Features.Skills.Commands;
+namespace SinaHM.Application.Features.Skills.Commands;
 
 internal sealed class SkillWriter(TranslationService translations, ISkillRepository skills) : IEntityWriter<Skill, SaveSkillRequest>
 {

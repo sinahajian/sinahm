@@ -1,12 +1,12 @@
-using sinahm.Application.Abstractions.Messaging;
-using sinahm.Application.Common.Exceptions;
-using sinahm.Application.Common.Writing;
-using sinahm.Contracts.CustomSections;
-using sinahm.Domain.Interfaces;
-using sinahm.Domain.Interfaces.Repositories;
-using sinahm.Domain.Model.Entities;
+using SinaHM.Application.Abstractions.Messaging;
+using SinaHM.Application.Common.Exceptions;
+using SinaHM.Application.Common.Writing;
+using SinaHM.Contracts.CustomSections;
+using SinaHM.Domain.Entities;
+using SinaHM.Domain.Interfaces;
+using SinaHM.Domain.Interfaces.Repositories;
 
-namespace sinahm.Application.Features.CustomSections.Commands;
+namespace SinaHM.Application.Features.CustomSections.Commands;
 
 /// <summary>Replaces all fields of a custom section item (translations not in the request are removed).</summary>
 public sealed record UpdateCustomSectionItemCommand(int Id, SaveCustomSectionItemRequest Request) : ICommand;

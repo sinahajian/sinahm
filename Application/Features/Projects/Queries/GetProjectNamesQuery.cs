@@ -1,9 +1,9 @@
-using sinahm.Application.Abstractions.Messaging;
-using sinahm.Application.Mappings;
-using sinahm.Contracts.Projects;
-using sinahm.Domain.Interfaces.Repositories;
+using SinaHM.Application.Abstractions.Messaging;
+using SinaHM.Application.Mappings;
+using SinaHM.Contracts.Projects;
+using SinaHM.Domain.Interfaces.Repositories;
 
-namespace sinahm.Application.Features.Projects.Queries;
+namespace SinaHM.Application.Features.Projects.Queries;
 
 /// <summary>Visible projects for the list / cards. Set <paramref name="FeaturedOnly"/> for the home page.</summary>
 public sealed record GetProjectNamesQuery(string LangCode, bool FeaturedOnly = false) : IQuery<IReadOnlyList<ProjectNameDto>>;

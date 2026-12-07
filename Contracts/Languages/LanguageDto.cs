@@ -1,4 +1,4 @@
-namespace sinahm.Contracts.Languages;
+namespace SinaHM.Contracts.Languages;
 
 /// <summary>A language the profile owner speaks.</summary>
 public sealed record LanguageDto

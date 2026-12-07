@@ -1,4 +1,4 @@
-namespace sinahm.Contracts.Users;
+namespace SinaHM.Contracts.Users;
 
 public sealed record CreateUserRequest
 {

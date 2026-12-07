@@ -1,6 +1,6 @@
-using sinahm.Application.Common.Exceptions;
+using SinaHM.Application.Common.Exceptions;
 
-namespace sinahm.Application.Common.Validation;
+namespace SinaHM.Application.Common.Validation;
 
 /// <summary>Collects all validation errors, then throws one <see cref="ValidationException"/>.</summary>
 internal sealed class ValidationBuilder

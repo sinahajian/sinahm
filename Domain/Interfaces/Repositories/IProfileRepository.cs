@@ -1,6 +1,6 @@
-using sinahm.Domain.Model.Entities;
+using SinaHM.Domain.Entities;
 
-namespace sinahm.Domain.Interfaces.Repositories;
+namespace SinaHM.Domain.Interfaces.Repositories;
 
 public interface IProfileRepository : ITranslatableRepository<Profile>
 {

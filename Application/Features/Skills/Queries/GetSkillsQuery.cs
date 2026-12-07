@@ -1,9 +1,9 @@
-using sinahm.Application.Abstractions.Messaging;
-using sinahm.Application.Mappings;
-using sinahm.Contracts.Skills;
-using sinahm.Domain.Interfaces.Repositories;
+using SinaHM.Application.Abstractions.Messaging;
+using SinaHM.Application.Mappings;
+using SinaHM.Contracts.Skills;
+using SinaHM.Domain.Interfaces.Repositories;
 
-namespace sinahm.Application.Features.Skills.Queries;
+namespace SinaHM.Application.Features.Skills.Queries;
 
 /// <summary>Visible skills as a tree (root skills with their children).</summary>
 public sealed record GetSkillsQuery(string LangCode) : IQuery<IReadOnlyList<SkillDto>>;

@@ -1,12 +1,11 @@
-using sinahm.Domain.Model.Entities;
+using SinaHM.Domain.Entities;
 
-namespace sinahm.Domain.Interfaces.Repositories;
+namespace SinaHM.Domain.Interfaces.Repositories;
 
-public interface ISupportedLanguageRepository : IOrderRepository<SupportedLanguage>
+public interface ISupportedLanguageRepository : ISortableRepository<SupportedLanguage>
 {
+    /// <summary>Only enabled languages; null for unknown or disabled codes.</summary>
     Task<SupportedLanguage?> GetByCodeAsync(string code, CancellationToken cancellationToken = default);
-
-    Task<SupportedLanguage?> GetDefaultAsync(CancellationToken cancellationToken = default);
 
     Task<IReadOnlyList<SupportedLanguage>> GetEnabledAsync(CancellationToken cancellationToken = default);
 

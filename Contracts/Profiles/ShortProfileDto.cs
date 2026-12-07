@@ -1,4 +1,4 @@
-namespace sinahm.Contracts.Profiles;
+namespace SinaHM.Contracts.Profiles;
 
 /// <summary>Header / hero card.</summary>
 public sealed record ShortProfileDto

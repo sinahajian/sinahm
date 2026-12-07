@@ -1,10 +1,10 @@
-using sinahm.Application.Common.Validation;
-using sinahm.Application.Common.Writing;
-using sinahm.Contracts.CustomSections;
-using sinahm.Domain.Interfaces.Repositories;
-using sinahm.Domain.Model.Entities;
+using SinaHM.Application.Common.Validation;
+using SinaHM.Application.Common.Writing;
+using SinaHM.Contracts.CustomSections;
+using SinaHM.Domain.Entities;
+using SinaHM.Domain.Interfaces.Repositories;
 
-namespace sinahm.Application.Features.CustomSections.Commands;
+namespace SinaHM.Application.Features.CustomSections.Commands;
 
 internal sealed class CustomSectionItemWriter(TranslationService translations, ICustomSectionRepository sections)
     : IEntityWriter<CustomSectionItem, SaveCustomSectionItemRequest>

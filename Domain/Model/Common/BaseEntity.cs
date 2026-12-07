@@ -1,6 +1,0 @@
-namespace sinahm.Domain.Model.Common;
-
-public abstract class BaseEntity
-{
-    public int Id { get; set; }
-}

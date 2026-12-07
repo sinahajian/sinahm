@@ -1,8 +1,8 @@
-using sinahm.Contracts.Common;
+using SinaHM.Contracts.Common;
 
-namespace sinahm.Contracts.Researches;
+namespace SinaHM.Contracts.Researches;
 
-public sealed record SaveResearchRequest : OrderedRequest
+public sealed record SaveResearchRequest : SortableRequest
 {
     public IReadOnlyList<string> Authors { get; init; } = [];
     public string? Publisher { get; init; }

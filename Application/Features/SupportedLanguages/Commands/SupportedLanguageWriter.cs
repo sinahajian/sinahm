@@ -1,11 +1,11 @@
-using sinahm.Application.Common.Validation;
-using sinahm.Application.Common.Writing;
-using sinahm.Contracts.SupportedLanguages;
-using sinahm.Domain.Interfaces;
-using sinahm.Domain.Interfaces.Repositories;
-using sinahm.Domain.Model.Entities;
+using SinaHM.Application.Common.Validation;
+using SinaHM.Application.Common.Writing;
+using SinaHM.Contracts.SupportedLanguages;
+using SinaHM.Domain.Entities;
+using SinaHM.Domain.Interfaces;
+using SinaHM.Domain.Interfaces.Repositories;
 
-namespace sinahm.Application.Features.SupportedLanguages.Commands;
+namespace SinaHM.Application.Features.SupportedLanguages.Commands;
 
 /// <summary>
 /// Rules: unique code; exactly one default language; the default must be enabled;
@@ -18,12 +18,12 @@ internal sealed class SupportedLanguageWriter(ISupportedLanguageRepository langu
     public async Task ApplyAsync(SupportedLanguage entity, SaveSupportedLanguageRequest request, CancellationToken cancellationToken)
     {
         var v = new ValidationBuilder();
-        var code = request.Code.Clean().ToLowerInvariant();
+        var code = SupportedLanguage.NormalizeCode(request.Code);
         v.Required(code, nameof(request.Code));
         v.Required(request.Name, nameof(request.Name));
 
         var all = await languages.GetAllAsync(includeHidden: true, cancellationToken);
-        if (code.Length > 0 && all.Any(l => l.Id != entity.Id && l.NormalizedCode == code))
+        if (code.Length > 0 && all.Any(l => l.Id != entity.Id && l.Code == code))
             v.Add(nameof(request.Code), $"Language '{code}' already exists.");
 
         var currentDefault = all.FirstOrDefault(l => l.IsDefault);
@@ -37,13 +37,14 @@ internal sealed class SupportedLanguageWriter(ISupportedLanguageRepository langu
 
         if (request.IsDefault && currentDefault is not null && currentDefault.Id != entity.Id)
         {
-            // The database allows only one default, so switch the old one off first.
+            // Both language handlers wrap this save and the final save in one transaction.
+            // Save the old flag first to satisfy the unique default-language index.
             var oldDefault = await languages.GetByIdAsync(currentDefault.Id, cancellationToken);
             oldDefault!.IsDefault = false;
             await unitOfWork.SaveChangesAsync(cancellationToken);
         }
 
-        entity.NormalizedCode = code;
+        entity.Code = code;
         entity.Name = request.Name.Clean();
         entity.NativeName = request.NativeName.Clean();
         entity.IsDefault = request.IsDefault;

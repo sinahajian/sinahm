@@ -1,0 +1,94 @@
+/* Architecture: the default list is also the accessible lightweight fallback. */
+.architecture-card {
+  overflow: hidden;
+  background: var(--card-soft);
+}
+.connection-list {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  align-items: center;
+  gap: 42px;
+  padding: 56px 36px;
+  background-image: radial-gradient(var(--border) 0.7px, transparent 0.7px);
+  background-size: 22px 22px;
+}
+.connection-group h3 {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-bottom: 18px;
+  font-weight: 450;
+}
+.connection-group .tags {
+  gap: 8px;
+}
+.connection-group .tag {
+  background: var(--card);
+  padding: 8px 11px;
+  color: var(--text);
+}
+.connection-center {
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+  background: var(--card);
+  border-radius: 12px;
+  padding: 30px 16px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  gap: 16px;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+.connection-center::before,
+.connection-center::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 42px;
+  height: 1px;
+  background: var(--border);
+}
+.connection-center::before {
+  left: -43px;
+}
+.connection-center::after {
+  right: -43px;
+}
+.connection-center strong {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.architecture-footer {
+  border-top: 1px solid var(--border);
+  padding: 13px 25px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  align-items: center;
+  font-size: 0.75rem;
+}
+.architecture-graph {
+  height: 410px;
+}
+.architecture-graph .react-flow__node {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  color: var(--text);
+  font-size: 13px;
+}
+.architecture-graph .project-flow-node {
+  border-color: var(--accent);
+}
+.architecture-graph .react-flow__edge-path {
+  stroke: var(--accent);
+  opacity: 0.6;
+}
+.architecture-graph .react-flow__edge-text {
+  fill: var(--muted);
+}
+.architecture-graph .react-flow__edge-textbg {
+  fill: var(--background);
+}

@@ -1,9 +1,9 @@
-using sinahm.Domain.Model.Entities;
+using SinaHM.Domain.Entities;
 
-namespace sinahm.Domain.Interfaces.Repositories;
+namespace SinaHM.Domain.Interfaces.Repositories;
 
 public interface ICertificationRepository : ITranslatableRepository<Certification>
 {
-    /// <summary>Certifications that have no expiration date or are not expired yet.</summary>
-    Task<IReadOnlyList<Certification>> GetValidAsync(string langCode, CancellationToken cancellationToken = default);
+    /// <summary>Certifications that have no expiration date or do not expire before <paramref name="today"/>.</summary>
+    Task<IReadOnlyList<Certification>> GetValidAsync(DateOnly today, string langCode, CancellationToken cancellationToken = default);
 }

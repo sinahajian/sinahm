@@ -1,0 +1,55 @@
+# Start everything:   docker compose up -d --build
+# Then open:          http://localhost:8080
+
+name: sinahm
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-sinahm}
+      POSTGRES_USER: ${POSTGRES_USER:-sinahm}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: Presentation.Api/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__Default: Host=postgres;Port=5432;Database=${POSTGRES_DB:-sinahm};Username=${POSTGRES_USER:-sinahm};Password=${POSTGRES_PASSWORD}
+      Jwt__Key: ${JWT_KEY:?Set JWT_KEY in .env (at least 32 characters)}
+      AdminSeed__UserName: ${ADMIN_USERNAME:-}
+      AdminSeed__Password: ${ADMIN_PASSWORD:-}
+      Database__MigrateOnStartup: "true"
+      ResumeSeed__Enabled: ${RESUME_SEED_ENABLED:-false}
+      # The API is only reachable through nginx, so its forwarded headers can be trusted.
+      ForwardedHeaders__Enabled: "true"
+    # No "ports": the API is not published; only the web container can reach it.
+
+  web:
+    build:
+      context: SinaHM.Web
+      args:
+        VITE_SITE_URL: ${SITE_URL:-https://sinahm.de}
+        SEO_API_BASE_URL: ${SEO_API_BASE_URL:-}
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "${WEB_PORT:-8080}:80"
+
+volumes:
+  postgres-data:

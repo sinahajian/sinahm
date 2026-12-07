@@ -1,11 +1,11 @@
-using sinahm.Contracts.Contacts;
-using sinahm.Contracts.CustomSections;
-using sinahm.Contracts.Languages;
-using sinahm.Contracts.SupportedLanguages;
-using sinahm.Domain.Model.Common;
-using sinahm.Domain.Model.Entities;
+using SinaHM.Contracts.Contacts;
+using SinaHM.Contracts.CustomSections;
+using SinaHM.Contracts.Languages;
+using SinaHM.Contracts.SupportedLanguages;
+using SinaHM.Domain.Common;
+using SinaHM.Domain.Entities;
 
-namespace sinahm.Application.Mappings;
+namespace SinaHM.Application.Mappings;
 
 /// <summary>Contacts, spoken languages, custom sections and site languages.</summary>
 internal static class SiteMappings
@@ -28,7 +28,7 @@ internal static class SiteMappings
 
     public static SupportedLanguageDto ToSupportedLanguageDto(this SupportedLanguage language) => new()
     {
-        Code = language.NormalizedCode,
+        Code = language.Code,
         Name = language.Name,
         NativeName = language.NativeName,
         IsDefault = language.IsDefault,

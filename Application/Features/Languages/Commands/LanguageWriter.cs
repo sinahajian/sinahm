@@ -1,10 +1,10 @@
-using sinahm.Application.Common.Validation;
-using sinahm.Application.Common.Writing;
-using sinahm.Contracts.Languages;
-using sinahm.Domain.Model.Entities;
-using sinahm.Domain.Model.Enums;
+using SinaHM.Application.Common.Validation;
+using SinaHM.Application.Common.Writing;
+using SinaHM.Contracts.Languages;
+using SinaHM.Domain.Entities;
+using SinaHM.Domain.Enums;
 
-namespace sinahm.Application.Features.Languages.Commands;
+namespace SinaHM.Application.Features.Languages.Commands;
 
 internal sealed class LanguageWriter : IEntityWriter<Language, SaveLanguageRequest>
 {

@@ -1,9 +1,10 @@
-using sinahm.Application.Common.Validation;
-using sinahm.Contracts.Common;
-using sinahm.Domain.Interfaces.Repositories;
-using sinahm.Domain.Model.Common;
+using SinaHM.Application.Common.Validation;
+using SinaHM.Contracts.Common;
+using SinaHM.Domain.Common;
+using SinaHM.Domain.Entities;
+using SinaHM.Domain.Interfaces.Repositories;
 
-namespace sinahm.Application.Common.Writing;
+namespace SinaHM.Application.Common.Writing;
 
 internal sealed class TranslationService(ISupportedLanguageRepository languages)
 {
@@ -25,11 +26,11 @@ internal sealed class TranslationService(ISupportedLanguageRepository languages)
         }
 
         var all = await languages.GetAllAsync(includeHidden: true, cancellationToken);
-        var idByCode = all.ToDictionary(l => l.NormalizedCode, l => l.Id);
+        var idByCode = all.ToDictionary(l => l.Code, l => l.Id);
 
         for (var i = 0; i < translations.Count; i++)
         {
-            var code = NormalizeCode(translations[i].LangCode);
+            var code = SupportedLanguage.NormalizeCode(translations[i].LangCode);
             if (!idByCode.TryGetValue(code, out var id))
                 validation.Add($"Translations[{i}].LangCode", $"Unknown language '{translations[i].LangCode}'.");
             else if (!result.TryAdd(code, id))
@@ -37,8 +38,8 @@ internal sealed class TranslationService(ISupportedLanguageRepository languages)
         }
 
         var defaultLanguage = all.FirstOrDefault(l => l.IsDefault);
-        if (defaultLanguage is not null && !result.ContainsKey(defaultLanguage.NormalizedCode))
-            validation.Add("Translations", $"A translation for the default language '{defaultLanguage.NormalizedCode}' is required.");
+        if (defaultLanguage is not null && !result.ContainsKey(defaultLanguage.Code))
+            validation.Add("Translations", $"A translation for the default language '{defaultLanguage.Code}' is required.");
 
         return result;
     }
@@ -53,10 +54,10 @@ internal sealed class TranslationService(ISupportedLanguageRepository languages)
         IReadOnlyList<TRequest> requests,
         IReadOnlyDictionary<string, int> languageIds,
         Action<TTranslation, TRequest> map)
-        where TTranslation : BaseTranslationEntity, new()
+        where TTranslation : TranslationEntity, new()
         where TRequest : ITranslationRequest
     {
-        var wanted = requests.ToDictionary(r => languageIds[NormalizeCode(r.LangCode)]);
+        var wanted = requests.ToDictionary(r => languageIds[SupportedLanguage.NormalizeCode(r.LangCode)]);
 
         target.RemoveAll(t => !wanted.ContainsKey(t.SupportedLanguageId));
 
@@ -73,5 +74,4 @@ internal sealed class TranslationService(ISupportedLanguageRepository languages)
         }
     }
 
-    private static string NormalizeCode(string? code) => (code ?? string.Empty).Trim().ToLowerInvariant();
 }

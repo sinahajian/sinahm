@@ -1,8 +1,8 @@
-using sinahm.Contracts.Profiles;
-using sinahm.Domain.Model.Common;
-using sinahm.Domain.Model.Entities;
+using SinaHM.Contracts.Profiles;
+using SinaHM.Domain.Common;
+using SinaHM.Domain.Entities;
 
-namespace sinahm.Application.Mappings;
+namespace SinaHM.Application.Mappings;
 
 internal static class ProfileMappings
 {

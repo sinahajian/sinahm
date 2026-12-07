@@ -1,4 +1,4 @@
-namespace sinahm.Application.Abstractions.Messaging;
+namespace SinaHM.Application.Abstractions.Messaging;
 
 /// <summary>A read-only request. Must not change any data.</summary>
 public interface IQuery<TResult>

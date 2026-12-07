@@ -1,8 +1,8 @@
-using sinahm.Contracts.Common;
+using SinaHM.Contracts.Common;
 
-namespace sinahm.Contracts.CustomSections;
+namespace SinaHM.Contracts.CustomSections;
 
-public sealed record SaveCustomSectionItemRequest : OrderedRequest
+public sealed record SaveCustomSectionItemRequest : SortableRequest
 {
     public int CustomSectionId { get; init; }
     public string? ImageUrl { get; init; }

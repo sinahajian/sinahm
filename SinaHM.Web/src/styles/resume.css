@@ -1,0 +1,232 @@
+/* Experience, research and education */
+.timeline {
+  position: relative;
+}
+.timeline-item {
+  display: grid;
+  grid-template-columns: 220px 44px 1fr;
+  gap: 25px;
+}
+.timeline-date {
+  padding-top: 10px;
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.timeline-date small {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.8125rem;
+}
+.timeline-marker {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--accent);
+  background: var(--card);
+  position: relative;
+}
+.timeline-marker::after {
+  content: '';
+  position: absolute;
+  top: 42px;
+  left: 50%;
+  height: 700px;
+  width: 1px;
+  background: var(--border);
+}
+.timeline-item {
+  overflow: hidden;
+}
+.timeline-item:last-child .timeline-marker::after {
+  display: none;
+}
+.timeline-content {
+  border-bottom: 1px solid var(--border);
+  padding: 6px 0 35px;
+  margin-bottom: 35px;
+}
+.timeline-item:last-child .timeline-content {
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+.timeline-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 19px;
+}
+.timeline-content h3 {
+  font-size: 1.25rem;
+  font-weight: 520;
+  letter-spacing: -0.03em;
+}
+.company-name {
+  font-size: 0.9375rem;
+  color: var(--accent);
+  margin-top: 6px;
+  display: inline-block;
+}
+.company-logo {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.responsibilities,
+.achievements ul {
+  list-style: disc;
+  padding-inline-start: 20px;
+  color: var(--muted);
+  line-height: 1.9;
+  margin-block: 17px 22px;
+  font-size: 0.9375rem;
+}
+.responsibilities li,
+.achievements li {
+  margin-bottom: 7px;
+  padding-inline-start: 4px;
+}
+.responsibilities li::marker {
+  color: var(--accent);
+}
+.achievements {
+  margin: 20px 0;
+}
+.achievements h4 {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.research-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.research-card {
+  padding: 30px;
+}
+.research-card h3 {
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+.research-meta {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  margin: 13px 0 22px;
+  line-height: 1.6;
+}
+.research-card .prose-text {
+  font-size: 0.9375rem;
+}
+.research-card .tags {
+  margin-top: 23px;
+}
+.research-venue {
+  font-size: 0.8125rem;
+  color: var(--purple);
+  margin-top: 20px;
+}
+.research-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.learning-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1.15fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.learning-card {
+  padding: 27px;
+}
+.card-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 24px;
+}
+.card-label svg {
+  color: var(--muted);
+}
+.learning-item {
+  padding: 23px 0;
+  border-top: 1px solid var(--border);
+}
+.learning-item:last-child {
+  padding-bottom: 0;
+}
+.learning-item h4 {
+  font-size: 1rem;
+  line-height: 1.55;
+  font-weight: 540;
+  margin-block: 9px;
+}
+.learning-item > p:not(.label) {
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+.learning-item .prose-text {
+  margin-top: 14px;
+}
+.learning-item .text-button {
+  margin-top: 13px;
+}
+.learning-card .empty-state {
+  border: 0;
+  padding: 15px 0;
+  background: transparent;
+  text-align: start;
+  align-items: start;
+  font-size: 0.875rem;
+}
+.language-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-block: 19px;
+  border-top: 1px solid var(--border);
+}
+.language-row:last-child {
+  padding-bottom: 0;
+}
+.language-row h4 {
+  font-size: 0.9375rem;
+}
+.custom-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.custom-card {
+  overflow: hidden;
+}
+.custom-card > div {
+  padding: 28px;
+}
+.custom-card h3,
+.custom-card h2 {
+  font-size: 1.25rem;
+  margin-bottom: 12px;
+}
+.custom-card p {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
+.custom-card .text-button {
+  margin-top: 20px;
+}
+.custom-cover {
+  width: 100%;
+  aspect-ratio: 1.65;
+  object-fit: cover;
+}

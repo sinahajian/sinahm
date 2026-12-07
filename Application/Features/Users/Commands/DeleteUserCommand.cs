@@ -1,10 +1,10 @@
-using sinahm.Application.Abstractions.Messaging;
-using sinahm.Application.Common.Exceptions;
-using sinahm.Domain.Interfaces;
-using sinahm.Domain.Interfaces.Repositories;
-using sinahm.Domain.Model.Entities;
+using SinaHM.Application.Abstractions.Messaging;
+using SinaHM.Application.Common.Exceptions;
+using SinaHM.Domain.Entities;
+using SinaHM.Domain.Interfaces;
+using SinaHM.Domain.Interfaces.Repositories;
 
-namespace sinahm.Application.Features.Users.Commands;
+namespace SinaHM.Application.Features.Users.Commands;
 
 /// <summary>Deletes a user. The last user cannot be deleted, so you can't lock yourself out.</summary>
 public sealed record DeleteUserCommand(int Id) : ICommand;

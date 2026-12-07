@@ -1,7 +1,7 @@
-using sinahm.Contracts.Common;
-using sinahm.Domain.Model.Common;
+using SinaHM.Contracts.Common;
+using SinaHM.Domain.Common;
 
-namespace sinahm.Application.Common.Writing;
+namespace SinaHM.Application.Common.Writing;
 
 internal static class RequestExtensions
 {
@@ -20,7 +20,7 @@ internal static class RequestExtensions
                .ToList()
            ?? [];
 
-    public static void ApplyOrdering(this OrderBaseEntity entity, OrderedRequest request)
+    public static void ApplyOrdering(this SortableEntity entity, SortableRequest request)
     {
         entity.DisplayOrder = request.DisplayOrder;
         entity.IsVisible = request.IsVisible;

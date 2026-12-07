@@ -1,4 +1,4 @@
-namespace sinahm.Application.Common.Exceptions;
+namespace SinaHM.Application.Common.Exceptions;
 
 /// <summary>Base class for errors the API should turn into a 4xx response.</summary>
 public abstract class AppException(string message) : Exception(message);

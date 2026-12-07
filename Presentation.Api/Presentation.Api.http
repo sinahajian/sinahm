@@ -1,0 +1,37 @@
+@host = http://localhost:5062
+
+### Public: profile in Persian
+GET {{host}}/api/profile?lang=fa
+
+### Public: featured projects
+GET {{host}}/api/projects?lang=en&featuredOnly=true
+
+### Login – copy "accessToken" from the response into @token below
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "userName": "admin", "password": "your-password" }
+
+###
+@token = paste-token-here
+
+### Admin: create a site language (the first one must be the default)
+POST {{host}}/api/admin/supported-languages
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "code": "en", "name": "English", "nativeName": "English", "isDefault": true }
+
+### Admin: create a skill
+POST {{host}}/api/admin/skills
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "level": "Expert", "translations": [ { "langCode": "en", "name": "C#" } ] }
+
+### Admin: change my password
+PUT {{host}}/api/admin/users/me/password
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "currentPassword": "your-password", "newPassword": "a-new-password" }

@@ -1,12 +1,12 @@
-using sinahm.Application.Abstractions.Messaging;
-using sinahm.Application.Common.Exceptions;
-using sinahm.Application.Common.Writing;
-using sinahm.Contracts.Contacts;
-using sinahm.Domain.Interfaces;
-using sinahm.Domain.Interfaces.Repositories;
-using sinahm.Domain.Model.Entities;
+using SinaHM.Application.Abstractions.Messaging;
+using SinaHM.Application.Common.Exceptions;
+using SinaHM.Application.Common.Writing;
+using SinaHM.Contracts.Contacts;
+using SinaHM.Domain.Entities;
+using SinaHM.Domain.Interfaces;
+using SinaHM.Domain.Interfaces.Repositories;
 
-namespace sinahm.Application.Features.Contacts.Commands;
+namespace SinaHM.Application.Features.Contacts.Commands;
 
 /// <summary>Replaces all fields of a contact.</summary>
 public sealed record UpdateContactCommand(int Id, SaveContactRequest Request) : ICommand;

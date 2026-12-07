@@ -1,8 +1,8 @@
-using sinahm.Contracts.Common;
+using SinaHM.Contracts.Common;
 
-namespace sinahm.Contracts.WorkExperiences;
+namespace SinaHM.Contracts.WorkExperiences;
 
-public sealed record SaveWorkExperienceRequest : OrderedRequest
+public sealed record SaveWorkExperienceRequest : SortableRequest
 {
     public string CompanyName { get; init; } = string.Empty;
     public DateOnly StartDate { get; init; }

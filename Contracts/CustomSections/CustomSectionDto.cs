@@ -1,4 +1,4 @@
-namespace sinahm.Contracts.CustomSections;
+namespace SinaHM.Contracts.CustomSections;
 
 /// <summary>Custom section list / dock item.</summary>
 public sealed record CustomSectionDto

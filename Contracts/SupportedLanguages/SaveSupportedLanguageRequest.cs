@@ -1,8 +1,8 @@
-using sinahm.Contracts.Common;
+using SinaHM.Contracts.Common;
 
-namespace sinahm.Contracts.SupportedLanguages;
+namespace SinaHM.Contracts.SupportedLanguages;
 
-public sealed record SaveSupportedLanguageRequest : OrderedRequest
+public sealed record SaveSupportedLanguageRequest : SortableRequest
 {
     /// <summary>e.g. "en", "fa". Stored lowercase.</summary>
     public string Code { get; init; } = string.Empty;

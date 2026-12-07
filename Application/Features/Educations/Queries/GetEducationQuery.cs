@@ -1,9 +1,9 @@
-using sinahm.Application.Abstractions.Messaging;
-using sinahm.Application.Mappings;
-using sinahm.Contracts.Educations;
-using sinahm.Domain.Interfaces.Repositories;
+using SinaHM.Application.Abstractions.Messaging;
+using SinaHM.Application.Mappings;
+using SinaHM.Contracts.Educations;
+using SinaHM.Domain.Interfaces.Repositories;
 
-namespace sinahm.Application.Features.Educations.Queries;
+namespace SinaHM.Application.Features.Educations.Queries;
 
 public sealed record GetEducationQuery(string LangCode) : IQuery<IReadOnlyList<EducationDto>>;
 

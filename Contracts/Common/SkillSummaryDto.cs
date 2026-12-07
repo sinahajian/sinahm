@@ -1,4 +1,4 @@
-namespace sinahm.Contracts.Common;
+namespace SinaHM.Contracts.Common;
 
 /// <summary>Small skill item used inside projects and work experiences.</summary>
 public sealed record SkillSummaryDto

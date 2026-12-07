@@ -1,0 +1,94 @@
+import type { Locale } from '../i18n/types';
+
+// Editorial search copy based on the owner's résumé. Keep this in sync with major profile changes.
+export const identity = {
+  name: 'Sina Hajianmanesh',
+  photo: '/media/sina-hajianmanesh.png',
+  sameAs: ['https://www.linkedin.com/in/sina-h/', 'https://github.com/sinahajian'],
+  topics: [
+    'C#',
+    '.NET',
+    'ASP.NET Core',
+    'Web API',
+    'PostgreSQL',
+    'SQL Server',
+    'Docker',
+    'Microservices',
+    'SOLID',
+    'Domain-Driven Design',
+  ],
+};
+
+export const seoContent: Record<
+  Locale,
+  {
+    homeTitle: string;
+    description: string;
+    jobTitle: string;
+    projectsTitle: string;
+    projectsDescription: string;
+    homeLabel: string;
+    projectsLabel: string;
+    resumeTitle: string;
+    resumeDescription: string;
+    resumeLabel: string;
+    experienceLabel: string;
+    educationLabel: string;
+    skillsLabel: string;
+  }
+> = {
+  en: {
+    homeTitle: 'Sina Hajianmanesh | .NET Developer in Cologne',
+    description:
+      'Sina Hajianmanesh, C#/.NET software engineer in Cologne. ASP.NET Core web applications, APIs, PostgreSQL, SQL Server and Docker. Explore projects and experience.',
+    jobTitle: 'C# / .NET Software Engineer',
+    projectsTitle: 'C# & ASP.NET Core Projects | Sina Hajianmanesh',
+    projectsDescription:
+      'Explore Sina Hajianmanesh’s software projects, including a multilingual ASP.NET Core learning platform with PostgreSQL, Docker and role-based access.',
+    homeLabel: 'Profile',
+    projectsLabel: 'Projects',
+    resumeTitle: 'Résumé | Sina Hajianmanesh, .NET Developer',
+    resumeDescription:
+      'Résumé of Sina Hajianmanesh, C#/.NET software engineer: experience, projects, education and skills. View online, print or download as PDF.',
+    resumeLabel: 'Résumé',
+    experienceLabel: 'Experience',
+    educationLabel: 'Education',
+    skillsLabel: 'Technical skills',
+  },
+  de: {
+    homeTitle: 'Sina Hajianmanesh | .NET Entwickler Köln',
+    description:
+      'Sina Hajianmanesh, C#/.NET-Softwareentwickler in Köln. ASP.NET Core, Web-APIs, PostgreSQL, SQL Server und Docker. Projekte und Berufserfahrung im Überblick.',
+    jobTitle: 'C# / .NET Softwareentwickler',
+    projectsTitle: 'C# & ASP.NET Core Projekte | Sina Hajianmanesh',
+    projectsDescription:
+      'Softwareprojekte von Sina Hajianmanesh: eine mehrsprachige ASP.NET-Core-Lernplattform mit PostgreSQL, Docker und rollenbasierten Zugriffsrechten.',
+    homeLabel: 'Profil',
+    projectsLabel: 'Projekte',
+    resumeTitle: 'Lebenslauf | Sina Hajianmanesh, .NET Entwickler',
+    resumeDescription:
+      'Lebenslauf von Sina Hajianmanesh, C#/.NET-Softwareentwickler: Berufserfahrung, Projekte, Ausbildung und Kenntnisse. Online ansehen, drucken oder als PDF herunterladen.',
+    resumeLabel: 'Lebenslauf',
+    experienceLabel: 'Berufserfahrung',
+    educationLabel: 'Ausbildung',
+    skillsLabel: 'Technische Kenntnisse',
+  },
+  fa: {
+    homeTitle: 'سینا حاجیان‌منش | توسعه‌دهنده دات‌نت در کلن',
+    description:
+      'سینا حاجیان‌منش، مهندس نرم‌افزار C# و دات‌نت در کلن آلمان. توسعه وب با ASP.NET Core، API، PostgreSQL، SQL Server و Docker. پروژه‌ها و سوابق کاری.',
+    jobTitle: 'مهندس نرم‌افزار C# و دات‌نت',
+    projectsTitle: 'پروژه‌های C# و ASP.NET Core | سینا حاجیان‌منش',
+    projectsDescription:
+      'پروژه‌های نرم‌افزاری سینا حاجیان‌منش، از جمله پلتفرم آموزشی چندزبانه با ASP.NET Core، PostgreSQL، Docker و دسترسی مبتنی بر نقش.',
+    homeLabel: 'معرفی',
+    projectsLabel: 'پروژه‌ها',
+    resumeTitle: 'رزومه | سینا حاجیان‌منش، توسعه‌دهنده دات‌نت',
+    resumeDescription:
+      'رزومه سینا حاجیان‌منش، مهندس نرم‌افزار C# و دات‌نت: سوابق کاری، پروژه‌ها، تحصیلات و مهارت‌ها. مشاهده آنلاین، چاپ یا دانلود PDF.',
+    resumeLabel: 'رزومه',
+    experienceLabel: 'سوابق کاری',
+    educationLabel: 'تحصیلات',
+    skillsLabel: 'مهارت‌های فنی',
+  },
+};

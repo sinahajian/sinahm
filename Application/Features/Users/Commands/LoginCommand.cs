@@ -1,11 +1,11 @@
-using sinahm.Application.Abstractions.Messaging;
-using sinahm.Application.Common.Exceptions;
-using sinahm.Application.Common.Validation;
-using sinahm.Application.Interfaces;
-using sinahm.Contracts.Users;
-using sinahm.Domain.Interfaces.Repositories;
+using SinaHM.Application.Abstractions.Authentication;
+using SinaHM.Application.Abstractions.Messaging;
+using SinaHM.Application.Common.Exceptions;
+using SinaHM.Application.Common.Validation;
+using SinaHM.Contracts.Users;
+using SinaHM.Domain.Interfaces.Repositories;
 
-namespace sinahm.Application.Features.Users.Commands;
+namespace SinaHM.Application.Features.Users.Commands;
 
 /// <summary>
 /// Checks user name and password and returns an access token.

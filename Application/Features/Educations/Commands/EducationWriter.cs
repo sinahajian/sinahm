@@ -1,9 +1,9 @@
-using sinahm.Application.Common.Validation;
-using sinahm.Application.Common.Writing;
-using sinahm.Contracts.Educations;
-using sinahm.Domain.Model.Entities;
+using SinaHM.Application.Common.Validation;
+using SinaHM.Application.Common.Writing;
+using SinaHM.Contracts.Educations;
+using SinaHM.Domain.Entities;
 
-namespace sinahm.Application.Features.Educations.Commands;
+namespace SinaHM.Application.Features.Educations.Commands;
 
 internal sealed class EducationWriter(TranslationService translations) : IEntityWriter<Education, SaveEducationRequest>
 {

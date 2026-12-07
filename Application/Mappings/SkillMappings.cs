@@ -1,9 +1,9 @@
-using sinahm.Contracts.Common;
-using sinahm.Contracts.Skills;
-using sinahm.Domain.Model.Common;
-using sinahm.Domain.Model.Entities;
+using SinaHM.Contracts.Common;
+using SinaHM.Contracts.Skills;
+using SinaHM.Domain.Common;
+using SinaHM.Domain.Entities;
 
-namespace sinahm.Application.Mappings;
+namespace SinaHM.Application.Mappings;
 
 internal static class SkillMappings
 {

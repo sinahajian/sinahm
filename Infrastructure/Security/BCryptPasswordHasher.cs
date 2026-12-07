@@ -1,6 +1,6 @@
-using sinahm.Application.Interfaces;
+using SinaHM.Application.Abstractions.Authentication;
 
-namespace sinahm.Infrastructure.Security;
+namespace SinaHM.Infrastructure.Security;
 
 public class BCryptPasswordHasher : IPasswordHasher
 {

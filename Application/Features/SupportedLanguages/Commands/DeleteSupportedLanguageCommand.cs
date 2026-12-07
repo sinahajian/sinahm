@@ -1,10 +1,10 @@
-using sinahm.Application.Abstractions.Messaging;
-using sinahm.Application.Common.Exceptions;
-using sinahm.Domain.Interfaces;
-using sinahm.Domain.Interfaces.Repositories;
-using sinahm.Domain.Model.Entities;
+using SinaHM.Application.Abstractions.Messaging;
+using SinaHM.Application.Common.Exceptions;
+using SinaHM.Domain.Entities;
+using SinaHM.Domain.Interfaces;
+using SinaHM.Domain.Interfaces.Repositories;
 
-namespace sinahm.Application.Features.SupportedLanguages.Commands;
+namespace SinaHM.Application.Features.SupportedLanguages.Commands;
 
 /// <summary>Deletes a site language (fails if it is the default or still has translations).</summary>
 public sealed record DeleteSupportedLanguageCommand(int Id) : ICommand;

@@ -1,9 +1,9 @@
-using sinahm.Application.Common.Validation;
-using sinahm.Application.Common.Writing;
-using sinahm.Contracts.Certifications;
-using sinahm.Domain.Model.Entities;
+using SinaHM.Application.Common.Validation;
+using SinaHM.Application.Common.Writing;
+using SinaHM.Contracts.Certifications;
+using SinaHM.Domain.Entities;
 
-namespace sinahm.Application.Features.Certifications.Commands;
+namespace SinaHM.Application.Features.Certifications.Commands;
 
 internal sealed class CertificationWriter(TranslationService translations) : IEntityWriter<Certification, SaveCertificationRequest>
 {

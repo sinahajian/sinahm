@@ -1,9 +1,9 @@
-using sinahm.Application.Abstractions.Messaging;
-using sinahm.Application.Mappings;
-using sinahm.Contracts.Profiles;
-using sinahm.Domain.Interfaces.Repositories;
+using SinaHM.Application.Abstractions.Messaging;
+using SinaHM.Application.Mappings;
+using SinaHM.Contracts.Profiles;
+using SinaHM.Domain.Interfaces.Repositories;
 
-namespace sinahm.Application.Features.Profiles.Queries;
+namespace SinaHM.Application.Features.Profiles.Queries;
 
 /// <summary>Name, title, photo – for the header / hero. Null if no profile exists.</summary>
 public sealed record GetShortProfileQuery(string LangCode) : IQuery<ShortProfileDto?>;

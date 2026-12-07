@@ -1,13 +1,13 @@
-using sinahm.Domain.Model.Common;
+using SinaHM.Domain.Common;
 
-namespace sinahm.Domain.Interfaces.Repositories;
+namespace SinaHM.Domain.Interfaces.Repositories;
 
 /// <summary>
 /// Repository for an entity that has translations.
 /// "Localized" methods load only the translations for the requested language
 /// plus the default language (as a fallback) – use entity.GetTranslation(langCode) to pick one.
 /// </summary>
-public interface ITranslatableRepository<TEntity> : IOrderRepository<TEntity> where TEntity : OrderBaseEntity
+public interface ITranslatableRepository<TEntity> : ISortableRepository<TEntity> where TEntity : SortableEntity
 {
     /// <summary>Returns null for hidden entities unless <paramref name="includeHidden"/> is true.</summary>
     Task<TEntity?> GetLocalizedByIdAsync(int id, string langCode, bool includeHidden = false, CancellationToken cancellationToken = default);

@@ -1,6 +1,6 @@
-using sinahm.Contracts.Common;
+using SinaHM.Contracts.Common;
 
-namespace sinahm.Contracts.WorkExperiences;
+namespace SinaHM.Contracts.WorkExperiences;
 
 public sealed record WorkExperienceDto
 {

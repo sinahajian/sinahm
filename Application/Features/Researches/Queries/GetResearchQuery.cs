@@ -1,9 +1,9 @@
-using sinahm.Application.Abstractions.Messaging;
-using sinahm.Application.Mappings;
-using sinahm.Contracts.Researches;
-using sinahm.Domain.Interfaces.Repositories;
+using SinaHM.Application.Abstractions.Messaging;
+using SinaHM.Application.Mappings;
+using SinaHM.Contracts.Researches;
+using SinaHM.Domain.Interfaces.Repositories;
 
-namespace sinahm.Application.Features.Researches.Queries;
+namespace SinaHM.Application.Features.Researches.Queries;
 
 public sealed record GetResearchQuery(string LangCode) : IQuery<IReadOnlyList<ResearchDto>>;
 

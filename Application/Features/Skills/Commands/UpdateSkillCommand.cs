@@ -1,12 +1,12 @@
-using sinahm.Application.Abstractions.Messaging;
-using sinahm.Application.Common.Exceptions;
-using sinahm.Application.Common.Writing;
-using sinahm.Contracts.Skills;
-using sinahm.Domain.Interfaces;
-using sinahm.Domain.Interfaces.Repositories;
-using sinahm.Domain.Model.Entities;
+using SinaHM.Application.Abstractions.Messaging;
+using SinaHM.Application.Common.Exceptions;
+using SinaHM.Application.Common.Writing;
+using SinaHM.Contracts.Skills;
+using SinaHM.Domain.Entities;
+using SinaHM.Domain.Interfaces;
+using SinaHM.Domain.Interfaces.Repositories;
 
-namespace sinahm.Application.Features.Skills.Commands;
+namespace SinaHM.Application.Features.Skills.Commands;
 
 /// <summary>Replaces all fields of a skill (translations not in the request are removed).</summary>
 public sealed record UpdateSkillCommand(int Id, SaveSkillRequest Request) : ICommand;

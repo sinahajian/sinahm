@@ -1,11 +1,11 @@
-using sinahm.Contracts.Certifications;
-using sinahm.Contracts.Educations;
-using sinahm.Contracts.Researches;
-using sinahm.Contracts.WorkExperiences;
-using sinahm.Domain.Model.Common;
-using sinahm.Domain.Model.Entities;
+using SinaHM.Contracts.Certifications;
+using SinaHM.Contracts.Educations;
+using SinaHM.Contracts.Researches;
+using SinaHM.Contracts.WorkExperiences;
+using SinaHM.Domain.Common;
+using SinaHM.Domain.Entities;
 
-namespace sinahm.Application.Mappings;
+namespace SinaHM.Application.Mappings;
 
 /// <summary>Education, certification, research and work experience.</summary>
 internal static class ResumeMappings

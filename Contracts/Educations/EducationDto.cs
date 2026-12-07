@@ -1,4 +1,4 @@
-namespace sinahm.Contracts.Educations;
+namespace SinaHM.Contracts.Educations;
 
 public sealed record EducationDto
 {

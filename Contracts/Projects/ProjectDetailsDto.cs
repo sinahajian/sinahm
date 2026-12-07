@@ -1,6 +1,6 @@
-using sinahm.Contracts.Common;
+using SinaHM.Contracts.Common;
 
-namespace sinahm.Contracts.Projects;
+namespace SinaHM.Contracts.Projects;
 
 public sealed record ProjectDetailsDto
 {

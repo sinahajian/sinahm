@@ -1,4 +1,4 @@
-namespace sinahm.Contracts.Contacts;
+namespace SinaHM.Contracts.Contacts;
 
 public sealed record ContactDto
 {

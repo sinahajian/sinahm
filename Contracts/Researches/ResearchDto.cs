@@ -1,4 +1,4 @@
-namespace sinahm.Contracts.Researches;
+namespace SinaHM.Contracts.Researches;
 
 public sealed record ResearchDto
 {

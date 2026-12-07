@@ -1,8 +1,8 @@
-using sinahm.Contracts.Common;
+using SinaHM.Contracts.Common;
 
-namespace sinahm.Contracts.CustomSections;
+namespace SinaHM.Contracts.CustomSections;
 
-public sealed record SaveCustomSectionRequest : OrderedRequest
+public sealed record SaveCustomSectionRequest : SortableRequest
 {
     /// <summary>URL part, e.g. "my-gallery". Stored lowercase.</summary>
     public string Slug { get; init; } = string.Empty;
