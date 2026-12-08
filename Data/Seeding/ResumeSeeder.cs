@@ -46,6 +46,7 @@ public sealed class ResumeSeeder(SinaHMDbContext context)
            || await context.Educations.AnyAsync(cancellationToken)
            || await context.Certifications.AnyAsync(cancellationToken)
            || await context.Researches.AnyAsync(cancellationToken)
+           || await context.FavoriteBooks.AnyAsync(cancellationToken)
            || await context.Languages.AnyAsync(cancellationToken)
            || await context.Contacts.AnyAsync(cancellationToken)
            || await context.CustomSections.AnyAsync(cancellationToken);

@@ -1,0 +1,88 @@
+name: Publish content SEO
+
+on:
+  repository_dispatch:
+    types: [content-published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Finish a deployment before starting another. A pending run snapshots the latest API data.
+concurrency:
+  group: production-content-seo
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: production
+    env:
+      SITE_URL: ${{ vars.SITE_URL }}
+      SEO_API_BASE_URL: ${{ vars.SEO_API_BASE_URL }}
+      DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+      DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+      DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+      IMAGE: sinahm-web:seo-${{ github.run_id }}-${{ github.run_attempt }}
+      ARCHIVE: /tmp/sinahm-seo-${{ github.run_id }}-${{ github.run_attempt }}.tar.gz
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: SinaHM.Web/package-lock.json
+      - name: Validate deployment configuration
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          python3 scripts/validate-seo-deploy.py
+      - name: Install and test
+        working-directory: SinaHM.Web
+        run: |
+          npm ci
+          npm test
+      - name: Snapshot published content and build SEO
+        working-directory: SinaHM.Web
+        env:
+          VITE_SITE_URL: ${{ vars.SITE_URL }}
+          VITE_API_BASE_URL: /api
+        run: |
+          # Fail closed: never deploy the editorial fallback when API snapshots fail.
+          npm run build
+          test -s dist/llms.txt
+          test -s dist/sitemap.xml
+          test -s dist/en/books/index.html
+      - name: Package web image
+        run: |
+          bundle=$(mktemp -d)
+          cp -R SinaHM.Web/dist "$bundle/dist"
+          cp SinaHM.Web/nginx.conf "$bundle/nginx.conf"
+          docker build -t "$IMAGE" -f scripts/seo-web.Dockerfile "$bundle"
+          docker save "$IMAGE" | gzip > web-image.tar.gz
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
+      - name: Deploy web container
+        run: |
+          scp -o BatchMode=yes -o StrictHostKeyChecking=yes web-image.tar.gz "$DEPLOY_USER@$DEPLOY_HOST:$ARCHIVE"
+          command=$(python3 - <<'PY'
+          import os, shlex
+          print(shlex.join(['bash', '-s', '--', os.environ['DEPLOY_PATH'], os.environ['IMAGE'], os.environ['ARCHIVE']]))
+          PY
+          )
+          ssh -o BatchMode=yes -o StrictHostKeyChecking=yes "$DEPLOY_USER@$DEPLOY_HOST" "$command" < scripts/deploy-seo.sh
+      - name: Verify public crawler files
+        run: |
+          python3 scripts/verify-seo-deploy.py
+      - name: Remove SSH credentials
+        if: always()
+        run: rm -f ~/.ssh/id_ed25519

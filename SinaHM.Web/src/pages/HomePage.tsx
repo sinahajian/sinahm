@@ -8,7 +8,7 @@ import { ExperienceSection } from '../features/resume/ExperienceSection';
 import { ResearchSection } from '../features/resume/ResearchSection';
 import { LearningSection } from '../features/resume/LearningSection';
 import { ProjectCard } from '../features/projects/ProjectCard';
-import { useProfile, useProjects } from '../hooks/usePortfolio';
+import { usePersonFacts, useProfile, useProjects } from '../hooks/usePortfolio';
 import { useLocale } from '../i18n/LocaleProvider';
 import { Section, QueryPanel } from '../components/ui';
 import { Seo } from '../components/Seo';
@@ -18,11 +18,12 @@ export default function HomePage() {
   const { locale, t } = useLocale();
   const projects = useProjects();
   const profile = useProfile();
+  const facts = usePersonFacts();
   const featured = projects.data?.filter((project) => project.isFeatured);
   const selected = (featured?.length ? featured : projects.data)?.slice(0, 4);
   return (
     <>
-      <Seo page="home" profile={profile.data} />
+      <Seo page="home" profile={profile.data} facts={facts} />
       <Hero />
       <Reveal>
         <Section

@@ -14,6 +14,17 @@ internal sealed class ValidationBuilder
         messages.Add(message);
     }
 
+    public void WebUrl(string? value, string field, bool allowLocal = false)
+    {
+        if (string.IsNullOrWhiteSpace(value)) return;
+        value = value.Trim();
+        if (allowLocal && value.StartsWith('/') && !value.StartsWith("//") && !value.Contains('\\')) return;
+        if (!Uri.TryCreate(value, UriKind.Absolute, out var url)
+            || (url.Scheme != "https" && url.Scheme != "http")
+            || !string.IsNullOrEmpty(url.UserInfo))
+            Add(field, "Must be an HTTP(S) URL" + (allowLocal ? " or a local path starting with /." : "."));
+    }
+
     public void Required(string? value, string field)
     {
         if (string.IsNullOrWhiteSpace(value))

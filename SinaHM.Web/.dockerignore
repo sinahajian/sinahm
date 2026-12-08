@@ -1,0 +1,8 @@
+# The web image is built from this folder (see docker-compose.yml), so the root .dockerignore does not apply.
+# Never copy the host's node_modules: they contain macOS/Windows binaries that break the Linux build.
+node_modules
+dist
+coverage
+*.tsbuildinfo
+.env*
+!.env.example

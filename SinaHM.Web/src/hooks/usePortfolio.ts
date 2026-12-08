@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { portfolio } from '../services/portfolio';
 import { useLocale } from '../i18n/LocaleProvider';
+import type { PersonFacts } from '../seo/metadata';
 
 export function useProfile() {
   const { contentLanguage, contentReady } = useLocale();
@@ -50,3 +51,18 @@ export function useCustomSection(slug: string) {
 }
 export const useContacts = () => useQuery(portfolio.contacts());
 export const useSpokenLanguages = () => useQuery(portfolio.languages());
+
+export function useFavoriteBooks() {
+  const { contentLanguage, contentReady } = useLocale();
+  return useQuery({ ...portfolio.books(contentLanguage), enabled: contentReady });
+}
+
+/** Résumé facts for the Person structured data (same as the build-time pages, so nothing is lost after JavaScript runs). */
+export function usePersonFacts(): PersonFacts {
+  return {
+    experience: useExperience().data,
+    education: useEducation().data,
+    certifications: useCertifications().data,
+    contacts: useContacts().data,
+  };
+}

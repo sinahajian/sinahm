@@ -5,7 +5,7 @@ import { useContacts, useProfile } from '../../hooks/usePortfolio';
 import { ContactIcon } from '../../components/ContactIcon';
 import { ContentImage, ErrorState, ExternalLink, Skeleton } from '../../components/ui';
 import { contactUrl } from '../../utils/contacts';
-import { identity } from '../../seo/content';
+import { personName } from '../../seo/content';
 import { Metrics } from './Metrics';
 
 /** First screen: who I am, what I do, and the two things a visitor wants – the résumé and a way to reach me. */
@@ -14,7 +14,7 @@ export function Hero() {
   const query = useProfile();
   const contacts = useContacts();
   const profile = query.data;
-  const name = profile?.fullName || identity.name;
+  const name = personName(locale, profile);
   const links = (contacts.data ?? [])
     .map((contact) => ({ contact, href: contactUrl(contact) }))
     .filter((item) => item.href);

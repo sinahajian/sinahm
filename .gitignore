@@ -485,3 +485,11 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Content SEO deployment state (server-local)
+.seo-web.override.yml
+.seo-deploy.lock
+
+# Python verification caches
+__pycache__/
+*.pyc

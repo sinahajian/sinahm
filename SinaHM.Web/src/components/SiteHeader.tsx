@@ -13,6 +13,7 @@ const navigation = [
   'about',
   'projects',
   'resume',
+  'books',
   'skills',
   'experience',
   'research',
@@ -23,7 +24,8 @@ type NavigationSection = (typeof navigation)[number];
 
 function navigationUrl(section: NavigationSection, locale: Locale): string {
   if (section === 'home') return `/${locale}`;
-  if (section === 'projects' || section === 'resume') return `/${locale}/${section}`;
+  if (section === 'projects' || section === 'resume' || section === 'books')
+    return `/${locale}/${section}`;
   return `/${locale}#${section}`;
 }
 
@@ -50,7 +52,7 @@ export function SiteHeader() {
   }, [menuOpen]);
   function isActive(section: NavigationSection): boolean {
     if (section === 'home') return location.pathname === `/${locale}` && !location.hash;
-    if (section === 'projects' || section === 'resume')
+    if (section === 'projects' || section === 'resume' || section === 'books')
       return location.pathname.startsWith(`/${locale}/${section}`);
     return location.pathname === `/${locale}` && location.hash === `#${section}`;
   }

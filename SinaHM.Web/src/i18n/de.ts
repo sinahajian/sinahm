@@ -1,6 +1,11 @@
 import type { Messages } from './types';
 
 export const de: Messages = {
+  books: 'Lieblingsbücher',
+  booksIntro: 'Bücher, die ich gelesen habe und empfehle.',
+  booksEmpty: 'Hier erscheinen meine gelesenen Bücher.',
+  androidApp: 'Android-App',
+  iosApp: 'iOS-App',
   home: 'Start',
   about: 'Über mich',
   projects: 'Projekte',
@@ -11,7 +16,7 @@ export const de: Messages = {
   resume: 'Lebenslauf',
   viewResume: 'Lebenslauf ansehen',
   downloadPdf: 'PDF herunterladen',
-  printResume: 'Drucken',
+  printResume: 'Drucken / PDF speichern',
   summary: 'Profil',
   selectedProjects: 'Ausgewählte Projekte',
   downloadCv: 'CV herunterladen',

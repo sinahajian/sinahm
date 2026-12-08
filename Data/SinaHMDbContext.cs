@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using SinaHM.Data.Configurations;
+using SinaHM.Data.Publishing;
 using SinaHM.Domain.Entities;
 using SinaHM.Domain.Translations;
 
@@ -9,8 +11,39 @@ namespace SinaHM.Data;
 /// The PostgreSQL database. Every table is a DbSet below.
 /// How tables relate (keys, indexes, delete rules) is in the Configurations folder.
 /// </summary>
-public class SinaHMDbContext(DbContextOptions<SinaHMDbContext> options) : DbContext(options)
+public class SinaHMDbContext(DbContextOptions<SinaHMDbContext> options, IOptions<ContentPublishingOptions>? publishing = null, TimeProvider? clock = null) : DbContext(options)
 {
+    public DbSet<ContentPublishedEvent> ContentPublishedEvents => Set<ContentPublishedEvent>();
+
+    public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+        => SaveChangesAsync(true, cancellationToken);
+
+    public override async Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess, CancellationToken cancellationToken = default)
+    {
+        ChangeTracker.DetectChanges();
+        var contentChanged = ChangeTracker.Entries().Any(entry =>
+            entry.State is EntityState.Added or EntityState.Modified or EntityState.Deleted
+            && entry.Entity is not User and not ContentPublishedEvent);
+        ContentPublishedEvent? notification = null;
+        if (publishing?.Value.Enabled == true && contentChanged)
+        {
+            notification = new ContentPublishedEvent { CreatedAtUtc = (clock ?? TimeProvider.System).GetUtcNow() };
+            ContentPublishedEvents.Add(notification);
+        }
+        try
+        {
+            return await base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);
+        }
+        catch
+        {
+            // A retry of the same tracked changes must create just one event.
+            if (notification is not null) Entry(notification).State = EntityState.Detached;
+            throw;
+        }
+    }
+
+    public DbSet<FavoriteBook> FavoriteBooks => Set<FavoriteBook>();
+    public DbSet<FavoriteBookTranslation> FavoriteBookTranslations => Set<FavoriteBookTranslation>();
     public DbSet<User> Users => Set<User>();
     public DbSet<SupportedLanguage> SupportedLanguages => Set<SupportedLanguage>();
     public DbSet<Profile> Profiles => Set<Profile>();
@@ -38,6 +71,7 @@ public class SinaHMDbContext(DbContextOptions<SinaHMDbContext> options) : DbCont
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+        modelBuilder.Entity<ContentPublishedEvent>().HasIndex(e => e.CreatedAtUtc);
 
         // Every IEntityTypeConfiguration class in this project (Configurations folder).
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(SinaHMDbContext).Assembly);

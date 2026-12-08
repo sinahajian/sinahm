@@ -19,8 +19,15 @@ internal sealed class ProjectWriter(TranslationService translations, ISkillRepos
         var architectureSkills = await SkillReferences.LoadAsync(skills, request.ArchitectureSkillIds, nameof(request.ArchitectureSkillIds), v, cancellationToken);
         var languageIds = await translations.ResolveAsync(request.Translations, v, cancellationToken);
         v.ForEach(request.Translations, "Translations", (t, field) => v.Required(t.Name, $"{field}.Name"));
+        v.WebUrl(request.GitHubUrl, nameof(request.GitHubUrl));
+        v.WebUrl(request.WebsiteUrl, nameof(request.WebsiteUrl));
+        v.WebUrl(request.DemoUrl, nameof(request.DemoUrl));
+        v.WebUrl(request.AndroidUrl, nameof(request.AndroidUrl));
+        v.WebUrl(request.IosUrl, nameof(request.IosUrl));
         v.ThrowIfInvalid();
 
+        entity.AndroidUrl = request.AndroidUrl.NullIfEmpty();
+        entity.IosUrl = request.IosUrl.NullIfEmpty();
         entity.GitHubUrl = request.GitHubUrl.NullIfEmpty();
         entity.DemoUrl = request.DemoUrl.NullIfEmpty();
         entity.WebsiteUrl = request.WebsiteUrl.NullIfEmpty();

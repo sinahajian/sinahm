@@ -6,6 +6,8 @@ public sealed record SaveProjectRequest : SortableRequest
 {
     public IReadOnlyList<int> TechnologySkillIds { get; init; } = [];
     public IReadOnlyList<int> ArchitectureSkillIds { get; init; } = [];
+    public string? AndroidUrl { get; init; }
+    public string? IosUrl { get; init; }
     public string? GitHubUrl { get; init; }
     public string? DemoUrl { get; init; }
     public string? WebsiteUrl { get; init; }

@@ -19,6 +19,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ResumeSeedChecks", "tests\ResumeSeedChecks\ResumeSeedChecks.csproj", "{5DBF1C17-567A-442B-8F91-C8CDF839170A}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ContentPublishingChecks", "tests\ContentPublishingChecks\ContentPublishingChecks.csproj", "{23378C92-A497-48E9-8652-56FB9DDFFD9D}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -113,11 +115,24 @@ Global
 		{5DBF1C17-567A-442B-8F91-C8CDF839170A}.Release|x64.Build.0 = Release|Any CPU
 		{5DBF1C17-567A-442B-8F91-C8CDF839170A}.Release|x86.ActiveCfg = Release|Any CPU
 		{5DBF1C17-567A-442B-8F91-C8CDF839170A}.Release|x86.Build.0 = Release|Any CPU
+		{23378C92-A497-48E9-8652-56FB9DDFFD9D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{23378C92-A497-48E9-8652-56FB9DDFFD9D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{23378C92-A497-48E9-8652-56FB9DDFFD9D}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{23378C92-A497-48E9-8652-56FB9DDFFD9D}.Debug|x64.Build.0 = Debug|Any CPU
+		{23378C92-A497-48E9-8652-56FB9DDFFD9D}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{23378C92-A497-48E9-8652-56FB9DDFFD9D}.Debug|x86.Build.0 = Debug|Any CPU
+		{23378C92-A497-48E9-8652-56FB9DDFFD9D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{23378C92-A497-48E9-8652-56FB9DDFFD9D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{23378C92-A497-48E9-8652-56FB9DDFFD9D}.Release|x64.ActiveCfg = Release|Any CPU
+		{23378C92-A497-48E9-8652-56FB9DDFFD9D}.Release|x64.Build.0 = Release|Any CPU
+		{23378C92-A497-48E9-8652-56FB9DDFFD9D}.Release|x86.ActiveCfg = Release|Any CPU
+		{23378C92-A497-48E9-8652-56FB9DDFFD9D}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{5DBF1C17-567A-442B-8F91-C8CDF839170A} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{23378C92-A497-48E9-8652-56FB9DDFFD9D} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 	EndGlobalSection
 EndGlobal

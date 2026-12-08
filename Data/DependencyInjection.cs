@@ -26,6 +26,7 @@ public static class DependencyInjection
         services.AddScoped<IWorkExperienceRepository, WorkExperienceRepository>();
         services.AddScoped<IProjectRepository, ProjectRepository>();
         services.AddScoped<IResearchRepository, ResearchRepository>();
+        services.AddScoped<IFavoriteBookRepository, FavoriteBookRepository>();
         services.AddScoped<ICertificationRepository, CertificationRepository>();
         services.AddScoped<ICustomSectionRepository, CustomSectionRepository>();
         services.AddScoped<ICustomSectionItemRepository, CustomSectionItemRepository>();

@@ -18,6 +18,8 @@ using SinaHM.Contracts.Languages;
 using SinaHM.Contracts.Profiles;
 using SinaHM.Contracts.Projects;
 using SinaHM.Contracts.Researches;
+using SinaHM.Contracts.FavoriteBooks;
+using SinaHM.Application.Features.FavoriteBooks.Queries;
 using SinaHM.Contracts.Skills;
 using SinaHM.Contracts.SupportedLanguages;
 using SinaHM.Contracts.WorkExperiences;
@@ -59,6 +61,9 @@ internal static class PublicEndpoints
 
         api.MapGet("/languages", async (IQueryHandler<GetLanguageQuery, IReadOnlyList<LanguageDto>> handler, CancellationToken ct)
             => Results.Ok(await handler.HandleAsync(new(), ct))).WithTags("Languages");
+
+        api.MapGet("/favorite-books", async (string? lang, IQueryHandler<GetFavoriteBookQuery, IReadOnlyList<FavoriteBookDto>> handler, CancellationToken ct)
+            => Results.Ok(await handler.HandleAsync(new(Lang(lang)), ct))).WithTags("FavoriteBooks");
 
         api.MapGet("/researches", async (string? lang, IQueryHandler<GetResearchQuery, IReadOnlyList<ResearchDto>> handler, CancellationToken ct)
             => Results.Ok(await handler.HandleAsync(new(Lang(lang)), ct))).WithTags("Researches");

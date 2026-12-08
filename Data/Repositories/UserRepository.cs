@@ -20,4 +20,7 @@ public class UserRepository(SinaHMDbContext context) : Repository<User>(context)
 
     public async Task<int> CountAsync(CancellationToken cancellationToken = default)
         => await DbSet.CountAsync(cancellationToken);
+
+    public async Task<IReadOnlyList<User>> GetAllAsync(CancellationToken cancellationToken = default)
+        => await DbSet.AsNoTracking().OrderBy(u => u.UserName).ToListAsync(cancellationToken);
 }

@@ -10,6 +10,8 @@ public class Project : SortableEntity, ITranslatable<ProjectTranslation>
 
     public List<Skill> ArchitectureSkills { get; set; } = new();
 
+    public string? AndroidUrl { get; set; }
+    public string? IosUrl { get; set; }
     public string? GitHubUrl { get; set; }
 
     public string? DemoUrl { get; set; }

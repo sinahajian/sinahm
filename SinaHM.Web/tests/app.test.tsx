@@ -49,12 +49,33 @@ beforeEach(() => {
       if (responseMode === 'empty')
         return url.pathname === '/api/profile/' ? new Response(null, { status: 404 }) : json([]);
       switch (url.pathname) {
+        case '/api/favorite-books':
+          return json([
+            {
+              id: 1,
+              title: 'A book I read',
+              author: 'Book author',
+              notes: 'Why I recommend it.',
+              coverImageUrl: '/media/book.jpg',
+            },
+          ]);
         case '/api/profile/':
           return json(profileFixture);
         case '/api/projects/':
-          return json([projectFixture, secondProjectFixture]);
+          return json([
+            {
+              ...projectFixture,
+              androidUrl: 'https://play.google.com/store/apps/details?id=test.app',
+            },
+            secondProjectFixture,
+          ]);
         case '/api/projects/7':
-          return json(projectFixture);
+          return json({
+            ...projectFixture,
+            androidUrl: 'https://play.google.com/store/apps/details?id=test.app',
+            iosUrl: 'https://apps.apple.com/app/id123',
+            websiteUrl: 'https://project.example.test',
+          });
         case '/api/projects/8':
           return json({ ...projectFixture, ...secondProjectFixture });
         case '/api/custom-sections/test-section':
@@ -89,6 +110,43 @@ function openPage(path: string) {
 }
 
 describe('portfolio user flows', () => {
+  it('opens favorite books from navigation and displays its cover, author and notes', async () => {
+    openPage('/en/projects');
+    await screen.findByRole('heading', { name: 'Ideas, engineered.' });
+    await userEvent.click(screen.getByRole('link', { name: 'Favorite books' }));
+    expect(await screen.findByRole('heading', { name: 'A book I read' })).toBeTruthy();
+    expect(screen.getByRole('img', { name: 'A book I read' }).getAttribute('src')).toContain(
+      '/media/book.jpg',
+    );
+    expect(screen.getByText('Book author')).toBeTruthy();
+    expect(screen.getByText('Why I recommend it.')).toBeTruthy();
+    expect(
+      requests.some(
+        (url) => url.pathname === '/api/favorite-books' && url.searchParams.get('lang') === 'en',
+      ),
+    ).toBe(true);
+  });
+  it('shows an honest empty state for books', async () => {
+    responseMode = 'empty';
+    openPage('/en/books');
+    expect(await screen.findByText('Books will appear here as they are added.')).toBeTruthy();
+  });
+  it('shows supplied project destinations on cards and details', async () => {
+    openPage('/en/projects');
+    await screen.findByRole('heading', { name: 'Ideas, engineered.' });
+    const android = await screen.findByRole('link', { name: 'Android app' });
+    expect(android.getAttribute('href')).toBe(
+      'https://play.google.com/store/apps/details?id=test.app',
+    );
+    await userEvent.click(screen.getAllByRole('link', { name: 'View case study' })[0]!);
+    await screen.findByRole('heading', { name: 'Test project', level: 1 });
+    expect(screen.getByRole('link', { name: 'iOS app' }).getAttribute('href')).toBe(
+      'https://apps.apple.com/app/id123',
+    );
+    expect(screen.getByRole('link', { name: 'Website' }).getAttribute('href')).toBe(
+      'https://project.example.test/',
+    );
+  });
   it('replaces initial search tags and updates canonical and schema after navigation', async () => {
     document.head.insertAdjacentHTML(
       'beforeend',
@@ -210,7 +268,7 @@ describe('portfolio user flows', () => {
     expect(screen.getByRole('link', { name: /Download PDF/ }).getAttribute('href')).toContain(
       '/test-cv.pdf',
     );
-    await userEvent.click(screen.getByRole('button', { name: 'Print' }));
+    await userEvent.click(screen.getByRole('button', { name: /Print/ }));
     expect(print).toHaveBeenCalled();
     expect(document.title).toContain('Résumé');
   });

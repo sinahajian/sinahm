@@ -233,3 +233,36 @@ Every web build creates localized HTML, canonical and language links, social met
 structured data, `robots.txt` and `sitemap.xml`. An optional public API snapshot adds real
 project and custom-section pages. See [SEO and keywords](SinaHM.Web/docs/SEO.md) for the build
 commands, keyword strategy and deployment details.
+
+## Favorite books and project links
+
+The **Favorite books** navigation tab opens `/en/books` (also `/de/books` and `/fa/books`).
+Use authenticated `POST /api/admin/favorite-books`, `PUT /api/admin/favorite-books/{id}`
+and `DELETE /api/admin/favorite-books/{id}` to manage books. Each book requires a
+`coverImageUrl` and translated `title`; `author` and translated `notes` are optional.
+Use `isVisible` and `displayOrder` to hide or sort books. The default-language translation
+is required; other languages fall back to it. Read via `GET /api/favorite-books?lang=en`.
+See `Presentation.Api/Presentation.Api.http` for a creation example.
+
+Cover photos use an existing public HTTP(S) image URL or a local `/media/...` URL;
+this feature does not add a file-upload endpoint. Files under `SinaHM.Web/public/media/`
+are included on the next web build.
+
+Project save requests support optional `gitHubUrl`, `websiteUrl`, `demoUrl`,
+`androidUrl` (Google Play or another public Android destination) and `iosUrl`
+(App Store or another public iOS destination). Supplied links appear on cards and
+project detail pages; blank links are omitted. Use HTTP(S) URLs.
+
+Apply the `AddFavoriteBooksAndProjectAppLinks` migration before using these endpoints
+(`dotnet ef database update -p Data -s Presentation.Api`, or automatic migration on
+Docker API startup). Existing books and project data are not replaced. Book pages are
+included in the sitemap and `llms.txt`; build with `SEO_API_BASE_URL` to snapshot book
+content along with the other published content. Rebuild and deploy after changes for
+static SEO output to match the live API.
+
+## Automatic SEO publishing
+
+Content saves can automatically trigger GitHub Actions to rebuild published HTML, the sitemap
+and `llms.txt`, then deploy the web container. A PostgreSQL outbox makes trigger delivery
+retryable and groups quick edits into one build. See [setup and recovery](docs/AUTOMATIC-SEO.md)
+for the one-time GitHub/SSH configuration. Publishing is disabled by default until configured.

@@ -1,8 +1,9 @@
+import { ProjectLinks } from '../components/ProjectLinks';
 import { Link, useParams } from 'react-router';
-import { Github, Globe, CalendarDays, Layers3 } from 'lucide-react';
+import { CalendarDays, Layers3 } from 'lucide-react';
 import { useProject } from '../hooks/usePortfolio';
 import { useLocale } from '../i18n/LocaleProvider';
-import { ContentImage, ExternalLink, Prose, QueryPanel, Tags } from '../components/ui';
+import { ContentImage, Prose, QueryPanel, Tags } from '../components/ui';
 import { Seo } from '../components/Seo';
 import { ArchitectureView } from '../features/architecture/ArchitectureView';
 import NotFoundPage from './NotFoundPage';
@@ -35,17 +36,7 @@ export default function ProjectPage() {
               <h1>{project.name}</h1>
               <p>{project.shortDescription}</p>
               <div className="detail-actions">
-                <ExternalLink href={project.gitHubUrl} className="button button-primary">
-                  <Github size={17} />
-                  {t('repository')}
-                </ExternalLink>
-                <ExternalLink href={project.demoUrl} className="button button-secondary">
-                  <Globe size={17} />
-                  {t('liveDemo')}
-                </ExternalLink>
-                <ExternalLink href={project.websiteUrl} className="button button-secondary">
-                  {t('website')}
-                </ExternalLink>
+                <ProjectLinks project={project} />
               </div>
             </header>
             <ContentImage

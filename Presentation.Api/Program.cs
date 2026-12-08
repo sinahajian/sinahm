@@ -2,6 +2,7 @@ using SinaHM.Application;
 using SinaHM.Data;
 using SinaHM.Infrastructure;
 using SinaHM.Presentation.Api.Endpoints;
+using SinaHM.Presentation.Api.Publishing;
 using SinaHM.Presentation.Api.Setup;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -15,6 +16,8 @@ builder.Services
     .AddData(connectionString)
     .AddJwtAuthentication()
     .AddLoginRateLimiting();
+
+builder.Services.AddContentPublishing(builder.Configuration);
 
 builder.Services.AddProxySupport(builder.Configuration);
 builder.Services.AddHealthChecks().AddDbContextCheck<SinaHMDbContext>();
@@ -32,7 +35,10 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-app.UseHttpsRedirection();
+// Behind the nginx container the API only speaks HTTP; TLS ends at the public proxy.
+if (!app.Configuration.GetValue<bool>("ForwardedHeaders:Enabled"))
+    app.UseHttpsRedirection();
+
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseRateLimiter();

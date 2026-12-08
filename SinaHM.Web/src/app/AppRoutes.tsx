@@ -8,6 +8,7 @@ import SiteLayout from '../layouts/SiteLayout';
 const Home = lazy(() => import('../pages/HomePage'));
 const Projects = lazy(() => import('../pages/ProjectsPage'));
 const Project = lazy(() => import('../pages/ProjectPage'));
+const Books = lazy(() => import('../pages/FavoriteBooksPage'));
 const Resume = lazy(() => import('../pages/ResumePage'));
 const CustomSection = lazy(() => import('../pages/CustomSectionPage'));
 const NotFound = lazy(() => import('../pages/NotFoundPage'));
@@ -29,6 +30,7 @@ export function AppRoutes() {
         }
       >
         <Route index element={<Home />} />
+        <Route path="books" element={<Books />} />
         <Route path="resume" element={<Resume />} />
         <Route path="projects" element={<Projects />} />
         <Route path="projects/:id" element={<Project />} />

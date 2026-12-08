@@ -7,7 +7,7 @@ a path, query, credentials or fragment. A domain change requires a rebuild.
 ## What the build provides
 
 Every `npm run build` generates initial HTML for `/en`, `/de`, `/fa` and each language's
-`/projects` page. These contain readable profile or project introductions, localized titles
+`/projects`, `/resume` and `/books` pages. These contain readable profile or project introductions, localized titles
 and descriptions, canonical URLs, reciprocal `hreflang` links, an English `x-default`,
 Open Graph and Twitter metadata. Homepages contain `ProfilePage`/`Person` JSON-LD.
 The portrait is the default social image. `robots.txt` points to the generated `sitemap.xml`.
@@ -34,7 +34,7 @@ This reads only public endpoints. It adds published projects and custom sections
 languages to the HTML output and sitemap; homepage snapshots also contain profile, work and
 education text. Project pages use `CreativeWork` structured data with their actual technologies.
 There are no guessed project IDs or invented case-study URLs. With the résumé seed, this produces
-15 localized pages. Without an API URL, the six static routes still build independently.
+18 localized pages. Without an API URL, the twelve static routes still build independently.
 
 An explicitly configured but unavailable API fails the build. Enable English, German and Persian
 content before using snapshots. Rebuild and deploy after changing, hiding or deleting content so
@@ -74,11 +74,16 @@ focuses on useful visible text instead. See [Google's supported metadata](https:
 
 ## Hosting and verification
 
-Deploy **all** of `dist/`, including localized directories, `spa.html`, media, crawler files and
-hashed assets. Both nginx configurations try `/<route>/index.html` first, then use `spa.html`
-for routes that React resolves at runtime. Serving the generic root HTML for every URL would
-discard the static SEO work. The root page canonicalizes to `/en`; the interactive root redirect
-can still honor a visitor's saved language.
+Deploy **all** of `dist/`, including localized directories, `spa.html`, `404.html`, media, crawler
+files and hashed assets. Both nginx configurations try `/<route>/index.html` first, then use
+`spa.html`, but **only for real app routes** (`/en|de|fa`, `/projects`, `/projects/<number>`,
+`/resume`, `/books`, `/sections/<slug>`). Any other URL gets HTTP 404 with the `noindex`
+`404.html`, so crawlers never index junk URLs as copies of the home page. `/` answers with a
+302 to `/en`, `/de` or `/fa` based on the browser's `Accept-Language` (crawlers get `/en`, the
+`x-default`); `dist/index.html` stays as a fallback for hosts without that redirect.
+
+The Docker nginx also sends a Content-Security-Policy that allows no inline scripts. That is why
+the theme script lives in `public/theme-init.js` instead of `index.html`; keep it that way.
 
 TLS and DNS for `sinahm.de` must be configured on the deployment host. Redirect any alternate
 host, such as `www.sinahm.de`, to the chosen canonical origin at the edge. Once deployed, inspect
@@ -87,9 +92,9 @@ in the site's Google Search Console account and use URL Inspection to check rend
 Nothing in this implementation publishes the site or configures those external services.
 
 Routes that were not snapshotted use client-side metadata and require JavaScript for their content.
-The static server cannot determine whether a database-backed ID exists; missing dynamic routes
-start with the app shell and gain `noindex` after the API returns 404. Request-time rendering would
-be needed for immediate HTTP 404 responses and always-current social previews on those URLs.
+The static server cannot determine whether a database-backed ID exists; a missing
+`/projects/<number>` or `/sections/<slug>` starts with the app shell and gains `noindex` after the
+API returns 404. Request-time rendering would be needed for an immediate HTTP 404 on those URLs.
 
 Automated coverage checks canonical URLs, language links, valid sitemap XML, Persian RTL,
 safe HTML/JSON-LD encoding, structured data and metadata cleanup during navigation. Build-time
@@ -98,3 +103,45 @@ snapshots were also exercised against the real seeded API and PostgreSQL databas
 The implementation follows Google's guidance on [JavaScript SEO](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics),
 [localized versions](https://developers.google.com/search/docs/specialty/international/localized-versions)
 and [profile structured data](https://developers.google.com/search/docs/appearance/structured-data/profile-page).
+
+## AI search (GEO / AEO)
+
+Generative Engine Optimization (GEO) and Answer Engine Optimization (AEO) describe making
+public content understandable and discoverable in AI answers. The existing localized HTML,
+canonical links, descriptive text and JSON-LD remain the foundation. Standalone project
+JSON-LD includes the author's stable identity, profile URL and confirmed social profiles.
+
+With `SEO_API_BASE_URL`, the home and résumé HTML contain the full résumé (experience with
+bullets, projects, education, grouped skills, certificates, spoken languages, contact links and
+the PDF link when `ResumeUrl` is set), so crawlers that never run JavaScript still read it. Person
+JSON-LD states the location (Köln, NRW, DE), spoken languages, current employer, universities
+(`alumniOf`), certificates (`hasCredential`) and the Persian spelling of the name
+(`alternateName`). Every profile page also names its `WebSite`. Location and languages live in
+`identity` in `src/seo/content.ts`; update them there if they change.
+
+Every build also generates `/llms.txt`: an English **Facts** block (name, role, location,
+experience, education, skills, certificates, languages, contacts, résumé links) that AI assistants
+can quote, followed by a navigation guide derived from the same public routes as the sitemap.
+The sitemap's `<lastmod>` is the build date, which is accurate because the publishing workflow
+rebuilds after every content change. Published project and
+custom-section URLs appear when `SEO_API_BASE_URL` snapshots those pages. Hidden or deleted
+content disappears after a fresh snapshot build and deployment. The HTML head and a
+robots.txt comment point to the guide. It is an optional proposed convention, not a
+ranking guarantee, and does not replace readable HTML or a sitemap.
+
+The wildcard robots.txt policy already allows public-page crawling, including OAI-SearchBot,
+while excluding `/api/`. This change does not alter training-crawler permissions.
+Check that the deployment's CDN, firewall and bot protection also permit search crawling;
+robots.txt cannot override a blocked HTTP request. After deployment, verify `/llms.txt`,
+`/robots.txt`, the sitemap and the source of a real project page without JavaScript.
+Rebuild snapshots after content changes so AI tools do not receive outdated summaries.
+
+References: [Google's AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide),
+[OpenAI crawler controls](https://developers.openai.com/api/docs/bots), and
+[the llms.txt proposal](https://llmstxt.org/). No implementation guarantees a citation or ranking.
+
+## Automatic rebuilds after admin edits
+
+The optional content publishing pipeline rebuilds these artifacts from the public API and
+replaces the web container after successful checks. See [automatic SEO publishing](../../docs/AUTOMATIC-SEO.md)
+for the outbox, GitHub Actions workflow, one-time secrets and deployment setup.

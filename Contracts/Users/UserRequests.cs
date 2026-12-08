@@ -18,6 +18,9 @@ public sealed record LoginRequest
     public string Password { get; init; } = string.Empty;
 }
 
+/// <summary>An admin account as listed by GET /api/admin/users. Never contains the password hash.</summary>
+public sealed record UserDto(int Id, string UserName);
+
 public sealed record LoginResponse
 {
     public required string AccessToken { get; init; }

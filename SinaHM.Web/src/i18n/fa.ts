@@ -1,6 +1,11 @@
 import type { Messages } from './types';
 
 export const fa: Messages = {
+  books: 'کتاب\u200cهای موردعلاقه',
+  booksIntro: 'کتاب\u200cهایی که خوانده\u200cام و دوست داشته\u200cام.',
+  booksEmpty: 'کتاب\u200cها پس از اضافه شدن اینجا نمایش داده می\u200cشوند.',
+  androidApp: 'اپلیکیشن اندروید',
+  iosApp: 'اپلیکیشن iOS',
   home: 'خانه',
   about: 'درباره من',
   projects: 'پروژه‌ها',
@@ -11,7 +16,7 @@ export const fa: Messages = {
   resume: 'رزومه',
   viewResume: 'مشاهده رزومه',
   downloadPdf: 'دانلود PDF',
-  printResume: 'چاپ',
+  printResume: 'چاپ / ذخیره PDF',
   summary: 'خلاصه',
   selectedProjects: 'پروژه‌های منتخب',
   downloadCv: 'دریافت رزومه',

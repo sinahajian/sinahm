@@ -17,7 +17,7 @@ partial class SinaHMDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261206220224_InitialCreate";
+    public override string LastMigrationId => "20261207202449_AddContentPublishedOutbox";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -56,6 +56,24 @@ partial class SinaHMDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("SkillId");
 
                 b.ToTable("ProjectTechnologySkills");
+            });
+
+        modelBuilder.Entity("SinaHM.Data.Publishing.ContentPublishedEvent", b =>
+            {
+                var id = b.Property<long>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bigint");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
+
+                b.Property<DateTimeOffset>("CreatedAtUtc")
+                    .HasColumnType("timestamp with time zone");
+
+                b.HasKey("Id");
+
+                b.HasIndex("CreatedAtUtc");
+
+                b.ToTable("ContentPublishedEvents");
             });
 
         modelBuilder.Entity("SinaHM.Domain.Entities.Certification", b =>
@@ -231,6 +249,32 @@ partial class SinaHMDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("Educations");
             });
 
+        modelBuilder.Entity("SinaHM.Domain.Entities.FavoriteBook", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
+
+                b.Property<string>("Author")
+                    .HasColumnType("text");
+
+                b.Property<string>("CoverImageUrl")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<int>("DisplayOrder")
+                    .HasColumnType("integer");
+
+                b.Property<bool>("IsVisible")
+                    .HasColumnType("boolean");
+
+                b.HasKey("Id");
+
+                b.ToTable("FavoriteBooks");
+            });
+
         modelBuilder.Entity("SinaHM.Domain.Entities.Language", b =>
             {
                 var id = b.Property<int>("Id")
@@ -301,6 +345,9 @@ partial class SinaHMDbContextModelSnapshot : ModelSnapshot
 
                 NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
 
+                b.Property<string>("AndroidUrl")
+                    .HasColumnType("text");
+
                 b.Property<string>("CoverImageUrl")
                     .HasColumnType("text");
 
@@ -319,6 +366,9 @@ partial class SinaHMDbContextModelSnapshot : ModelSnapshot
                 b.PrimitiveCollection<List<string>>("Images")
                     .IsRequired()
                     .HasColumnType("text[]");
+
+                b.Property<string>("IosUrl")
+                    .HasColumnType("text");
 
                 b.Property<bool>("IsFeatured")
                     .HasColumnType("boolean");
@@ -659,6 +709,38 @@ partial class SinaHMDbContextModelSnapshot : ModelSnapshot
                     .IsUnique();
 
                 b.ToTable("EducationTranslations");
+            });
+
+        modelBuilder.Entity("SinaHM.Domain.Translations.FavoriteBookTranslation", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
+
+                b.Property<int>("FavoriteBookId")
+                    .HasColumnType("integer");
+
+                b.Property<string>("Notes")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<int>("SupportedLanguageId")
+                    .HasColumnType("integer");
+
+                b.Property<string>("Title")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.HasKey("Id");
+
+                b.HasIndex("SupportedLanguageId");
+
+                b.HasIndex("FavoriteBookId", "SupportedLanguageId")
+                    .IsUnique();
+
+                b.ToTable("FavoriteBookTranslations");
             });
 
         modelBuilder.Entity("SinaHM.Domain.Translations.ProfileTranslation", b =>
@@ -1005,6 +1087,25 @@ partial class SinaHMDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("SupportedLanguage");
             });
 
+        modelBuilder.Entity("SinaHM.Domain.Translations.FavoriteBookTranslation", b =>
+            {
+                b.HasOne("SinaHM.Domain.Entities.FavoriteBook", "FavoriteBook")
+                    .WithMany("Translations")
+                    .HasForeignKey("FavoriteBookId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("SinaHM.Domain.Entities.SupportedLanguage", "SupportedLanguage")
+                    .WithMany()
+                    .HasForeignKey("SupportedLanguageId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("FavoriteBook");
+
+                b.Navigation("SupportedLanguage");
+            });
+
         modelBuilder.Entity("SinaHM.Domain.Translations.ProfileTranslation", b =>
             {
                 b.HasOne("SinaHM.Domain.Entities.Profile", "Profile")
@@ -1133,6 +1234,11 @@ partial class SinaHMDbContextModelSnapshot : ModelSnapshot
             });
 
         modelBuilder.Entity("SinaHM.Domain.Entities.Education", b =>
+            {
+                b.Navigation("Translations");
+            });
+
+        modelBuilder.Entity("SinaHM.Domain.Entities.FavoriteBook", b =>
             {
                 b.Navigation("Translations");
             });

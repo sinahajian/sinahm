@@ -29,9 +29,31 @@ Content-Type: application/json
 
 { "level": "Expert", "translations": [ { "langCode": "en", "name": "C#" } ] }
 
+### Admin: list users (id + user name)
+GET {{host}}/api/admin/users
+Authorization: Bearer {{token}}
+
 ### Admin: change my password
 PUT {{host}}/api/admin/users/me/password
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
 { "currentPassword": "your-password", "newPassword": "a-new-password" }
+
+### Add a favorite book (cover URL is an existing public image or /media/... path)
+POST {{host}}/api/admin/favorite-books
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "coverImageUrl": "/media/my-book.jpg",
+  "author": "Author name",
+  "displayOrder": 0,
+  "isVisible": true,
+  "translations": [
+    { "langCode": "en", "title": "Book title", "notes": "Why I enjoyed reading it." }
+  ]
+}
+
+### Public favorite books
+GET {{host}}/api/favorite-books?lang=en

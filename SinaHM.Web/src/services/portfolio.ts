@@ -1,6 +1,7 @@
 import { queryOptions } from '@tanstack/react-query';
 import { get, getOptional } from './client';
 import type {
+  FavoriteBook,
   Profile,
   Skill,
   Project,
@@ -23,6 +24,7 @@ const localized = <T>(key: string, path: string, lang: string) =>
   });
 
 export const portfolio = {
+  books: (lang: string) => localized<FavoriteBook[]>('favorite-books', '/favorite-books', lang),
   profile: (lang: string) =>
     queryOptions({
       queryKey: ['profile', lang],

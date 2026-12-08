@@ -30,6 +30,9 @@ export interface ProjectSummary {
   type: string;
   status: string;
   isFeatured: boolean;
+  androidUrl?: string | null;
+  iosUrl?: string | null;
+  websiteUrl?: string | null;
   gitHubUrl: string | null;
   demoUrl: string | null;
   technologySkills: SkillSummary[];
@@ -39,7 +42,6 @@ export interface Project extends ProjectSummary {
   description: string;
   overview: string;
   myResponsibilities: string | null;
-  websiteUrl: string | null;
   images: string[];
   startDate: string | null;
   endDate: string | null;
@@ -136,4 +138,12 @@ export interface CustomSectionDetails extends Omit<CustomSection, 'showInDock'> 
     imageUrl: string | null;
     link: string | null;
   }[];
+}
+
+export interface FavoriteBook {
+  id: number;
+  title: string;
+  notes: string;
+  author: string | null;
+  coverImageUrl: string;
 }

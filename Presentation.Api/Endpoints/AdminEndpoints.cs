@@ -12,6 +12,7 @@ using SinaHM.Application.Features.Researches.Commands;
 using SinaHM.Application.Features.Skills.Commands;
 using SinaHM.Application.Features.SupportedLanguages.Commands;
 using SinaHM.Application.Features.Users.Commands;
+using SinaHM.Application.Features.Users.Queries;
 using SinaHM.Application.Features.WorkExperiences.Commands;
 using SinaHM.Contracts.Certifications;
 using SinaHM.Contracts.Common;
@@ -22,6 +23,8 @@ using SinaHM.Contracts.Languages;
 using SinaHM.Contracts.Profiles;
 using SinaHM.Contracts.Projects;
 using SinaHM.Contracts.Researches;
+using SinaHM.Contracts.FavoriteBooks;
+using SinaHM.Application.Features.FavoriteBooks.Commands;
 using SinaHM.Contracts.Skills;
 using SinaHM.Contracts.SupportedLanguages;
 using SinaHM.Contracts.Users;
@@ -48,6 +51,8 @@ internal static class AdminEndpoints
             "/certifications", "Admin: Certifications", r => new(r), (id, r) => new(id, r), id => new(id));
         admin.MapCrud<SaveLanguageRequest, CreateLanguageCommand, UpdateLanguageCommand, DeleteLanguageCommand>(
             "/languages", "Admin: Languages", r => new(r), (id, r) => new(id, r), id => new(id));
+        admin.MapCrud<SaveFavoriteBookRequest, CreateFavoriteBookCommand, UpdateFavoriteBookCommand, DeleteFavoriteBookCommand>(
+            "/favorite-books", "Admin: FavoriteBooks", r => new(r), (id, r) => new(id, r), id => new(id));
         admin.MapCrud<SaveResearchRequest, CreateResearchCommand, UpdateResearchCommand, DeleteResearchCommand>(
             "/researches", "Admin: Researches", r => new(r), (id, r) => new(id, r), id => new(id));
         admin.MapCrud<SaveWorkExperienceRequest, CreateWorkExperienceCommand, UpdateWorkExperienceCommand, DeleteWorkExperienceCommand>(
@@ -62,6 +67,8 @@ internal static class AdminEndpoints
             "/supported-languages", "Admin: SupportedLanguages", r => new(r), (id, r) => new(id, r), id => new(id));
 
         var users = admin.MapGroup("/users").WithTags("Admin: Users");
+        users.MapGet("/", async (IQueryHandler<GetUsersQuery, IReadOnlyList<UserDto>> handler, CancellationToken ct)
+            => Results.Ok(await handler.HandleAsync(new(), ct)));
         users.MapPost("/", async (CreateUserRequest request, ICommandHandler<CreateUserCommand, int> handler, CancellationToken ct)
             => Results.Created((string?)null, new CreatedResponse(await handler.HandleAsync(new(request), ct))));
         users.MapDelete("/{id:int}", async (int id, ICommandHandler<DeleteUserCommand> handler, CancellationToken ct) =>

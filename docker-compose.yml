@@ -34,9 +34,20 @@ services:
       AdminSeed__UserName: ${ADMIN_USERNAME:-}
       AdminSeed__Password: ${ADMIN_PASSWORD:-}
       Database__MigrateOnStartup: "true"
+      ContentPublishing__Enabled: ${CONTENT_PUBLISHING_ENABLED:-false}
+      ContentPublishing__Repository: ${CONTENT_PUBLISHING_REPOSITORY:-sinahajian/sinahm}
+      ContentPublishing__GitHubToken: ${CONTENT_PUBLISHING_GITHUB_TOKEN:-}
+      ContentPublishing__QuietPeriodSeconds: ${CONTENT_PUBLISHING_QUIET_SECONDS:-30}
       ResumeSeed__Enabled: ${RESUME_SEED_ENABLED:-false}
       # The API is only reachable through nginx, so its forwarded headers can be trusted.
       ForwardedHeaders__Enabled: "true"
+    # The runtime image has no curl/wget, so bash asks /health over a plain TCP socket.
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /health HTTP/1.0\\r\\nHost: localhost\\r\\n\\r\\n' >&3 && grep -q Healthy <&3"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
     # No "ports": the API is not published; only the web container can reach it.
 
   web:
@@ -47,7 +58,8 @@ services:
         SEO_API_BASE_URL: ${SEO_API_BASE_URL:-}
     restart: unless-stopped
     depends_on:
-      - api
+      api:
+        condition: service_healthy
     ports:
       - "${WEB_PORT:-8080}:80"
 

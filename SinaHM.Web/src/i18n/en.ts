@@ -1,4 +1,9 @@
 export const en = {
+  books: 'Favorite books',
+  booksIntro: 'Books I’ve read and enjoyed.',
+  booksEmpty: 'Books will appear here as they are added.',
+  androidApp: 'Android app',
+  iosApp: 'iOS app',
   home: 'Home',
   about: 'About',
   projects: 'Projects',
@@ -9,7 +14,7 @@ export const en = {
   resume: 'Résumé',
   viewResume: 'View résumé',
   downloadPdf: 'Download PDF',
-  printResume: 'Print',
+  printResume: 'Print / Save PDF',
   summary: 'Summary',
   selectedProjects: 'Selected projects',
   downloadCv: 'Download CV',

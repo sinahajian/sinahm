@@ -20,12 +20,11 @@
     <title>Sina Hajianmanesh — Software Engineer</title>
     <!-- seo:end -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <script>
-      try {
-        const theme = localStorage.getItem('sinahm-theme');
-        document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
-      } catch {}
-    </script>
+    <link rel="help" type="text/plain" href="/llms.txt" title="AI-readable site guide" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- A file, not inline: the Content-Security-Policy in nginx.conf allows no inline scripts. -->
+    <script src="/theme-init.js"></script>
   </head>
   <body>
     <div id="root"></div>

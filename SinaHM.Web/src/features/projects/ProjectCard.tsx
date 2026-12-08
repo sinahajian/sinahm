@@ -1,8 +1,9 @@
+import { ProjectLinks } from '../../components/ProjectLinks';
 import { Link } from 'react-router';
-import { Github, Globe, Braces, Layers3 } from 'lucide-react';
+import { Braces, Layers3 } from 'lucide-react';
 import type { ProjectSummary } from '../../types/contracts';
 import { useLocale } from '../../i18n/LocaleProvider';
-import { ContentImage, ExternalLink, Tags } from '../../components/ui';
+import { ContentImage, Tags } from '../../components/ui';
 
 export function ProjectCard({ project, index = 0 }: { project: ProjectSummary; index?: number }) {
   const { locale, t, label } = useLocale();
@@ -45,18 +46,7 @@ export function ProjectCard({ project, index = 0 }: { project: ProjectSummary; i
             {t('caseStudy')}
           </Link>
           <div>
-            <ExternalLink href={project.gitHubUrl} className="icon-button">
-              <Github size={17} />
-              <span className="sr-only">
-                {t('repository')}: {project.name}
-              </span>
-            </ExternalLink>
-            <ExternalLink href={project.demoUrl} className="icon-button">
-              <Globe size={17} />
-              <span className="sr-only">
-                {t('liveDemo')}: {project.name}
-              </span>
-            </ExternalLink>
+            <ProjectLinks project={project} />
           </div>
         </div>
       </div>

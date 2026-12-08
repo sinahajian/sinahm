@@ -10,4 +10,7 @@ public interface IUserRepository : IRepository<User>
     Task<bool> UserNameExistsAsync(string userName, CancellationToken cancellationToken = default);
 
     Task<int> CountAsync(CancellationToken cancellationToken = default);
+
+    /// <summary>All users ordered by user name (read-only).</summary>
+    Task<IReadOnlyList<User>> GetAllAsync(CancellationToken cancellationToken = default);
 }

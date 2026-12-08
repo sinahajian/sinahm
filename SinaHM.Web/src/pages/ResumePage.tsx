@@ -7,6 +7,7 @@ import {
   useContacts,
   useEducation,
   useExperience,
+  usePersonFacts,
   useProfile,
   useProjects,
   useResearch,
@@ -17,7 +18,7 @@ import { ContactIcon } from '../components/ContactIcon';
 import { ContentImage, ErrorState, ExternalLink, LoadingCards, Prose } from '../components/ui';
 import { Seo } from '../components/Seo';
 import { contactUrl } from '../utils/contacts';
-import { identity } from '../seo/content';
+import { personName } from '../seo/content';
 import type { Skill } from '../types/contracts';
 
 /**
@@ -28,10 +29,11 @@ export default function ResumePage() {
   const { locale, t } = useLocale();
   const profile = useProfile();
   const data = profile.data;
+  const facts = usePersonFacts();
 
   return (
     <div className="resume-page">
-      <Seo page="resume" profile={data} />
+      <Seo page="resume" profile={data} facts={facts} />
 
       <div className="resume-toolbar">
         <Link to={`/${locale}`} className="breadcrumb">
@@ -73,10 +75,10 @@ export default function ResumePage() {
 }
 
 function ResumeHeader() {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
   const profile = useProfile().data;
   const contacts = useContacts().data ?? [];
-  const name = profile?.fullName || identity.name;
+  const name = personName(locale, profile);
   return (
     <header className="resume-header">
       <ContentImage src={profile?.photoUrl} alt={name} className="resume-photo" eager />

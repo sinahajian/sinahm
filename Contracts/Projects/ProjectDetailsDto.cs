@@ -10,6 +10,8 @@ public sealed record ProjectDetailsDto
     public required string Description { get; init; }
     public required string Overview { get; init; }
     public string? MyResponsibilities { get; init; }
+    public string? AndroidUrl { get; init; }
+    public string? IosUrl { get; init; }
     public string? GitHubUrl { get; init; }
     public string? DemoUrl { get; init; }
     public string? WebsiteUrl { get; init; }
