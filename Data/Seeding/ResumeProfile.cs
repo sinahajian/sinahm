@@ -17,7 +17,7 @@ internal static class ResumeProfile
     public static Profile Create(IReadOnlyList<SupportedLanguage> languages) => new()
     {
         FirstName = "Sina",
-        LastName = "Hajianmanesh",
+        LastName = "Manesh",
         PhotoUrl = "/media/sina-hajianmanesh.png",
         // Availability is not stated in the resume; do not infer it from employment dates.
         IsAvailable = false,
@@ -32,9 +32,9 @@ internal static class ResumeProfile
                 "Softwareentwickler in Köln für C#/.NET-Backends, ASP.NET-Core-Webanwendungen und APIs. Erfahrung mit PostgreSQL, SQL Server, Docker und Microservices.",
                 "مهندس نرم‌افزار ساکن کلن با تجربه در توسعه بک‌اند C# و دات‌نت، برنامه‌های وب ASP.NET Core و APIها؛ با PostgreSQL، SQL Server، Docker و میکروسرویس‌ها."),
             AboutMe = Text(code,
-                "I develop backend and enterprise applications with C# and .NET. My work includes telecommunications services, payment processing, customer management and business-process automation.\n\nFor Sprachschule Berger in Cologne, I completed a multilingual ASP.NET Core 9 platform with teacher and student portals, task management and role-based access. I value clear software boundaries, SOLID principles, Domain-Driven Design and Clean Code, and have supported and onboarded junior developers.",
-                "Ich entwickle Backend- und Unternehmensanwendungen mit C# und .NET. Meine Arbeit umfasst Telekommunikationsdienste, Zahlungsabwicklung, Kundenverwaltung und die Automatisierung betrieblicher Abläufe.\n\nFür die Sprachschule Berger in Köln habe ich eine mehrsprachige Plattform mit ASP.NET Core 9, Lehrer- und Schülerportalen, Aufgabenverwaltung und rollenbasierten Zugriffsrechten umgesetzt. Klare Softwaregrenzen, SOLID-Prinzipien, Domain-Driven Design und Clean Code sind mir wichtig. Außerdem habe ich Junior-Entwickler fachlich unterstützt und eingearbeitet.",
-                "من برنامه‌های بک‌اند و سازمانی را با C# و دات‌نت توسعه می‌دهم. تجربه‌ام شامل خدمات مخابراتی، پردازش پرداخت، مدیریت مشتریان و خودکارسازی فرایندهای کسب‌وکار است.\n\nبرای مدرسه زبان Berger در کلن، یک پلتفرم چندزبانه با ASP.NET Core 9، پنل معلم و دانش‌آموز، مدیریت تکالیف و کنترل دسترسی مبتنی بر نقش پیاده‌سازی کردم. مرزبندی روشن نرم‌افزار، اصول SOLID، طراحی دامنه‌محور و کدنویسی تمیز برایم اهمیت دارند. همچنین در آموزش و راهنمایی توسعه‌دهندگان تازه‌کار همکاری داشته‌ام."),
+                "I develop backend and enterprise applications with C# and .NET. My work includes telecommunications services, payment processing, customer management and business-process automation.\n\nFor Sprachschule Berger in Cologne, I completed a multilingual ASP.NET Core 9 platform with teacher and student portals, task management and role-based access. I value clear software boundaries, SOLID principles, Domain-Driven Design and Clean Code, and have supported and onboarded junior developers.\n\nMy current projects include ContinualETC, a research project on continual learning for encrypted network traffic classification, and DeutschRoom, a Unity learning game developed in a team.",
+                "Ich entwickle Backend- und Unternehmensanwendungen mit C# und .NET. Meine Arbeit umfasst Telekommunikationsdienste, Zahlungsabwicklung, Kundenverwaltung und die Automatisierung betrieblicher Abläufe.\n\nFür die Sprachschule Berger in Köln habe ich eine mehrsprachige Plattform mit ASP.NET Core 9, Lehrer- und Schülerportalen, Aufgabenverwaltung und rollenbasierten Zugriffsrechten umgesetzt. Klare Softwaregrenzen, SOLID-Prinzipien, Domain-Driven Design und Clean Code sind mir wichtig. Außerdem habe ich Junior-Entwickler fachlich unterstützt und eingearbeitet.\n\nAktuell arbeite ich an ContinualETC, einem Forschungsprojekt zum kontinuierlichen Lernen für die Klassifikation verschlüsselten Netzwerkverkehrs, und entwickle DeutschRoom, ein Unity-Lernspiel, im Team.",
+                "من برنامه‌های بک‌اند و سازمانی را با C# و دات‌نت توسعه می‌دهم. تجربه‌ام شامل خدمات مخابراتی، پردازش پرداخت، مدیریت مشتریان و خودکارسازی فرایندهای کسب‌وکار است.\n\nبرای مدرسه زبان Berger در کلن، یک پلتفرم چندزبانه با ASP.NET Core 9، پنل معلم و دانش‌آموز، مدیریت تکالیف و کنترل دسترسی مبتنی بر نقش پیاده‌سازی کردم. مرزبندی روشن نرم‌افزار، اصول SOLID، طراحی دامنه‌محور و کدنویسی تمیز برایم اهمیت دارند. همچنین در آموزش و راهنمایی توسعه‌دهندگان تازه‌کار همکاری داشته‌ام.\n\nدر حال حاضر روی ContinualETC، پژوهشی درباره یادگیری مستمر برای طبقه‌بندی ترافیک رمزگذاری‌شده شبکه، و DeutschRoom، یک بازی آموزشی تیمی با Unity، کار می‌کنم."),
             Location = Text(code, "Cologne, Germany", "Köln, Deutschland", "کلن، آلمان"),
             // The supplied PDF contains private address/referee details, so it is not published as a download.
             ResumeUrl = null,
@@ -44,7 +44,7 @@ internal static class ResumeProfile
     public static Contact[] Contacts() =>
     [
         new() { Type = ContactType.Email, Value = "Sina.hajian@protonmail.com", Url = "mailto:Sina.hajian@protonmail.com", DisplayOrder = 0 },
-        new() { Type = ContactType.LinkedIn, Value = "Sina Hajianmanesh", Url = "https://www.linkedin.com/in/sina-h/", DisplayOrder = 1 },
+        new() { Type = ContactType.LinkedIn, Value = "Sina Manesh", Url = "https://www.linkedin.com/in/sina-h/", DisplayOrder = 1 },
         new() { Type = ContactType.GitHub, Value = "sinahajian", Url = "https://github.com/sinahajian", DisplayOrder = 2 },
     ];
 

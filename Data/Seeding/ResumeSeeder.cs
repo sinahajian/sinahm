@@ -23,7 +23,13 @@ public sealed class ResumeSeeder(SinaHMDbContext context)
         context.Languages.AddRange(ResumeProfile.SpokenLanguages());
         context.Skills.AddRange(skills.Values);
         context.WorkExperiences.AddRange(ResumeExperience.Create(languages, skills));
-        context.Projects.Add(ResumeProjectsAndEducation.BergerPlatform(languages, skills));
+        var berger = ResumeProjectsAndEducation.BergerPlatform(languages, skills);
+        berger.DisplayOrder = 2;
+        context.Projects.AddRange(
+            ResumeCurrentWork.DeutschRoom(languages, skills),
+            ResumeCurrentWork.Portfolio(languages, skills),
+            berger);
+        context.Researches.Add(ResumeCurrentWork.ContinualEtc(languages));
         context.Educations.AddRange(
             ResumeProjectsAndEducation.ComputerScienceDegree(languages),
             ResumeProjectsAndEducation.AerospaceDegree(languages));
