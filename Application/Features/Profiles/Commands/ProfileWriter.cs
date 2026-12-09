@@ -18,6 +18,7 @@ internal sealed class ProfileWriter(TranslationService translations) : IEntityWr
 
         entity.FirstName = request.FirstName.Clean();
         entity.LastName = request.LastName.Clean();
+        entity.DisplayName = request.DisplayName.NullIfEmpty();
         entity.IsAvailable = request.IsAvailable;
         entity.PhotoUrl = request.PhotoUrl.NullIfEmpty();
         entity.ApplyOrdering(request);

@@ -15,7 +15,7 @@ internal static class ResumeCommunity
         {
             Name = Text(code, "Community & volunteering", "Soziales Engagement", "فعالیت‌های اجتماعی و داوطلبانه"),
             ShortDescription = Text(code, "Supporting children through education, care and software.", "Unterstützung von Kindern durch Bildung, Betreuung und Software.", "حمایت از کودکان از طریق آموزش، مراقبت و نرم‌افزار."),
-            Description = Text(code, "Volunteer work with the Aliasghar charity in Iran, 2015–2023, alongside voluntary teaching and software contributions described in the resume.", "Ehrenamtliche Mitarbeit bei der Wohltätigkeitsorganisation Aliasghar im Iran, 2015–2023, sowie die im Lebenslauf beschriebenen ehrenamtlichen Lehr- und Softwaretätigkeiten.", "همکاری داوطلبانه با خیریه علی‌اصغر در ایران از ۲۰۱۵ تا ۲۰۲۳، همراه با فعالیت‌های آموزشی و نرم‌افزاری داوطلبانه ذکرشده در رزومه."),
+            Description = Text(code, "Volunteer work with the Aliasghar charity in Iran, 2015–2023, alongside voluntary teaching and software contributions.", "Ehrenamtliche Mitarbeit bei der Wohltätigkeitsorganisation Aliasghar im Iran, 2015–2023, sowie ehrenamtliche Lehr- und Softwaretätigkeiten.", "همکاری داوطلبانه با خیریه علی‌اصغر در ایران از ۲۰۱۵ تا ۲۰۲۳، همراه با فعالیت‌های آموزشی و نرم‌افزاری داوطلبانه."),
         }),
         Items =
         [
@@ -58,9 +58,9 @@ internal static class ResumeCommunity
                 {
                     Title = "Starbucks",
                     Description = Text(code,
-                        "Cologne, Germany. January 2025 – present, as stated in the supplied resume. Customer service in a busy international environment, teamwork, time management and reliable handling of daily operations.",
-                        "Köln, Deutschland. Januar 2025 – heute, laut bereitgestelltem Lebenslauf. Kundenservice in einem dynamischen, internationalen Umfeld mit hohem Kundenaufkommen; Teamarbeit, Zeitmanagement und zuverlässige Abwicklung täglicher Betriebsabläufe.",
-                        "کلن، آلمان. ژانویه ۲۰۲۵ تا اکنون، مطابق رزومه ارائه‌شده. خدمات مشتریان در محیط بین‌المللی پرتردد، کار تیمی، مدیریت زمان و انجام قابل‌اعتماد عملیات روزانه."),
+                        "Cologne, Germany. January 2025 – present. Customer service in a busy international environment, teamwork, time management and reliable handling of daily operations.",
+                        "Köln, Deutschland. Januar 2025 – heute. Kundenservice in einem dynamischen, internationalen Umfeld mit hohem Kundenaufkommen; Teamarbeit, Zeitmanagement und zuverlässige Abwicklung täglicher Betriebsabläufe.",
+                        "کلن، آلمان. ژانویه ۲۰۲۵ تا اکنون. خدمات مشتریان در محیط بین‌المللی پرتردد، کار تیمی، مدیریت زمان و انجام قابل‌اعتماد عملیات روزانه."),
                 }),
             },
         ],

@@ -1,10 +1,10 @@
 # SinaHM.Web
 
-A React portfolio for Sina Hajianmanesh, connected to the existing `Presentation.Api` project. The frontend is a static application; the current .NET projects continue to own content, validation, authentication, and persistence.
+A React portfolio for Sina Manesh, connected to the existing `Presentation.Api` project. The frontend is a static application; the current .NET projects continue to own content, validation, authentication, and persistence.
 
 ## Start here
 
-Requirements: Node.js 22.12 or newer, npm, and the existing API with its PostgreSQL database configured.
+Requirements: Node.js 22.13+ (22.x) or 24+, matching the lint tooling, npm, and the existing API with its PostgreSQL database configured.
 
 From this directory:
 
@@ -23,6 +23,16 @@ dotnet run --project Presentation.Api --launch-profile http
 The Vite development proxy sends `/api` requests to `http://localhost:5062`, matching `Presentation.Api/Properties/launchSettings.json`. Configure the existing API's connection string and authentication settings through its normal configuration or user-secrets mechanism. The frontend does not contain database credentials, tokens, or an admin login.
 
 If the API is unavailable, the site shows retry actions. Missing content shows empty states. Production code never substitutes invented projects, work history, statistics, or contact details. Test fixtures live exclusively under `tests/`.
+
+### Validation
+
+```sh
+npm run typecheck
+npm run lint
+npm run format:check
+npm test
+npm run build
+```
 
 ### Configuration
 

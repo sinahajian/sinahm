@@ -1,5 +1,11 @@
 using SinaHM.ResumeSeedChecks;
 
+if (args.Contains("--unit"))
+{
+    ResumeSeedUnitChecks.Run();
+    return 0;
+}
+
 var connection = Environment.GetEnvironmentVariable("SEED_TEST_CONNECTION");
 if (string.IsNullOrWhiteSpace(connection))
 {

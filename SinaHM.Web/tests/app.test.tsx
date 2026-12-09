@@ -17,11 +17,13 @@ import {
 let requests: URL[];
 let responseMode: 'content' | 'empty' | 'error';
 let enabledLanguages = languagesFixture;
+let resumeUrl: string | null = profileFixture.resumeUrl;
 
 beforeEach(() => {
   requests = [];
   responseMode = 'content';
   enabledLanguages = languagesFixture;
+  resumeUrl = profileFixture.resumeUrl;
   localStorage.clear();
   vi.stubGlobal(
     'matchMedia',
@@ -60,7 +62,7 @@ beforeEach(() => {
             },
           ]);
         case '/api/profile/':
-          return json(profileFixture);
+          return json({ ...profileFixture, resumeUrl });
         case '/api/projects/':
           return json([
             {
@@ -80,6 +82,8 @@ beforeEach(() => {
           return json({ ...projectFixture, ...secondProjectFixture });
         case '/api/custom-sections/test-section':
           return json(sectionFixture);
+        case '/api/languages':
+          return json([{ id: 1, name: 'English', level: 'B2', certificate: null }]);
         case '/api/contacts':
           return json([{ id: 1, type: 'Email', value: 'test@example.test', url: null }]);
         default:
@@ -259,6 +263,58 @@ describe('portfolio user flows', () => {
       '/en/resume',
     );
   });
+  it('offers the two-page print CV, without projects, when no CV file is published', async () => {
+    resumeUrl = null;
+    const print = vi.fn();
+    window.print = print;
+    openPage('/en');
+    const links = await screen.findAllByRole('link', { name: /Download CV/ });
+    expect(links[0]?.getAttribute('href')).toBe('/en/resume?download=1');
+    cleanup();
+    openPage('/en/resume?download=1');
+    await waitFor(() => expect(print).toHaveBeenCalledTimes(1));
+    const projects = screen.getByRole('heading', { name: 'Selected projects' }).closest('section');
+    expect(projects?.className).toContain('screen-only');
+    await userEvent.click(screen.getByRole('button', { name: /Download PDF/ }));
+    expect(print).toHaveBeenCalledTimes(2);
+    // The header button works again on the résumé page itself.
+    await userEvent.click(screen.getAllByRole('link', { name: /Download CV/ })[0]!);
+    await waitFor(() => expect(print).toHaveBeenCalledTimes(3));
+  });
+  it('cancels automatic printing when the CV page is left while fonts are loading', async () => {
+    resumeUrl = null;
+    const print = vi.fn();
+    window.print = print;
+    let resolveFonts!: () => void;
+    const ready = new Promise<void>((resolve) => {
+      resolveFonts = resolve;
+    });
+    const original = Object.getOwnPropertyDescriptor(document, 'fonts');
+    const getFonts = vi.fn(() => ({ ready }));
+    Object.defineProperty(document, 'fonts', { configurable: true, get: getFonts });
+    try {
+      const page = openPage('/en/resume?download=1');
+      await waitFor(() => expect(getFonts).toHaveBeenCalled());
+      page.unmount();
+      resolveFonts();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      expect(print).not.toHaveBeenCalled();
+    } finally {
+      resolveFonts();
+      if (original) Object.defineProperty(document, 'fonts', original);
+      else Reflect.deleteProperty(document, 'fonts');
+    }
+  });
+  it.each([
+    ['de', 'Englisch'],
+    ['fa', 'انگلیسی'],
+  ] as const)('localizes language names on the %s print CV', async (locale, name) => {
+    openPage(`/${locale}/resume`);
+    expect(await screen.findByText(name)).toBeTruthy();
+    expect(screen.queryByText('English')).toBeNull();
+    expect(screen.getByText('B2')).toBeTruthy();
+  });
+
   it('shows a readable résumé that can be printed or downloaded', async () => {
     const print = vi.fn();
     window.print = print;

@@ -59,13 +59,13 @@ consistent with visible content. The renderer never executes HTML supplied by th
 
 ## Keyword focus
 
-| Page / language       | Main phrases                                                        | Supporting topics                                        |
-| --------------------- | ------------------------------------------------------------------- | -------------------------------------------------------- |
-| German profile        | Sina Hajianmanesh, .NET Entwickler Köln, C# Softwareentwickler Köln | ASP.NET Core, Backend-Entwicklung, Web-APIs              |
-| English profile       | Sina Hajianmanesh, .NET developer Cologne, C# software engineer     | backend development, ASP.NET Core, software architecture |
-| Persian profile       | سینا حاجیان‌منش، توسعه‌دهنده دات‌نت در کلن، برنامه‌نویس C#          | توسعه بک‌اند، ASP.NET Core، طراحی نرم‌افزار              |
-| Berger project        | multilingual ASP.NET Core platform, mehrsprachige Lernplattform     | Razor Pages, PostgreSQL, Docker, role-based access       |
-| Skills and experience | C#, .NET, SQL Server, PostgreSQL, Docker                            | Microservices, SOLID, Domain-Driven Design, Clean Code   |
+| Page / language       | Main phrases                                                    | Supporting topics                                        |
+| --------------------- | --------------------------------------------------------------- | -------------------------------------------------------- |
+| German profile        | Sina Manesh, .NET Entwickler Köln, C# Softwareentwickler Köln   | ASP.NET Core, Backend-Entwicklung, Web-APIs              |
+| English profile       | Sina Manesh, .NET developer Cologne, C# software engineer       | backend development, ASP.NET Core, software architecture |
+| Persian profile       | سینا منش، توسعه‌دهنده دات‌نت در کلن، برنامه‌نویس C#             | توسعه بک‌اند، ASP.NET Core، طراحی نرم‌افزار              |
+| Berger project        | multilingual ASP.NET Core platform, mehrsprachige Lernplattform | ASP.NET Core MVC, PostgreSQL, Docker, role-based access  |
+| Skills and experience | C#, .NET, SQL Server, PostgreSQL, Docker                        | Microservices, SOLID, Domain-Driven Design, Clean Code   |
 
 These are content targets based on the résumé, not measured search-volume results. Use the
 terms naturally in titles, summaries, headings and project descriptions. No hidden keyword lists

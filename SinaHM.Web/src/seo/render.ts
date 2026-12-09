@@ -1,4 +1,5 @@
 import type { Locale } from '../i18n/types';
+import { spokenLanguageName } from '../i18n/spokenLanguages';
 import { messages } from '../i18n/messages';
 import type {
   Certification,
@@ -157,7 +158,7 @@ function languagesContent(locale: Locale, items: SpokenLanguage[]) {
   if (!items.length) return '';
   const rows = items.map(
     (item) =>
-      `${escapeHtml(item.name)}: ${escapeHtml(label(locale, item.level))}${item.certificate ? ` (${escapeHtml(item.certificate)})` : ''}`,
+      `${escapeHtml(spokenLanguageName(item.name, locale))}: ${escapeHtml(label(locale, item.level))}${item.certificate ? ` (${escapeHtml(item.certificate)})` : ''}`,
   );
   return `<h2>${seoContent[locale].languagesLabel}</h2>${list(rows)}`;
 }
@@ -318,7 +319,8 @@ function llmsFacts(siteUrl: string, data: SnapshotData) {
   const { profile } = data;
   const place = identity.location;
   const facts = [
-    `Name: ${profile?.fullName || identity.name} (Persian: ${identity.localizedName.fa})`,
+    `Name: ${personName('en', profile)} (Persian: ${identity.localizedName.fa})`,
+    `Full name: ${profile?.fullName || identity.fullName}`,
     `Role: ${text(profile?.title || seoContent.en.jobTitle)}`,
     `Location: ${text(profile?.location || `${place.locality.en}, ${place.region.en}, ${place.country.en}`)}`,
   ];
@@ -349,13 +351,21 @@ function llmsFacts(siteUrl: string, data: SnapshotData) {
     );
   if (data.languages?.length)
     facts.push(
-      `Languages: ${data.languages.map((item) => `${text(item.name)} ${item.level}`).join(', ')}`,
+      `Languages: ${data.languages.map((item) => `${text(spokenLanguageName(item.name, 'en'))} ${item.level}`).join(', ')}`,
     );
   const contacts = (data.contacts ?? []).flatMap((contact) => {
     const value = safeHref(contact.url) ?? (contact.type === 'Email' ? contact.value : undefined);
     return value ? [`${contact.type}: ${value.replace(/^mailto:/i, '')}`] : [];
   });
-  facts.push(...(contacts.length ? contacts : identity.sameAs.map((url) => `Profile: ${url}`)));
+  facts.push(
+    ...(data.contacts === undefined
+      ? [
+          `Email: ${identity.email}`,
+          `Website: ${identity.website}`,
+          ...identity.sameAs.map((url) => `Profile: ${url}`),
+        ]
+      : contacts),
+  );
   facts.push(`Résumé (HTML): ${siteUrl}/en/resume`);
   const pdf = safeHref(profile?.resumeUrl);
   if (pdf) facts.push(`Résumé (PDF): ${new URL(pdf, siteUrl).href}`);
@@ -364,7 +374,7 @@ function llmsFacts(siteUrl: string, data: SnapshotData) {
 
 // Agent guide: facts first, then every public page (same list as the sitemap).
 export function renderLlmsText(pages: SeoOptions[], siteUrl: string, data: SnapshotData = {}) {
-  const text = (value: string) => value.replace(/[\r\n]+/g, ' ').replace(/([\\\[\]])/g, '\\$1');
+  const text = (value: string) => value.replace(/[\r\n]+/g, ' ').replace(/([\\[\]])/g, '\\$1');
   const sections = ['en', 'de', 'fa'].map((locale) => {
     const links = pages
       .filter((page) => page.locale === locale && !page.noindex)

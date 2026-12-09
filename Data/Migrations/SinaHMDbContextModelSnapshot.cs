@@ -14,10 +14,8 @@ namespace Data.Migrations;
 [DbContext(typeof(SinaHMDbContext))]
 partial class SinaHMDbContextModelSnapshot : ModelSnapshot
 {
-    // If you encounter a merge conflict in the line below, it means you need to
-    // discard one of the migration branches and recreate its migrations on top of
-    // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261209100935_UpdateResumeSeed";
+    //(Codex , Cload ) Dont write migration after cammand has finish just say that we need migration
+    public override string LastMigrationId => "20261209120224_AddProfileDisplayName";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -311,6 +309,9 @@ partial class SinaHMDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("integer");
 
                 NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
+
+                b.Property<string>("DisplayName")
+                    .HasColumnType("text");
 
                 b.Property<int>("DisplayOrder")
                     .HasColumnType("integer");

@@ -3,9 +3,12 @@ import type { Profile } from '../types/contracts';
 
 // Editorial search copy based on the owner's résumé. Keep this in sync with major profile changes.
 export const identity = {
-  name: 'Sina Hajianmanesh',
+  name: 'Sina Manesh',
+  fullName: 'Sina Hajianmanesh',
+  email: 'sina@sinahm.de',
+  website: 'https://sinahm.de',
   // The name as written in each site language (Persian script on /fa).
-  localizedName: { en: 'Sina Hajianmanesh', de: 'Sina Hajianmanesh', fa: 'سینا حاجیان\u200cمنش' },
+  localizedName: { en: 'Sina Manesh', de: 'Sina Manesh', fa: 'سینا منش' },
   // Where I live and work – used for local search ("developer in Cologne") and the Person schema.
   location: {
     locality: { en: 'Cologne', de: 'Köln', fa: 'کلن' },
@@ -16,7 +19,11 @@ export const identity = {
   // Spoken languages as BCP 47 codes, strongest first.
   languages: ['fa', 'de', 'en'],
   photo: '/media/sina-hajianmanesh.png',
-  sameAs: ['https://www.linkedin.com/in/sina-h/', 'https://github.com/sinahajian'],
+  sameAs: [
+    'https://www.linkedin.com/in/sina-h',
+    'https://github.com/sinahajian',
+    'https://orcid.org/0009-0004-5753-4035',
+  ],
   topics: [
     'C#',
     '.NET',
@@ -32,8 +39,13 @@ export const identity = {
 };
 
 /** The owner's name for a page: Persian script on Persian pages, otherwise the profile's name. */
-export function personName(locale: Locale, profile?: Pick<Profile, 'fullName'> | null) {
-  return locale === 'fa' ? identity.localizedName.fa : profile?.fullName || identity.name;
+export function personName(
+  locale: Locale,
+  profile?: Pick<Profile, 'fullName' | 'displayName'> | null,
+) {
+  return locale === 'fa'
+    ? identity.localizedName.fa
+    : profile?.displayName || profile?.fullName || identity.name;
 }
 
 export const seoContent: Record<
@@ -65,20 +77,20 @@ export const seoContent: Record<
   }
 > = {
   en: {
-    booksTitle: 'Favorite books | Sina Hajianmanesh',
+    booksTitle: 'Favorite books | Sina Manesh',
     booksDescription: 'Books I’ve read and enjoyed.',
-    homeTitle: 'Sina Hajianmanesh | .NET Developer in Cologne',
+    homeTitle: 'Sina Manesh | .NET Developer in Cologne',
     description:
-      'Sina Hajianmanesh, C#/.NET software engineer in Cologne. ASP.NET Core web applications, APIs, PostgreSQL, SQL Server and Docker. Explore projects and experience.',
-    jobTitle: 'C# / .NET Software Engineer',
-    projectsTitle: 'C# & ASP.NET Core Projects | Sina Hajianmanesh',
+      'Sina Manesh, C#/.NET software engineer in Cologne. ASP.NET Core web applications, APIs, PostgreSQL, SQL Server and Docker. Explore projects and experience.',
+    jobTitle: 'Software Engineer / .NET Developer',
+    projectsTitle: 'C# & ASP.NET Core Projects | Sina Manesh',
     projectsDescription:
-      'Explore Sina Hajianmanesh’s software projects, including a multilingual ASP.NET Core learning platform with PostgreSQL, Docker and role-based access.',
+      'Software projects by Sina Manesh: a management and learning platform for a language school in Cologne, a tour booking website with online payment, Unity projects and Flutter apps.',
     homeLabel: 'Profile',
     projectsLabel: 'Projects',
-    resumeTitle: 'Résumé | Sina Hajianmanesh, .NET Developer',
+    resumeTitle: 'Résumé | Sina Manesh, .NET Developer',
     resumeDescription:
-      'Résumé of Sina Hajianmanesh, C#/.NET software engineer: experience, projects, education and skills. View online, print or download as PDF.',
+      'Résumé of Sina Manesh, C#/.NET software engineer: experience, projects, education and skills. View online, print or download as PDF.',
     resumeLabel: 'Résumé',
     experienceLabel: 'Experience',
     educationLabel: 'Education',
@@ -93,20 +105,20 @@ export const seoContent: Record<
     presentLabel: 'present',
   },
   de: {
-    booksTitle: 'Lieblingsbücher | Sina Hajianmanesh',
+    booksTitle: 'Lieblingsbücher | Sina Manesh',
     booksDescription: 'Bücher, die ich gelesen habe und empfehle.',
-    homeTitle: 'Sina Hajianmanesh | .NET Entwickler Köln',
+    homeTitle: 'Sina Manesh | .NET Entwickler Köln',
     description:
-      'Sina Hajianmanesh, C#/.NET-Softwareentwickler in Köln. ASP.NET Core, Web-APIs, PostgreSQL, SQL Server und Docker. Projekte und Berufserfahrung im Überblick.',
-    jobTitle: 'C# / .NET Softwareentwickler',
-    projectsTitle: 'C# & ASP.NET Core Projekte | Sina Hajianmanesh',
+      'Sina Manesh, C#/.NET-Softwareentwickler in Köln. ASP.NET Core, Web-APIs, PostgreSQL, SQL Server und Docker. Projekte und Berufserfahrung im Überblick.',
+    jobTitle: 'Softwareentwickler / .NET-Entwickler',
+    projectsTitle: 'C# & ASP.NET Core Projekte | Sina Manesh',
     projectsDescription:
-      'Softwareprojekte von Sina Hajianmanesh: eine mehrsprachige ASP.NET-Core-Lernplattform mit PostgreSQL, Docker und rollenbasierten Zugriffsrechten.',
+      'Softwareprojekte von Sina Manesh: eine Verwaltungs- und Lernplattform für eine Sprachschule in Köln, eine Buchungswebsite für Touren mit Online-Zahlung, Unity-Projekte und Flutter-Apps.',
     homeLabel: 'Profil',
     projectsLabel: 'Projekte',
-    resumeTitle: 'Lebenslauf | Sina Hajianmanesh, .NET Entwickler',
+    resumeTitle: 'Lebenslauf | Sina Manesh, .NET Entwickler',
     resumeDescription:
-      'Lebenslauf von Sina Hajianmanesh, C#/.NET-Softwareentwickler: Berufserfahrung, Projekte, Ausbildung und Kenntnisse. Online ansehen, drucken oder als PDF herunterladen.',
+      'Lebenslauf von Sina Manesh, C#/.NET-Softwareentwickler: Berufserfahrung, Projekte, Ausbildung und Kenntnisse. Online ansehen, drucken oder als PDF herunterladen.',
     resumeLabel: 'Lebenslauf',
     experienceLabel: 'Berufserfahrung',
     educationLabel: 'Ausbildung',
@@ -121,20 +133,20 @@ export const seoContent: Record<
     presentLabel: 'heute',
   },
   fa: {
-    booksTitle: 'کتاب\u200cهای موردعلاقه | سینا حاجیان\u200cمنش',
+    booksTitle: 'کتاب\u200cهای موردعلاقه | سینا منش',
     booksDescription: 'کتاب\u200cهایی که خوانده\u200cام و دوست داشته\u200cام.',
-    homeTitle: 'سینا حاجیان‌منش | توسعه‌دهنده دات‌نت در کلن',
+    homeTitle: 'سینا منش | توسعه‌دهنده دات‌نت در کلن',
     description:
-      'سینا حاجیان‌منش، مهندس نرم‌افزار C# و دات‌نت در کلن آلمان. توسعه وب با ASP.NET Core، API، PostgreSQL، SQL Server و Docker. پروژه‌ها و سوابق کاری.',
-    jobTitle: 'مهندس نرم‌افزار C# و دات‌نت',
-    projectsTitle: 'پروژه‌های C# و ASP.NET Core | سینا حاجیان‌منش',
+      'سینا منش، مهندس نرم‌افزار C# و دات‌نت در کلن آلمان. توسعه وب با ASP.NET Core، API، PostgreSQL، SQL Server و Docker. پروژه‌ها و سوابق کاری.',
+    jobTitle: 'مهندس نرم‌افزار / توسعه‌دهنده دات‌نت',
+    projectsTitle: 'پروژه‌های C# و ASP.NET Core | سینا منش',
     projectsDescription:
-      'پروژه‌های نرم‌افزاری سینا حاجیان‌منش، از جمله پلتفرم آموزشی چندزبانه با ASP.NET Core، PostgreSQL، Docker و دسترسی مبتنی بر نقش.',
+      'پروژه‌های نرم‌افزاری سینا منش: پلتفرم مدیریت و آموزش برای یک آموزشگاه زبان در کلن، وب‌سایت رزرو تور با پرداخت آنلاین، پروژه‌های Unity و اپلیکیشن‌های Flutter.',
     homeLabel: 'معرفی',
     projectsLabel: 'پروژه‌ها',
-    resumeTitle: 'رزومه | سینا حاجیان‌منش، توسعه‌دهنده دات‌نت',
+    resumeTitle: 'رزومه | سینا منش، توسعه‌دهنده دات‌نت',
     resumeDescription:
-      'رزومه سینا حاجیان‌منش، مهندس نرم‌افزار C# و دات‌نت: سوابق کاری، پروژه‌ها، تحصیلات و مهارت‌ها. مشاهده آنلاین، چاپ یا دانلود PDF.',
+      'رزومه سینا منش، مهندس نرم‌افزار C# و دات‌نت: سوابق کاری، پروژه‌ها، تحصیلات و مهارت‌ها. مشاهده آنلاین، چاپ یا دانلود PDF.',
     resumeLabel: 'رزومه',
     experienceLabel: 'سوابق کاری',
     educationLabel: 'تحصیلات',

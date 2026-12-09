@@ -12,6 +12,7 @@ internal static class ProfileMappings
         return new ShortProfileDto
         {
             FullName = FullName(profile),
+            DisplayName = profile.DisplayName ?? FullName(profile),
             Title = t?.Title ?? string.Empty,
             Location = t?.Location ?? string.Empty,
             PhotoUrl = profile.PhotoUrl,
@@ -27,6 +28,7 @@ internal static class ProfileMappings
             FirstName = profile.FirstName,
             LastName = profile.LastName,
             FullName = FullName(profile),
+            DisplayName = profile.DisplayName ?? FullName(profile),
             Title = t?.Title ?? string.Empty,
             Description = t?.Description ?? string.Empty,
             AboutMe = t?.AboutMe ?? string.Empty,

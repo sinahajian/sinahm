@@ -1,3 +1,4 @@
+import { personName } from '../seo/content';
 import { Link } from 'react-router';
 import { Leaf } from 'lucide-react';
 import { useLocale } from '../i18n/LocaleProvider';
@@ -29,7 +30,9 @@ export function SiteFooter() {
         </button>
       </div>
       <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} Sina Hajianmanesh</span>
+        <span>
+          © {new Date().getFullYear()} {personName(locale)}
+        </span>
         <div className="footer-links">
           {sections.data
             ?.filter((section) => section.showInDock)

@@ -14,7 +14,7 @@ internal static class ResumeExperience
             StartDate = new DateOnly(2025, 9, 1),
             EndDate = new DateOnly(2026, 2, 28),
             DisplayOrder = 0,
-            Skills = [skills["aspnet-core"], skills["razor-pages"], skills["postgresql"], skills["docker"], skills["bootstrap"]],
+            Skills = [skills["aspnet-core"], skills["mvc"], skills["ef-core"], skills["postgresql"], skills["docker"], skills["bootstrap"]],
             Translations = ResumeTranslations.Create(languages, code => new WorkExperienceTranslation
             {
                 JobTitle = Text(code, "Software Developer (project-based collaboration)", "Softwareentwickler (projektbasierte Zusammenarbeit)", "توسعه‌دهنده نرم‌افزار (همکاری پروژه‌ای)"),
@@ -22,9 +22,9 @@ internal static class ResumeExperience
                 Description = Text(code, "Development of a multilingual web platform as part of a completed project.", "Entwicklung einer mehrsprachigen Webplattform im Rahmen eines abgeschlossenen Projekts.", "توسعه یک پلتفرم وب چندزبانه در قالب یک پروژه تکمیل‌شده."),
                 Responsibilities =
                 [
-                    Text(code, "Built the platform with ASP.NET Core 9, Razor Pages, PostgreSQL and Docker.", "Entwicklung mit ASP.NET Core 9, Razor Pages, PostgreSQL und Docker.", "توسعه پلتفرم با ASP.NET Core 9، Razor Pages، PostgreSQL و Docker."),
+                    Text(code, "Built the platform with ASP.NET Core MVC (.NET 10), Entity Framework Core, PostgreSQL and Docker.", "Entwicklung mit ASP.NET Core MVC (.NET 10), Entity Framework Core, PostgreSQL und Docker.", "توسعه پلتفرم با ASP.NET Core MVC (‎.NET 10)، Entity Framework Core، PostgreSQL و Docker."),
                     Text(code, "Implemented teacher and student portals with task management, role-based authentication and authorization.", "Implementierung eines Lehrer- und Schülerportals mit Aufgabenverwaltung sowie rollenbasierter Authentifizierung und Autorisierung.", "پیاده‌سازی پنل معلم و دانش‌آموز، مدیریت تکالیف و احراز هویت و مجوزدهی مبتنی بر نقش."),
-                    Text(code, "Created a responsive Bootstrap 5 interface and multilingual support through .resx resource files.", "Umsetzung einer responsiven Oberfläche mit Bootstrap 5 und Mehrsprachigkeit über .resx-Ressourcendateien.", "ساخت رابط واکنش‌گرا با Bootstrap 5 و پشتیبانی چندزبانه با فایل‌های منبع .resx."),
+                    Text(code, "Created a responsive Bootstrap 5 interface and JSON-based localization for 16 interface languages.", "Umsetzung einer responsiven Oberfläche mit Bootstrap 5 und JSON-basierter Lokalisierung für 16 Oberflächensprachen.", "ساخت رابط واکنش‌گرا با Bootstrap 5 و بومی‌سازی مبتنی بر JSON برای ۱۶ زبان رابط کاربری."),
                 ],
             }),
         },
@@ -77,7 +77,7 @@ internal static class ResumeExperience
             {
                 JobTitle = Text(code, "Software Developer", "Softwareentwickler", "توسعه‌دهنده نرم‌افزار"),
                 Location = Text(code, "Isfahan, Iran", "Isfahan, Iran", "اصفهان، ایران"),
-                Description = Text(code, "Development and maintenance of backend and enterprise applications for high transaction loads.", "Entwicklung und Wartung von Backend- und Unternehmensanwendungen für hohe Transaktionslasten.", "توسعه و نگهداری برنامه‌های بک‌اند و سازمانی برای بار تراکنشی بالا."),
+                Description = Text(code, "Backend and enterprise applications for high transaction loads.", "Backend- und Unternehmensanwendungen für hohe Transaktionslasten.", "برنامه‌های بک‌اند و سازمانی برای بار تراکنشی بالا."),
                 Responsibilities =
                 [
                     Text(code, "Contributed to the development and maintenance of enterprise applications.", "Mitwirkung an der Entwicklung und Wartung von Unternehmensanwendungen.", "همکاری در توسعه و نگهداری برنامه‌های سازمانی."),

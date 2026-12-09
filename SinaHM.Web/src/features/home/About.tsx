@@ -1,10 +1,11 @@
+import { personName } from '../../seo/content';
 import { Download, Code2 } from 'lucide-react';
 import { useLocale } from '../../i18n/LocaleProvider';
 import { useProfile } from '../../hooks/usePortfolio';
 import { ContentImage, ExternalLink, Skeleton, Section, Prose, Tags } from '../../components/ui';
 
 export function About() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const profile = useProfile();
   return (
     <Section id="about" eyebrow={t('aboutEyebrow')} title={t('aboutTitle')}>
@@ -14,7 +15,7 @@ export function About() {
             <span className="small-icon">
               <Code2 size={22} />
             </span>
-            <h3>{profile.data?.fullName || 'Sina Hajianmanesh'}</h3>
+            <h3>{personName(locale, profile.data)}</h3>
           </div>
           {profile.isPending ? (
             <Skeleton className="h-24" />
@@ -35,7 +36,7 @@ export function About() {
         <article className="card focus-card">
           <ContentImage
             src={profile.data?.photoUrl}
-            alt={profile.data?.fullName || 'Sina Hajianmanesh'}
+            alt={personName(locale, profile.data)}
             className="profile-portrait"
             fallback={
               <div className="focus-mark" dir="ltr" aria-hidden="true">

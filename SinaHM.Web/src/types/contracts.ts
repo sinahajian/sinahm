@@ -3,6 +3,7 @@ export interface Profile {
   firstName: string;
   lastName: string;
   fullName: string;
+  displayName?: string | null;
   title: string;
   description: string;
   aboutMe: string;

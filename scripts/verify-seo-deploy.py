@@ -5,7 +5,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 site = os.environ["SITE_URL"].rstrip("/")
-checks = {"/llms.txt": "# Sina Hajianmanesh", "/robots.txt": f"Sitemap: {site}/sitemap.xml", "/sitemap.xml": "<urlset"}
+checks = {"/llms.txt": "# Sina Manesh", "/robots.txt": f"Sitemap: {site}/sitemap.xml", "/sitemap.xml": "<urlset"}
 for path, marker in checks.items():
     for attempt in range(5):
         try:

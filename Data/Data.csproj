@@ -12,6 +12,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="ResumeSeedChecks" />
     <ProjectReference Include="..\Domain\Domain.csproj" />
   </ItemGroup>
 

@@ -4,6 +4,7 @@ import { useLocale } from '../../i18n/LocaleProvider';
 import { useContacts, useProfile } from '../../hooks/usePortfolio';
 import { ContactIcon } from '../../components/ContactIcon';
 import { ContentImage, ErrorState, ExternalLink, Skeleton } from '../../components/ui';
+import { DownloadCvLink } from '../../components/DownloadCvLink';
 import { contactUrl } from '../../utils/contacts';
 import { personName } from '../../seo/content';
 import { Metrics } from './Metrics';
@@ -48,10 +49,10 @@ export function Hero() {
               {t('viewResume')}
               <ArrowRight size={17} className="flip-rtl" aria-hidden="true" />
             </Link>
-            <ExternalLink href={profile?.resumeUrl} className="button button-secondary" download>
+            <DownloadCvLink className="button button-secondary">
               <Download size={17} aria-hidden="true" />
               {t('downloadCv')}
-            </ExternalLink>
+            </DownloadCvLink>
           </div>
 
           {!!links.length && (

@@ -6,7 +6,7 @@ export function RouteEffects() {
   useEffect(() => {
     if (!hash) window.scrollTo({ top: 0, behavior: 'instant' });
     const findTarget = () => {
-      let id = '';
+      let id: string;
       try {
         id = decodeURIComponent(hash.slice(1));
       } catch {

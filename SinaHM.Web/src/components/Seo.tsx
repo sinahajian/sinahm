@@ -10,6 +10,7 @@ export function Seo(props: Omit<SeoOptions, 'locale' | 'pathname'>) {
   const serialized = JSON.stringify(metadata);
 
   useEffect(() => {
+    const metadata = JSON.parse(serialized) as ReturnType<typeof createMetadata>;
     // Replace both build-time tags and the preceding route's tags, without duplicates.
     document.head.querySelectorAll('[data-seo]').forEach((element) => element.remove());
     document.title = metadata.title;

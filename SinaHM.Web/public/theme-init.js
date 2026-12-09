@@ -2,4 +2,6 @@
 try {
   const theme = localStorage.getItem('sinahm-theme');
   document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
-} catch {}
+} catch {
+  // Storage may be unavailable; the stylesheet supplies the default theme.
+}

@@ -17,24 +17,30 @@ internal static class ResumeProfile
     public static Profile Create(IReadOnlyList<SupportedLanguage> languages) => new()
     {
         FirstName = "Sina",
-        LastName = "Manesh",
+        LastName = "Hajianmanesh",
+        DisplayName = "Sina Manesh",
         PhotoUrl = "/media/sina-hajianmanesh.png",
-        // Availability is not stated in the resume; do not infer it from employment dates.
-        IsAvailable = false,
+        IsAvailable = true,
         Translations = ResumeTranslations.Create(languages, code => new ProfileTranslation
         {
             Title = Text(code,
-                "C# / .NET Software Engineer · ASP.NET Core · Backend Development",
-                "C# / .NET Softwareentwickler · ASP.NET Core · Backend-Entwicklung",
-                "مهندس نرم‌افزار C# و دات‌نت · ASP.NET Core · توسعه بک‌اند"),
+                "Software Engineer / .NET Developer",
+                "Softwareentwickler / .NET-Entwickler",
+                "مهندس نرم‌افزار / توسعه‌دهنده دات‌نت"),
             Description = Text(code,
-                "Software engineer in Cologne building C#/.NET backends, ASP.NET Core web applications and APIs. Experience with PostgreSQL, SQL Server, Docker and microservices.",
-                "Softwareentwickler in Köln für C#/.NET-Backends, ASP.NET-Core-Webanwendungen und APIs. Erfahrung mit PostgreSQL, SQL Server, Docker und Microservices.",
-                "مهندس نرم‌افزار ساکن کلن با تجربه در توسعه بک‌اند C# و دات‌نت، برنامه‌های وب ASP.NET Core و APIها؛ با PostgreSQL، SQL Server، Docker و میکروسرویس‌ها."),
+                "Software engineer and .NET developer in Cologne, Germany. I build backends, web applications and APIs with C#, ASP.NET Core, PostgreSQL, SQL Server and Docker.",
+                "Softwareentwickler und .NET-Entwickler in Köln. Ich entwickle Backends, Webanwendungen und APIs mit C#, ASP.NET Core, PostgreSQL, SQL Server und Docker.",
+                "مهندس نرم‌افزار و توسعه‌دهندهٔ دات‌نت در کلن آلمان. بک‌اند، برنامه‌های وب و APIها را با C#، ASP.NET Core، PostgreSQL، SQL Server و Docker می‌سازم."),
             AboutMe = Text(code,
-                "I develop backend and enterprise applications with C# and .NET. My work includes telecommunications services, payment processing, customer management and business-process automation.\n\nFor Sprachschule Berger in Cologne, I completed a multilingual ASP.NET Core 9 platform with teacher and student portals, task management and role-based access. I value clear software boundaries, SOLID principles, Domain-Driven Design and Clean Code, and have supported and onboarded junior developers.\n\nMy current projects include ContinualETC, a research project on continual learning for encrypted network traffic classification, and DeutschRoom, a Unity learning game developed in a team.",
-                "Ich entwickle Backend- und Unternehmensanwendungen mit C# und .NET. Meine Arbeit umfasst Telekommunikationsdienste, Zahlungsabwicklung, Kundenverwaltung und die Automatisierung betrieblicher Abläufe.\n\nFür die Sprachschule Berger in Köln habe ich eine mehrsprachige Plattform mit ASP.NET Core 9, Lehrer- und Schülerportalen, Aufgabenverwaltung und rollenbasierten Zugriffsrechten umgesetzt. Klare Softwaregrenzen, SOLID-Prinzipien, Domain-Driven Design und Clean Code sind mir wichtig. Außerdem habe ich Junior-Entwickler fachlich unterstützt und eingearbeitet.\n\nAktuell arbeite ich an ContinualETC, einem Forschungsprojekt zum kontinuierlichen Lernen für die Klassifikation verschlüsselten Netzwerkverkehrs, und entwickle DeutschRoom, ein Unity-Lernspiel, im Team.",
-                "من برنامه‌های بک‌اند و سازمانی را با C# و دات‌نت توسعه می‌دهم. تجربه‌ام شامل خدمات مخابراتی، پردازش پرداخت، مدیریت مشتریان و خودکارسازی فرایندهای کسب‌وکار است.\n\nبرای مدرسه زبان Berger در کلن، یک پلتفرم چندزبانه با ASP.NET Core 9، پنل معلم و دانش‌آموز، مدیریت تکالیف و کنترل دسترسی مبتنی بر نقش پیاده‌سازی کردم. مرزبندی روشن نرم‌افزار، اصول SOLID، طراحی دامنه‌محور و کدنویسی تمیز برایم اهمیت دارند. همچنین در آموزش و راهنمایی توسعه‌دهندگان تازه‌کار همکاری داشته‌ام.\n\nدر حال حاضر روی ContinualETC، پژوهشی درباره یادگیری مستمر برای طبقه‌بندی ترافیک رمزگذاری‌شده شبکه، و DeutschRoom، یک بازی آموزشی تیمی با Unity، کار می‌کنم."),
+                "I am a software engineer with more than seven years of professional experience building backend and enterprise applications with C# and .NET. My work has covered telecommunications services, payment processing, customer management and the automation of business processes.\n\n" +
+                "For Sprachschule Berger in Cologne, I completed a multilingual ASP.NET Core platform with teacher and student portals, task management and role-based access. I value clear software boundaries, SOLID principles, Domain-Driven Design and Clean Code, and I have supported and onboarded junior developers.\n\n" +
+                "Beyond software engineering, I am interested in artificial intelligence, machine learning, continual learning and cybersecurity. I am currently working on ContinualETC, a research project on continual learning for encrypted network traffic classification, and developing DeutschRoom, a 3D German-learning game built with Unity and C#.",
+                "Ich bin Softwareentwickler mit mehr als sieben Jahren Berufserfahrung in der Entwicklung von Backend- und Unternehmensanwendungen mit C# und .NET. Meine Arbeit umfasste Telekommunikationsdienste, Zahlungsabwicklung, Kundenverwaltung und die Automatisierung betrieblicher Abläufe.\n\n" +
+                "Für die Sprachschule Berger in Köln habe ich eine mehrsprachige ASP.NET-Core-Plattform mit Lehrer- und Schülerportalen, Aufgabenverwaltung und rollenbasierten Zugriffsrechten umgesetzt. Klare Softwaregrenzen, SOLID-Prinzipien, Domain-Driven Design und Clean Code sind mir wichtig. Außerdem habe ich Junior-Entwickler fachlich unterstützt und eingearbeitet.\n\n" +
+                "Über die Softwareentwicklung hinaus interessiere ich mich für künstliche Intelligenz, maschinelles Lernen, kontinuierliches Lernen und Cybersicherheit. Derzeit arbeite ich an ContinualETC, einem Forschungsprojekt zum kontinuierlichen Lernen für die Klassifikation verschlüsselten Netzwerkverkehrs, und entwickle DeutschRoom, ein 3D-Lernspiel für Deutsch mit Unity und C#.",
+                "من مهندس نرم‌افزاری با بیش از هفت سال تجربهٔ حرفه‌ای در توسعهٔ برنامه‌های بک‌اند و سازمانی با C# و دات‌نت هستم. کارم شامل خدمات مخابراتی، پردازش پرداخت، مدیریت مشتریان و خودکارسازی فرایندهای کسب‌وکار بوده است.\n\n" +
+                "برای آموزشگاه زبان Berger در کلن، یک پلتفرم چندزبانه با ASP.NET Core شامل پنل معلم و دانش‌آموز، مدیریت تکالیف و کنترل دسترسی مبتنی بر نقش تکمیل کردم. مرزبندی روشن نرم‌افزار، اصول SOLID، طراحی دامنه‌محور و کدنویسی تمیز برایم مهم است و در آموزش و راهنمایی توسعه‌دهندگان تازه‌کار نیز همکاری داشته‌ام.\n\n" +
+                "فراتر از مهندسی نرم‌افزار، به هوش مصنوعی، یادگیری ماشین، یادگیری مستمر و امنیت سایبری علاقه دارم. در حال حاضر روی ContinualETC، پژوهشی دربارهٔ یادگیری مستمر برای طبقه‌بندی ترافیک رمزگذاری‌شدهٔ شبکه، کار می‌کنم و DeutschRoom، یک بازی سه‌بعدی آموزش زبان آلمانی با Unity و C#، را توسعه می‌دهم."),
             Location = Text(code, "Cologne, Germany", "Köln, Deutschland", "کلن، آلمان"),
             // The supplied PDF contains private address/referee details, so it is not published as a download.
             ResumeUrl = null,
@@ -43,9 +49,11 @@ internal static class ResumeProfile
 
     public static Contact[] Contacts() =>
     [
-        new() { Type = ContactType.Email, Value = "Sina.hajian@protonmail.com", Url = "mailto:Sina.hajian@protonmail.com", DisplayOrder = 0 },
-        new() { Type = ContactType.LinkedIn, Value = "Sina Manesh", Url = "https://www.linkedin.com/in/sina-h/", DisplayOrder = 1 },
-        new() { Type = ContactType.GitHub, Value = "sinahajian", Url = "https://github.com/sinahajian", DisplayOrder = 2 },
+        new() { Type = ContactType.Email, Value = "sina@sinahm.de", Url = "mailto:sina@sinahm.de", DisplayOrder = 0 },
+        new() { Type = ContactType.LinkedIn, Value = "Sina Manesh", Url = "https://www.linkedin.com/in/sina-h", DisplayOrder = 1 },
+        new() { Type = ContactType.GitHub, Value = "github.com/sinahajian", Url = "https://github.com/sinahajian", DisplayOrder = 2 },
+        new() { Type = ContactType.Website, Value = "https://sinahm.de", Url = "https://sinahm.de", DisplayOrder = 3 },
+        new() { Type = ContactType.ORCID, Value = "0009-0004-5753-4035", Url = "https://orcid.org/0009-0004-5753-4035", DisplayOrder = 4 },
     ];
 
     public static Language[] SpokenLanguages() =>

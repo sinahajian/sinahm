@@ -8,5 +8,6 @@ public enum ContactType
     GitHub,
     Instagram,
     Website,
-    Other
+    Other,
+    ORCID
 }

@@ -9,6 +9,8 @@ public class Profile : SortableEntity, ITranslatable<ProfileTranslation>
 
     public string LastName { get; set; } = string.Empty;
 
+    public string? DisplayName { get; set; }
+
     public bool IsAvailable { get; set; }
 
     public string? PhotoUrl { get; set; }

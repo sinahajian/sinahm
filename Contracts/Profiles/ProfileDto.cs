@@ -12,5 +12,6 @@ public sealed record ProfileDto
     public required IReadOnlyList<string> Hobbies { get; init; }
     public string? PhotoUrl { get; init; }
     public string? ResumeUrl { get; init; }
+    public string? DisplayName { get; init; }
     public bool IsAvailable { get; init; }
 }

@@ -6,6 +6,7 @@ public sealed record SaveProfileRequest : SortableRequest
 {
     public string FirstName { get; init; } = string.Empty;
     public string LastName { get; init; } = string.Empty;
+    public string? DisplayName { get; init; }
     public bool IsAvailable { get; init; }
     public string? PhotoUrl { get; init; }
     public IReadOnlyList<ProfileTranslationRequest> Translations { get; init; } = [];

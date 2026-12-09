@@ -12,7 +12,7 @@ import {
   renderLlmsText,
 } from '../src/seo/render';
 import { profileFixture, projectFixture } from './fixtures';
-import { identity } from '../src/seo/content';
+import { identity, personName } from '../src/seo/content';
 import type { WorkExperience } from '../src/types/contracts';
 
 const jobFixture: WorkExperience = {
@@ -36,6 +36,17 @@ const template =
 const site = 'https://sinahm.de';
 
 describe('search metadata and build-time HTML', () => {
+  it('uses the display name while preserving the official name in structured data', () => {
+    const profile = {
+      ...profileFixture,
+      fullName: 'Sina Hajianmanesh',
+      displayName: 'Sina Manesh',
+    };
+    expect(personName('en', profile)).toBe('Sina Manesh');
+    const metadata = createMetadata({ locale: 'en', pathname: '/en', page: 'home', profile }, site);
+    expect(JSON.stringify(metadata)).toContain('Sina Hajianmanesh');
+    expect(JSON.stringify(metadata)).toContain('https://orcid.org/0009-0004-5753-4035');
+  });
   it('renders book content safely and gives the book tab its own localized metadata', () => {
     const options = { locale: 'de' as const, pathname: '/de/books', page: 'books' as const };
     const html = renderPage(
@@ -78,7 +89,8 @@ describe('search metadata and build-time HTML', () => {
     expect(guide).toContain('(https://portfolio.example/fa/projects/7)');
     expect(guide).toContain('Project \\[demo\\] Title');
     expect(guide).not.toContain('missing');
-    expect(guide).not.toContain('sinahm.de');
+    expect(guide).not.toContain('](https://sinahm.de');
+    expect(guide).toContain(`Email: ${identity.email}`);
     expect(guide).not.toContain('/projects/8');
   });
 
@@ -149,7 +161,7 @@ describe('search metadata and build-time HTML', () => {
       'text/html',
     );
     expect(document.querySelector('h1')?.textContent).toBe(name);
-    expect(document.title).toBe(`${name} | Sina Hajianmanesh`);
+    expect(document.title).toBe(`${name} | Sina Manesh`);
     expect(document.querySelectorAll('img, [onerror]')).toHaveLength(0);
     expect(document.querySelectorAll('script')).toHaveLength(1);
     const schema = JSON.parse(document.querySelector('script')!.textContent!);
@@ -224,12 +236,22 @@ describe('search metadata and build-time HTML', () => {
       },
       site,
     );
-    const schema = metadata.structuredData as Record<string, any>;
+    const schema = metadata.structuredData as {
+      isPartOf: { '@type': string };
+      mainEntity: {
+        url: string;
+        address: { addressLocality: string; addressCountry: string };
+        worksFor: { name: string }[];
+        alumniOf: { name: string }[];
+        knowsLanguage: string[];
+        hasCredential: { name: string }[];
+      };
+    };
     expect(schema.isPartOf['@type']).toBe('WebSite');
     const person = schema.mainEntity;
     expect(person.address).toMatchObject({ addressLocality: 'Köln', addressCountry: 'DE' });
-    expect(person.worksFor[0].name).toBe('Test Company');
-    expect(person.alumniOf[0].name).toBe('Test University');
+    expect(person.worksFor[0]?.name).toBe('Test Company');
+    expect(person.alumniOf[0]?.name).toBe('Test University');
     expect(person.knowsLanguage).toEqual(['fa', 'de', 'en']);
     // The same person on every language: one fixed URL.
     expect(person.url).toBe(`${site}/en`);

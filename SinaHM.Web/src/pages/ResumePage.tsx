@@ -1,6 +1,8 @@
-import type { ReactNode } from 'react';
-import { Link } from 'react-router';
+import { useEffect, useRef, type ReactNode } from 'react';
+import { Link, useSearchParams } from 'react-router';
+import { useIsFetching } from '@tanstack/react-query';
 import { Download, MapPin, Printer } from 'lucide-react';
+import { spokenLanguageName } from '../i18n/spokenLanguages';
 import { useLocale } from '../i18n/LocaleProvider';
 import {
   useCertifications,
@@ -23,13 +25,65 @@ import type { Skill } from '../types/contracts';
 
 /**
  * The résumé as a readable web page, built from the same API data as the rest of the site.
- * Visitors can print it (print styles hide the site chrome) or download the owner's PDF.
+ * "Download PDF" opens the browser's print dialog ("Save as PDF"): the print styles turn the page
+ * into a two-page A4 CV without the projects. If the owner publishes a PDF file, that file is offered too.
+ * "?download=1" (used by the "Download CV" buttons) opens the dialog once all content has loaded.
  */
 export default function ResumePage() {
   const { locale, t } = useLocale();
   const profile = useProfile();
   const data = profile.data;
   const facts = usePersonFacts();
+  const name = personName(locale, data);
+  const loading = useIsFetching() > 0;
+  const [params, setParams] = useSearchParams();
+  const downloadRequested = params.get('download') === '1';
+  const printed = useRef(false);
+
+  // The browser suggests the document title as the PDF file name, e.g. "Sina Manesh – Lebenslauf".
+  useEffect(() => {
+    let pageTitle = '';
+    const before = () => {
+      pageTitle = document.title;
+      document.title = `${name} – ${t('resume')}`;
+    };
+    const after = () => {
+      if (pageTitle) document.title = pageTitle;
+    };
+    window.addEventListener('beforeprint', before);
+    window.addEventListener('afterprint', after);
+    return () => {
+      window.removeEventListener('beforeprint', before);
+      window.removeEventListener('afterprint', after);
+    };
+  }, [name, t]);
+
+  useEffect(() => {
+    // Reset once the parameter is gone, so "Download CV" also works a second time on this page.
+    if (!downloadRequested) {
+      printed.current = false;
+      return;
+    }
+    if (printed.current || !data || loading) return;
+    printed.current = true;
+    let cancelled = false;
+    void assetsReady().then(() => {
+      if (cancelled) return;
+      window.print();
+      setParams(
+        (current) => {
+          const next = new URLSearchParams(current);
+          next.delete('download');
+          return next;
+        },
+        { replace: true },
+      );
+    });
+    return () => {
+      cancelled = true;
+      printed.current = false;
+    };
+  }, [downloadRequested, data, loading, setParams]);
 
   return (
     <div className="resume-page">
@@ -40,14 +94,32 @@ export default function ResumePage() {
           {t('backHome')}
         </Link>
         <div className="resume-toolbar-actions">
-          <button type="button" className="button button-secondary" onClick={() => window.print()}>
-            <Printer size={16} aria-hidden="true" />
-            {t('printResume')}
-          </button>
-          <ExternalLink href={data?.resumeUrl} className="button button-primary" download>
-            <Download size={16} aria-hidden="true" />
-            {t('downloadPdf')}
-          </ExternalLink>
+          {data?.resumeUrl ? (
+            <>
+              <button
+                type="button"
+                className="button button-secondary"
+                onClick={() => window.print()}
+              >
+                <Printer size={16} aria-hidden="true" />
+                {t('printResume')}
+              </button>
+              <ExternalLink href={data.resumeUrl} className="button button-primary" download>
+                <Download size={16} aria-hidden="true" />
+                {t('downloadPdf')}
+              </ExternalLink>
+            </>
+          ) : (
+            <button
+              type="button"
+              className="button button-primary"
+              onClick={() => window.print()}
+              title={t('savePdfHint')}
+            >
+              <Download size={16} aria-hidden="true" />
+              {t('downloadPdf')}
+            </button>
+          )}
         </div>
       </div>
 
@@ -59,7 +131,7 @@ export default function ResumePage() {
         <article className="resume-sheet">
           <ResumeHeader />
           <ResumeSection title={t('summary')} show={Boolean(data?.aboutMe || data?.description)}>
-            <Prose>{data?.aboutMe || data?.description}</Prose>
+            <Paragraphs text={data?.aboutMe || data?.description} />
           </ResumeSection>
           <ExperienceBlock />
           <ProjectsBlock />
@@ -72,6 +144,35 @@ export default function ResumePage() {
       )}
     </div>
   );
+}
+
+/** One <p> per paragraph: tighter than blank lines, which matters for the two-page print. */
+function Paragraphs({ text }: { text?: string | null }) {
+  const paragraphs = (text ?? '').split(/\n\s*\n/).filter((part) => part.trim());
+  if (!paragraphs.length) return null;
+  return (
+    <div className="resume-paragraphs">
+      {paragraphs.map((paragraph, index) => (
+        <p key={index} className="prose-text">
+          {paragraph.trim()}
+        </p>
+      ))}
+    </div>
+  );
+}
+
+/**
+ * Fonts and images must be ready, or the PDF would show fallback fonts or an empty photo.
+ * Never waits longer than three seconds (a lazy image might not load at all).
+ */
+async function assetsReady() {
+  const images = Array.from(document.images, (image) =>
+    image.complete || typeof image.decode !== 'function'
+      ? Promise.resolve()
+      : image.decode().catch(() => undefined),
+  );
+  const ready = Promise.all([document.fonts?.ready ?? Promise.resolve(), ...images]);
+  await Promise.race([ready, new Promise((resolve) => setTimeout(resolve, 3000))]);
 }
 
 function ResumeHeader() {
@@ -116,15 +217,17 @@ function ResumeHeader() {
 function ResumeSection({
   title,
   show,
+  className = '',
   children,
 }: {
   title: string;
   show: boolean;
+  className?: string;
   children: ReactNode;
 }) {
   if (!show) return null;
   return (
-    <section className="resume-section">
+    <section className={`resume-section ${className}`.trim()}>
       <h2>{title}</h2>
       <div className="resume-section-body">{children}</div>
     </section>
@@ -189,8 +292,9 @@ function ProjectsBlock() {
   const projects = useProjects().data ?? [];
   const featured = projects.filter((project) => project.isFeatured);
   const shown = featured.length ? featured : projects;
+  // Projects stay on the web page but are left out of the printed/downloaded two-page CV.
   return (
-    <ResumeSection title={t('selectedProjects')} show={shown.length > 0}>
+    <ResumeSection title={t('selectedProjects')} show={shown.length > 0} className="screen-only">
       {shown.map((project) => (
         <ResumeEntry
           key={project.id}
@@ -272,14 +376,14 @@ function CertificationsBlock() {
 }
 
 function LanguagesBlock() {
-  const { t, label } = useLocale();
+  const { t, label, locale } = useLocale();
   const items = useSpokenLanguages().data ?? [];
   return (
     <ResumeSection title={t('languages')} show={items.length > 0}>
       <ul className="resume-inline-list">
         {items.map((item) => (
           <li key={item.id}>
-            <strong>{item.name}</strong> {label(item.level)}
+            <strong>{spokenLanguageName(item.name, locale)}</strong> {label(item.level)}
             {item.certificate && ` (${item.certificate})`}
           </li>
         ))}

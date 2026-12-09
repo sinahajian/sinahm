@@ -1,10 +1,11 @@
 import { GraduationCap, Award, Languages } from 'lucide-react';
+import { spokenLanguageName } from '../../i18n/spokenLanguages';
 import { useLocale } from '../../i18n/LocaleProvider';
 import { useEducation, useCertifications, useSpokenLanguages } from '../../hooks/usePortfolio';
 import { Section, QueryPanel, ExternalLink, Prose, ContentImage } from '../../components/ui';
 
 export function LearningSection() {
-  const { t, date, label } = useLocale();
+  const { t, date, label, locale } = useLocale();
   const education = useEducation();
   const certifications = useCertifications();
   const languages = useSpokenLanguages();
@@ -78,7 +79,7 @@ export function LearningSection() {
             {languages.data?.map((item) => (
               <div className="language-row" key={item.id}>
                 <div>
-                  <h4>{item.name}</h4>
+                  <h4>{spokenLanguageName(item.name, locale)}</h4>
                   {item.certificate && <p className="muted text-sm">{item.certificate}</p>}
                 </div>
                 <span className="tag">{label(item.level)}</span>

@@ -1,3 +1,4 @@
+import { personName } from '../seo/content';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { Download, Moon, Sun, Menu, X, ChevronDown } from 'lucide-react';
@@ -5,8 +6,7 @@ import brandMark from '../assets/brand-mark.svg';
 import { useLocale } from '../i18n/LocaleProvider';
 import { localeNames, type Locale } from '../i18n/messages';
 import { usePreferences } from '../hooks/usePreferences';
-import { useProfile } from '../hooks/usePortfolio';
-import { ExternalLink } from './ExternalLink';
+import { DownloadCvLink } from './DownloadCvLink';
 
 const navigation = [
   'home',
@@ -32,7 +32,6 @@ function navigationUrl(section: NavigationSection, locale: Locale): string {
 export function SiteHeader() {
   const { locale, t } = useLocale();
   const { theme, toggleTheme } = usePreferences();
-  const profile = useProfile();
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
@@ -60,7 +59,11 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="header-inner">
-        <Link to={`/${locale}`} className="brand" aria-label={`Sina Hajianmanesh — ${t('home')}`}>
+        <Link
+          to={`/${locale}`}
+          className="brand"
+          aria-label={`${personName(locale)} — ${t('home')}`}
+        >
           <span className="brand-symbol" aria-hidden="true">
             <img src={brandMark} alt="" width={30} height={30} />
           </span>
@@ -107,14 +110,10 @@ export function SiteHeader() {
           >
             {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
           </button>
-          <ExternalLink
-            href={profile.data?.resumeUrl}
-            className="button button-small header-cv"
-            download
-          >
+          <DownloadCvLink className="button button-small header-cv">
             <Download size={15} aria-hidden="true" />
             {t('downloadCv')}
-          </ExternalLink>
+          </DownloadCvLink>
           <button
             ref={menuButton}
             className="icon-button menu-button"
@@ -134,10 +133,10 @@ export function SiteHeader() {
               {t(key)}
             </Link>
           ))}
-          <ExternalLink href={profile.data?.resumeUrl} download>
+          <DownloadCvLink>
             <Download size={16} aria-hidden="true" />
             {t('downloadCv')}
-          </ExternalLink>
+          </DownloadCvLink>
         </nav>
       )}
     </header>

@@ -64,14 +64,17 @@ export function personSchema(
     addressRegion: place.region[locale],
     addressCountry: place.countryCode,
   };
-  const email = facts.contacts?.find((contact) => contact.type === 'Email')?.value;
+  const email =
+    facts.contacts === undefined
+      ? identity.email
+      : facts.contacts.find((contact) => contact.type === 'Email')?.value;
   const currentJobs = (facts.experience ?? []).filter((job) => job.isCurrent || !job.endDate);
   const schools = [...new Set((facts.education ?? []).map((item) => item.instituteName))];
   return compact({
     '@type': 'Person',
     '@id': `${siteUrl}/#person`,
-    name: profile?.fullName || identity.name,
-    alternateName: identity.localizedName.fa,
+    name: profile?.displayName || profile?.fullName || identity.name,
+    alternateName: [profile?.fullName || identity.fullName, identity.localizedName.fa],
     url: canonicalUrl('/en', siteUrl),
     image: publicImage(profile?.photoUrl || identity.photo, siteUrl),
     jobTitle: profile?.title || copy.jobTitle,
@@ -85,7 +88,13 @@ export function personSchema(
     },
     knowsLanguage: identity.languages,
     knowsAbout: identity.topics,
-    sameAs: identity.sameAs,
+    sameAs:
+      facts.contacts === undefined
+        ? identity.sameAs
+        : facts.contacts
+            .filter((contact) => ['LinkedIn', 'GitHub', 'ORCID'].includes(contact.type))
+            .map((contact) => contact.url)
+            .filter(Boolean),
     worksFor: currentJobs.map((job) =>
       compact({
         '@type': 'Organization',
