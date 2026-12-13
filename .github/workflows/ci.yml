@@ -1,0 +1,24 @@
+name: SinaHM CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  first-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Hello CI
+        run: echo "SinaHM CI is running"
+
+      - name: Show project files
+        run: ls -la
