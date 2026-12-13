@@ -9,16 +9,28 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
-  first-check:
+  backend:
+    name: Backend Build
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Hello CI
-        run: echo "SinaHM CI is running"
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "11.0.100"
 
-      - name: Show project files
-        run: ls -la
+      - name: Display .NET information
+        run: dotnet --info
+
+      - name: Restore dependencies
+        run: dotnet restore sinahm.sln
+
+      - name: Build solution
+        run: dotnet build sinahm.sln --configuration Release --no-restore
