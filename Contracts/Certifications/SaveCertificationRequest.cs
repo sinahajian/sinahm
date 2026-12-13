@@ -2,7 +2,7 @@ using SinaHM.Contracts.Common;
 
 namespace SinaHM.Contracts.Certifications;
 
-public sealed record SaveCertificationRequest : SortableRequest
+public record SaveCertificationRequest : SortableRequest
 {
     public string Institute { get; init; } = string.Empty;
     public string? Level { get; init; }
@@ -12,6 +12,12 @@ public sealed record SaveCertificationRequest : SortableRequest
     public string? CredentialUrl { get; init; }
     public string? ImageUrl { get; init; }
     public IReadOnlyList<CertificationTranslationRequest> Translations { get; init; } = [];
+}
+
+/// <summary>What GET /api/admin/certifications returns: every <see cref="SaveCertificationRequest"/> field as stored, plus the id.</summary>
+public sealed record CertificationAdminDto : SaveCertificationRequest
+{
+    public required int Id { get; init; }
 }
 
 public sealed record CertificationTranslationRequest : ITranslationRequest

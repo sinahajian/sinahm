@@ -8,13 +8,11 @@ namespace SinaHM.Data.Repositories;
 public class WorkExperienceRepository(SinaHMDbContext context)
     : TranslatableRepository<WorkExperience, WorkExperienceTranslation>(context), IWorkExperienceRepository
 {
-    /// <summary>Tracked, with all translations and skills – used by UpdateWorkExperienceCommand.</summary>
-    public override async Task<WorkExperience?> GetWithAllTranslationsAsync(int id, CancellationToken cancellationToken = default)
-        => await DbSet
-            .Include(w => w.Translations).ThenInclude(t => t.SupportedLanguage)
+    /// <summary>Also loads the skills, hidden skills too: an update replaces them.</summary>
+    protected override IQueryable<WorkExperience> EditingQuery()
+        => base.EditingQuery()
             .Include(w => w.Skills)
-            .AsSplitQuery()
-            .FirstOrDefaultAsync(w => w.Id == id, cancellationToken);
+            .AsSplitQuery();
 
     /// <summary>Also loads the visible skills with their translations.</summary>
     protected override IQueryable<WorkExperience> LocalizedQuery(string langCode)

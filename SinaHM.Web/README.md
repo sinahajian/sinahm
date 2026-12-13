@@ -20,7 +20,9 @@ Open **http://127.0.0.1:5173**. Start the API separately from the solution direc
 dotnet run --project Presentation.Api --launch-profile http
 ```
 
-The Vite development proxy sends `/api` requests to `http://localhost:5062`, matching `Presentation.Api/Properties/launchSettings.json`. Configure the existing API's connection string and authentication settings through its normal configuration or user-secrets mechanism. The frontend does not contain database credentials, tokens, or an admin login.
+The Vite development proxy sends `/api` requests to `http://localhost:5062`, matching `Presentation.Api/Properties/launchSettings.json`. Configure the existing API's connection string and authentication settings through its normal configuration or user-secrets mechanism. The frontend contains no database credentials or tokens.
+
+The content editor lives at **http://127.0.0.1:5173/admin**. Sign in with the API's admin account (`AdminSeed` in the API's user-secrets creates the first one). It is a separate, lazily loaded app: visitors never download it. See [the admin guide](docs/ADMIN.md).
 
 If the API is unavailable, the site shows retry actions. Missing content shows empty states. Production code never substitutes invented projects, work history, statistics, or contact details. Test fixtures live exclusively under `tests/`.
 

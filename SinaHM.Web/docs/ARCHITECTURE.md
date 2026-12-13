@@ -26,6 +26,7 @@ TanStack Query shares a cached response between components. A project card, deta
 
 | Directory     | Responsibility                                                        |
 | ------------- | --------------------------------------------------------------------- |
+| `admin/`      | The separate admin app at `/admin` (see [ADMIN.md](ADMIN.md))         |
 | `app/`        | Route composition and shared query configuration                      |
 | `pages/`      | One component for each route                                          |
 | `layouts/`    | Header, outlet, footer, and route loading composition                 |

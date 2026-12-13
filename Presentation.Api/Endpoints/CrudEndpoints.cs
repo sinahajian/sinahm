@@ -44,4 +44,24 @@ internal static class CrudEndpoints
 
         return group;
     }
+
+    /// <summary>
+    /// GET {path}             → list query, 200 + every item
+    /// GET {path}/{id}        → detail query, 200 + the item (the query throws NotFoundException → 404)
+    /// </summary>
+    public static RouteGroupBuilder MapReads<TDto, TList, TDetail>(
+        this RouteGroupBuilder group,
+        TList list,
+        Func<int, TDetail> detail)
+        where TList : IQuery<IReadOnlyList<TDto>>
+        where TDetail : IQuery<TDto>
+    {
+        group.MapGet("/", async (IQueryHandler<TList, IReadOnlyList<TDto>> handler, CancellationToken ct)
+            => Results.Ok(await handler.HandleAsync(list, ct)));
+
+        group.MapGet("/{id:int}", async (int id, IQueryHandler<TDetail, TDto> handler, CancellationToken ct)
+            => Results.Ok(await handler.HandleAsync(detail(id), ct)));
+
+        return group;
+    }
 }

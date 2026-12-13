@@ -2,7 +2,7 @@ using SinaHM.Contracts.Common;
 
 namespace SinaHM.Contracts.WorkExperiences;
 
-public sealed record SaveWorkExperienceRequest : SortableRequest
+public record SaveWorkExperienceRequest : SortableRequest
 {
     public string CompanyName { get; init; } = string.Empty;
     public DateOnly StartDate { get; init; }
@@ -12,6 +12,12 @@ public sealed record SaveWorkExperienceRequest : SortableRequest
     public string? CompanyWebsite { get; init; }
     public IReadOnlyList<int> SkillIds { get; init; } = [];
     public IReadOnlyList<WorkExperienceTranslationRequest> Translations { get; init; } = [];
+}
+
+/// <summary>What GET /api/admin/work-experiences returns: every <see cref="SaveWorkExperienceRequest"/> field as stored, plus the id.</summary>
+public sealed record WorkExperienceAdminDto : SaveWorkExperienceRequest
+{
+    public required int Id { get; init; }
 }
 
 public sealed record WorkExperienceTranslationRequest : ITranslationRequest

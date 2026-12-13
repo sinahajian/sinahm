@@ -2,11 +2,17 @@ using SinaHM.Contracts.Common;
 
 namespace SinaHM.Contracts.FavoriteBooks;
 
-public sealed record SaveFavoriteBookRequest : SortableRequest
+public record SaveFavoriteBookRequest : SortableRequest
 {
     public string CoverImageUrl { get; init; } = string.Empty;
     public string? Author { get; init; }
     public IReadOnlyList<FavoriteBookTranslationRequest> Translations { get; init; } = [];
+}
+
+/// <summary>What GET /api/admin/favorite-books returns: every <see cref="SaveFavoriteBookRequest"/> field as stored, plus the id.</summary>
+public sealed record FavoriteBookAdminDto : SaveFavoriteBookRequest
+{
+    public required int Id { get; init; }
 }
 
 public sealed record FavoriteBookTranslationRequest : ITranslationRequest

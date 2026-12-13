@@ -20,6 +20,7 @@ public class SupportedLanguageRepository(SinaHMDbContext context)
 
     public async Task<bool> HasTranslationsAsync(int id, CancellationToken cancellationToken = default)
         => await Context.ProfileTranslations.AnyAsync(t => t.SupportedLanguageId == id, cancellationToken)
+           || await Context.FavoriteBookTranslations.AnyAsync(t => t.SupportedLanguageId == id, cancellationToken)
            || await Context.SkillTranslations.AnyAsync(t => t.SupportedLanguageId == id, cancellationToken)
            || await Context.EducationTranslations.AnyAsync(t => t.SupportedLanguageId == id, cancellationToken)
            || await Context.WorkExperienceTranslations.AnyAsync(t => t.SupportedLanguageId == id, cancellationToken)

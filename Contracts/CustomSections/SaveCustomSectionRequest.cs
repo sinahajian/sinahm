@@ -2,7 +2,7 @@ using SinaHM.Contracts.Common;
 
 namespace SinaHM.Contracts.CustomSections;
 
-public sealed record SaveCustomSectionRequest : SortableRequest
+public record SaveCustomSectionRequest : SortableRequest
 {
     /// <summary>URL part, e.g. "my-gallery". Stored lowercase.</summary>
     public string Slug { get; init; } = string.Empty;
@@ -12,6 +12,12 @@ public sealed record SaveCustomSectionRequest : SortableRequest
     public string? ExternalUrl { get; init; }
     public bool ShowInDock { get; init; }
     public IReadOnlyList<CustomSectionTranslationRequest> Translations { get; init; } = [];
+}
+
+/// <summary>What GET /api/admin/custom-sections returns: every <see cref="SaveCustomSectionRequest"/> field as stored, plus the id.</summary>
+public sealed record CustomSectionAdminDto : SaveCustomSectionRequest
+{
+    public required int Id { get; init; }
 }
 
 public sealed record CustomSectionTranslationRequest : ITranslationRequest

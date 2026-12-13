@@ -12,14 +12,12 @@ public class ProjectRepository(SinaHMDbContext context)
         => await Ordered(LocalizedQuery(langCode).Where(p => p.IsFeatured))
             .ToListAsync(cancellationToken);
 
-    /// <summary>Tracked, with all translations and both skill lists – used by UpdateProjectCommand.</summary>
-    public override async Task<Project?> GetWithAllTranslationsAsync(int id, CancellationToken cancellationToken = default)
-        => await DbSet
-            .Include(p => p.Translations).ThenInclude(t => t.SupportedLanguage)
+    /// <summary>Also loads both skill lists, hidden skills too: an update replaces them.</summary>
+    protected override IQueryable<Project> EditingQuery()
+        => base.EditingQuery()
             .Include(p => p.TechnologySkills)
             .Include(p => p.ArchitectureSkills)
-            .AsSplitQuery()
-            .FirstOrDefaultAsync(p => p.Id == id, cancellationToken);
+            .AsSplitQuery();
 
     /// <summary>Also loads both visible skill lists with their translations.</summary>
     protected override IQueryable<Project> LocalizedQuery(string langCode)

@@ -29,6 +29,14 @@ Content-Type: application/json
 
 { "level": "Expert", "translations": [ { "langCode": "en", "name": "C#" } ] }
 
+### Admin: every project for editing (hidden ones and all translations included)
+GET {{host}}/api/admin/projects
+Authorization: Bearer {{token}}
+
+### Admin: one project – edit the body and send it back to PUT /api/admin/projects/1
+GET {{host}}/api/admin/projects/1
+Authorization: Bearer {{token}}
+
 ### Admin: list users (id + user name)
 GET {{host}}/api/admin/users
 Authorization: Bearer {{token}}

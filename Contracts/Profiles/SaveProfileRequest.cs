@@ -2,7 +2,7 @@ using SinaHM.Contracts.Common;
 
 namespace SinaHM.Contracts.Profiles;
 
-public sealed record SaveProfileRequest : SortableRequest
+public record SaveProfileRequest : SortableRequest
 {
     public string FirstName { get; init; } = string.Empty;
     public string LastName { get; init; } = string.Empty;
@@ -10,6 +10,12 @@ public sealed record SaveProfileRequest : SortableRequest
     public bool IsAvailable { get; init; }
     public string? PhotoUrl { get; init; }
     public IReadOnlyList<ProfileTranslationRequest> Translations { get; init; } = [];
+}
+
+/// <summary>What GET /api/admin/profiles returns: every <see cref="SaveProfileRequest"/> field as stored, plus the id.</summary>
+public sealed record ProfileAdminDto : SaveProfileRequest
+{
+    public required int Id { get; init; }
 }
 
 public sealed record ProfileTranslationRequest : ITranslationRequest

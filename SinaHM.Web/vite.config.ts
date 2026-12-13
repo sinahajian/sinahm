@@ -1,11 +1,12 @@
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import { optimizedMedia } from './scripts/vite-plugins';
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [react(), tailwindcss(), optimizedMedia()],
     resolve: { preserveSymlinks: true },
     server: {
       host: '127.0.0.1',

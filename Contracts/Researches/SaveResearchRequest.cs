@@ -2,7 +2,7 @@ using SinaHM.Contracts.Common;
 
 namespace SinaHM.Contracts.Researches;
 
-public sealed record SaveResearchRequest : SortableRequest
+public record SaveResearchRequest : SortableRequest
 {
     public IReadOnlyList<string> Authors { get; init; } = [];
     public string? Publisher { get; init; }
@@ -14,6 +14,12 @@ public sealed record SaveResearchRequest : SortableRequest
     /// <summary>InProgress, Submitted, UnderReview, Accepted, Published.</summary>
     public string Status { get; init; } = string.Empty;
     public IReadOnlyList<ResearchTranslationRequest> Translations { get; init; } = [];
+}
+
+/// <summary>What GET /api/admin/researches returns: every <see cref="SaveResearchRequest"/> field as stored, plus the id.</summary>
+public sealed record ResearchAdminDto : SaveResearchRequest
+{
+    public required int Id { get; init; }
 }
 
 public sealed record ResearchTranslationRequest : ITranslationRequest

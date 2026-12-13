@@ -20,11 +20,20 @@ public class TranslatableRepository<TEntity, TTranslation>(SinaHMDbContext conte
     public virtual async Task<IReadOnlyList<TEntity>> GetAllLocalizedAsync(string langCode, bool includeHidden = false, CancellationToken cancellationToken = default)
         => await Ordered(LocalizedQuery(langCode), includeHidden).ToListAsync(cancellationToken);
 
-    /// <summary>Tracked, with every translation – used by Update commands.</summary>
+    /// <summary>Tracked, with every translation – used by Update commands and the admin detail.</summary>
     public virtual async Task<TEntity?> GetWithAllTranslationsAsync(int id, CancellationToken cancellationToken = default)
-        => await DbSet
-            .Include(e => e.Translations).ThenInclude(t => t.SupportedLanguage)
-            .FirstOrDefaultAsync(e => e.Id == id, cancellationToken);
+        => await EditingQuery().FirstOrDefaultAsync(e => e.Id == id, cancellationToken);
+
+    public virtual async Task<IReadOnlyList<TEntity>> GetAllWithAllTranslationsAsync(CancellationToken cancellationToken = default)
+        => await Ordered(EditingQuery().AsNoTracking(), includeHidden: true).ToListAsync(cancellationToken);
+
+    /// <summary>
+    /// Everything a save request replaces: every translation, also of disabled languages.
+    /// Override to include more (call base first).
+    /// </summary>
+    protected virtual IQueryable<TEntity> EditingQuery()
+        => DbSet
+            .Include(e => e.Translations).ThenInclude(t => t.SupportedLanguage);
 
     /// <summary>Read-only query with the visitor's translations. Override to include more (call base first).</summary>
     protected virtual IQueryable<TEntity> LocalizedQuery(string langCode)

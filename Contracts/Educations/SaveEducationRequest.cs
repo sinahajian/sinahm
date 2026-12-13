@@ -2,7 +2,7 @@ using SinaHM.Contracts.Common;
 
 namespace SinaHM.Contracts.Educations;
 
-public sealed record SaveEducationRequest : SortableRequest
+public record SaveEducationRequest : SortableRequest
 {
     /// <summary>Year, e.g. 2019.</summary>
     public int StartDate { get; init; }
@@ -11,6 +11,12 @@ public sealed record SaveEducationRequest : SortableRequest
     public string? Grade { get; init; }
     public string? InstituteLogoUrl { get; init; }
     public IReadOnlyList<EducationTranslationRequest> Translations { get; init; } = [];
+}
+
+/// <summary>What GET /api/admin/educations returns: every <see cref="SaveEducationRequest"/> field as stored, plus the id.</summary>
+public sealed record EducationAdminDto : SaveEducationRequest
+{
+    public required int Id { get; init; }
 }
 
 public sealed record EducationTranslationRequest : ITranslationRequest

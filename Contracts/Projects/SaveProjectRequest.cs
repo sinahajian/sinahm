@@ -2,7 +2,7 @@ using SinaHM.Contracts.Common;
 
 namespace SinaHM.Contracts.Projects;
 
-public sealed record SaveProjectRequest : SortableRequest
+public record SaveProjectRequest : SortableRequest
 {
     public IReadOnlyList<int> TechnologySkillIds { get; init; } = [];
     public IReadOnlyList<int> ArchitectureSkillIds { get; init; } = [];
@@ -21,6 +21,12 @@ public sealed record SaveProjectRequest : SortableRequest
     public string Type { get; init; } = string.Empty;
     public bool IsFeatured { get; init; }
     public IReadOnlyList<ProjectTranslationRequest> Translations { get; init; } = [];
+}
+
+/// <summary>What GET /api/admin/projects returns: every <see cref="SaveProjectRequest"/> field as stored, plus the id.</summary>
+public sealed record ProjectAdminDto : SaveProjectRequest
+{
+    public required int Id { get; init; }
 }
 
 public sealed record ProjectTranslationRequest : ITranslationRequest

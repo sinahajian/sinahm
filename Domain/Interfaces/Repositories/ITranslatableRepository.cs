@@ -16,4 +16,7 @@ public interface ITranslatableRepository<TEntity> : ISortableRepository<TEntity>
 
     /// <summary>Tracked entity with every translation – for admin editing.</summary>
     Task<TEntity?> GetWithAllTranslationsAsync(int id, CancellationToken cancellationToken = default);
+
+    /// <summary>Read-only: every entity, hidden ones too, loaded like <see cref="GetWithAllTranslationsAsync"/> – the admin list.</summary>
+    Task<IReadOnlyList<TEntity>> GetAllWithAllTranslationsAsync(CancellationToken cancellationToken = default);
 }

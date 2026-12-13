@@ -92,7 +92,7 @@ and you can swap PostgreSQL or the hashing library without touching the use case
 
 ### Queries and commands (CQRS)
 
-- **Query** = only reads. `IQuery<TResult>` + `IQueryHandler`. Public, no login.
+- **Query** = only reads. `IQuery<TResult>` + `IQueryHandler`. Public, no login – except the admin queries (`GetAdmin…`), see below.
 - **Command** = changes data. `ICommand` + `ICommandHandler`. Needs login.
 - One file per action: `Features/Projects/Queries/GetProjectDetailsQuery.cs` contains the query _and_ its handler.
 - Handlers are found and registered automatically by `services.AddApplication()`.
@@ -114,6 +114,14 @@ Entities that inherit `SortableEntity` have `DisplayOrder` (lower = first) and `
 
 Create and Update of an entity share one _writer_ (e.g. `ProjectWriter`). It validates the request **before** changing anything,
 then copies the values onto the entity. So both actions always follow the same rules.
+
+### Admin reads
+
+`GET /api/admin/{things}` and `GET /api/admin/{things}/{id}` return what the owner edits: hidden items too,
+every translation (also of disabled languages) and the stored values without fallbacks.
+Each response is the save request plus `id` (`ProjectAdminDto : SaveProjectRequest`), so a GET body sent
+back to `PUT` unchanged changes nothing. That matters: an update replaces translations and skill lists
+with exactly what the request contains, so anything a read left out would be deleted by the next save.
 
 ### Errors
 
@@ -154,7 +162,7 @@ Infrastructure/
 
 Presentation.Api/
   Program.cs          startup, in reading order
-  Endpoints/          PublicEndpoints (queries), AdminEndpoints (commands), AuthEndpoints (login)
+  Endpoints/          PublicEndpoints (queries), AdminEndpoints (admin reads + commands), AuthEndpoints (login)
   Setup/              JWT, rate limit, error handling, first admin, Docker helpers
 
 SinaHM.Web/src/
@@ -174,6 +182,7 @@ SinaHM.Web/src/
 | ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | Read  | `GET /api/profile`, `/api/projects`, `/api/projects/{id}`, `/api/skills`, `/api/work-experiences`, `/api/educations`, `/api/certifications`, `/api/researches`, `/api/languages`, `/api/contacts`, `/api/custom-sections`, `/api/custom-sections/{slug}`, `/api/supported-languages` – add `?lang=fa` | no      |
 | Login | `POST /api/auth/login` → JWT (max 5 tries per minute)                                                                                                                                                                                                                                                 | no      |
+| Edit  | `GET /api/admin/{things}`, `GET /api/admin/{things}/{id}` – hidden items and all translations, in the save request's shape                                                                                                                                                                            | **yes** |
 | Write | `POST /api/admin/{things}`, `PUT /api/admin/{things}/{id}`, `DELETE /api/admin/{things}/{id}`                                                                                                                                                                                                         | **yes** |
 
 Example requests: `Presentation.Api/Presentation.Api.http`.
@@ -188,10 +197,11 @@ Say you want to add **Awards**:
 2. **Domain:** `Interfaces/Repositories/IAwardRepository.cs` → `public interface IAwardRepository : ITranslatableRepository<Award>;`
 3. **Data:** add `DbSet<Award>` and `DbSet<AwardTranslation>` to `SinaHMDbContext`,
    `Repositories/AwardRepository.cs`, and register it in `Data/DependencyInjection.cs`.
-4. **Contracts:** `Awards/AwardDto.cs` and `Awards/SaveAwardRequest.cs`.
-5. **Application:** a mapping (`ToAwardDto`), `Features/Awards/Queries/GetAwardsQuery.cs`,
+4. **Contracts:** `Awards/AwardDto.cs` and `Awards/SaveAwardRequest.cs` (with `AwardAdminDto : SaveAwardRequest`, which adds `Id`, below the request).
+5. **Application:** mappings (`ToAwardDto`, and `ToAdminDto` in `AdminMappings`), `Features/Awards/Queries/GetAwardsQuery.cs`,
+   `Features/Awards/Queries/GetAdminAwardsQuery.cs` (admin list + by id),
    and `Features/Awards/Commands/` with `AwardWriter` + Create/Update/Delete commands (copy them from an existing feature).
-6. **Api:** one `MapGet` in `PublicEndpoints` and one `MapCrud` line in `AdminEndpoints`.
+6. **Api:** one `MapGet` in `PublicEndpoints` and one `MapCrud(...).MapReads(...)` line in `AdminEndpoints`.
 7. **Database:** `dotnet ef migrations add AddAwards -p Data -s Presentation.Api`.
 
 The translation rules (unique per language, language delete protection) apply automatically to the new translation table.
