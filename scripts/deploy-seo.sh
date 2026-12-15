@@ -17,7 +17,10 @@ previous_image=''
 if [[ -n "$previous" ]]; then previous_image=$(docker inspect --format '{{.Image}}' "$previous"); fi
 gzip -dc -- "$archive" | docker load
 printf 'services:\n  web:\n    image: %s\n' "$image" > .seo-web.override.yml
-compose=(docker compose -f docker-compose.yml -f .seo-web.override.yml)
+compose=(docker compose -f docker-compose.yml)
+# Preserve the API image selected by the full production deployment.
+if [[ -f .production-api.override.yml ]]; then compose+=(-f .production-api.override.yml); fi
+compose+=(-f .seo-web.override.yml)
 rollback() {
   if [[ -n "$previous_image" ]]; then
     printf 'services:\n  web:\n    image: %s\n' "$previous_image" > .seo-web.override.yml

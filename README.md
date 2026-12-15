@@ -276,3 +276,5 @@ Content saves can automatically trigger GitHub Actions to rebuild published HTML
 and `llms.txt`, then deploy the web container. A PostgreSQL outbox makes trigger delivery
 retryable and groups quick edits into one build. See [setup and recovery](docs/AUTOMATIC-SEO.md)
 for the one-time GitHub/SSH configuration. Publishing is disabled by default until configured.
+
+Production deployment on a successful `main` push: see [PRODUCTION-DEPLOY.md](docs/PRODUCTION-DEPLOY.md) for GitHub environment and server setup.
