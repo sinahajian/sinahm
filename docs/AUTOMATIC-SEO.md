@@ -102,8 +102,11 @@ If the token or repository is missing/invalid while enabled, startup validation 
   that should retain the CI image, use:
 
   ```sh
-  docker compose -f docker-compose.yml -f .seo-web.override.yml up -d --no-build web
+  docker compose -f docker-compose.yml -f .production-api.override.yml -f .seo-web.override.yml up -d --no-build web
   ```
+
+  Include `.production-api.override.yml` when the main-push production workflow has
+  deployed the API; omit that argument on an SEO-only host.
 
   A later manual `docker compose up --build web` intentionally rebuilds from local source;
   configure its `SEO_API_BASE_URL` or rerun the content workflow afterward.

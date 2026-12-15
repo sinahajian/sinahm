@@ -88,6 +88,16 @@ jobs:
       RELEASE: ${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@v4
+      - name: Validate deployment script
+        run: |
+          script="$GITHUB_WORKSPACE/scripts/deploy-production.sh"
+          if [[ ! -f "$script" ]]; then
+            echo "::error file=scripts/deploy-production.sh::Deployment script is missing from this checkout. Commit and push it, then start a new workflow run."
+            git rev-parse HEAD
+            git ls-files scripts/
+            exit 1
+          fi
+          bash -n "$script"
       - name: Validate deployment configuration
         env:
           SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
@@ -135,6 +145,8 @@ jobs:
           chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
       - name: Deploy API and web
         run: |
+          script="$GITHUB_WORKSPACE/scripts/deploy-production.sh"
+          test -f "$script"
           archive="/tmp/sinahm-release-$RELEASE.tar.gz"
           scp -o BatchMode=yes -o StrictHostKeyChecking=yes release.tar.gz "$DEPLOY_USER@$DEPLOY_HOST:$archive"
           command=$(python3 - <<'PYCODE'
@@ -142,7 +154,7 @@ jobs:
           print(shlex.join(['bash', '-s', '--', os.environ['DEPLOY_PATH'], os.environ['RELEASE']]))
           PYCODE
           )
-          ssh -o BatchMode=yes -o StrictHostKeyChecking=yes "$DEPLOY_USER@$DEPLOY_HOST" "$command" < scripts/deploy-production.sh
+          ssh -o BatchMode=yes -o StrictHostKeyChecking=yes "$DEPLOY_USER@$DEPLOY_HOST" "$command" < "$script"
       - name: Verify public crawler files
         run: python3 scripts/verify-seo-deploy.py
       - name: Remove SSH credentials
