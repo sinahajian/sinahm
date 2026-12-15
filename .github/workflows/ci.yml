@@ -54,7 +54,10 @@ jobs:
       - name: Check Docker builds
         run: |
           docker build -f Presentation.Api/Dockerfile -t sinahm-api:check .
-          docker build -f scripts/seo-web.Dockerfile -t sinahm-web:check SinaHM.Web
+          web_context=$(mktemp -d)
+          cp -R SinaHM.Web/dist "$web_context/dist"
+          cp SinaHM.Web/nginx.conf "$web_context/nginx.conf"
+          docker build -f scripts/seo-web.Dockerfile -t sinahm-web:check "$web_context"
       - name: Save tested API image
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: docker save sinahm-api:check | gzip > api-image.tar.gz
@@ -113,7 +116,10 @@ jobs:
         run: |
           docker load < <(gzip -dc api-image.tar.gz)
           docker tag sinahm-api:check "sinahm-api:release-$RELEASE"
-          docker build -f scripts/seo-web.Dockerfile -t "sinahm-web:seo-$RELEASE" SinaHM.Web
+          web_context=$(mktemp -d)
+          cp -R SinaHM.Web/dist "$web_context/dist"
+          cp SinaHM.Web/nginx.conf "$web_context/nginx.conf"
+          docker build -f scripts/seo-web.Dockerfile -t "sinahm-web:seo-$RELEASE" "$web_context"
           bundle=$(mktemp -d)
           docker save "sinahm-api:release-$RELEASE" "sinahm-web:seo-$RELEASE" | gzip > "$bundle/images.tar.gz"
           cp docker-compose.yml "$bundle/docker-compose.yml"
