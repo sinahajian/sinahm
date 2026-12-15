@@ -2,35 +2,143 @@ name: SinaHM CI
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   pull_request:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  backend:
-    name: Backend Build
+  checks:
+    name: Build and test
     runs-on: ubuntu-latest
-
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci-only-password
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      SEED_TEST_CONNECTION: Host=localhost;Port=5432;Database=postgres;Username=postgres;Password=ci-only-password
+      PUBLISH_TEST_CONNECTION: Host=localhost;Port=5432;Database=postgres;Username=postgres;Password=ci-only-password
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: "11.0.100"
+      - run: dotnet restore sinahm.sln
+      - run: dotnet build sinahm.sln --configuration Release --no-restore
+      - name: Backend checks
+        run: |
+          dotnet run --project tests/ResumeSeedChecks -c Release --no-build -- --unit
+          dotnet run --project tests/ResumeSeedChecks -c Release --no-build
+          dotnet run --project tests/ContentPublishingChecks -c Release --no-build
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: SinaHM.Web/package-lock.json
+      - name: Frontend checks
+        working-directory: SinaHM.Web
+        run: |
+          npm ci
+          npm test
+          npm run build
+      - name: Check Docker builds
+        run: |
+          docker build -f Presentation.Api/Dockerfile -t sinahm-api:check .
+          docker build -f scripts/seo-web.Dockerfile -t sinahm-web:check SinaHM.Web
+      - name: Save tested API image
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: docker save sinahm-api:check | gzip > api-image.tar.gz
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          name: api-image
+          path: api-image.tar.gz
+          retention-days: 1
 
-      - name: Display .NET information
-        run: dotnet --info
-
-      - name: Restore dependencies
-        run: dotnet restore sinahm.sln
-
-      - name: Build solution
-        run: dotnet build sinahm.sln --configuration Release --no-restore
+  deploy:
+    name: Deploy production Docker
+    needs: checks
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: production
+    # Same group as publish-seo: neither deployment may interrupt the other.
+    concurrency:
+      group: production-content-seo
+      cancel-in-progress: false
+    env:
+      SITE_URL: ${{ vars.SITE_URL }}
+      SEO_API_BASE_URL: ${{ vars.SEO_API_BASE_URL }}
+      DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+      DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+      DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+      RELEASE: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate deployment configuration
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: python3 scripts/validate-seo-deploy.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: api-image
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: SinaHM.Web/package-lock.json
+      - name: Build production web with published SEO content
+        working-directory: SinaHM.Web
+        env:
+          VITE_SITE_URL: ${{ vars.SITE_URL }}
+          VITE_API_BASE_URL: /api
+        run: |
+          npm ci
+          npm run build
+          test -s dist/llms.txt
+          test -s dist/sitemap.xml
+          test -s dist/en/books/index.html
+      - name: Package release
+        run: |
+          docker load < <(gzip -dc api-image.tar.gz)
+          docker tag sinahm-api:check "sinahm-api:release-$RELEASE"
+          docker build -f scripts/seo-web.Dockerfile -t "sinahm-web:seo-$RELEASE" SinaHM.Web
+          bundle=$(mktemp -d)
+          docker save "sinahm-api:release-$RELEASE" "sinahm-web:seo-$RELEASE" | gzip > "$bundle/images.tar.gz"
+          cp docker-compose.yml "$bundle/docker-compose.yml"
+          tar -czf release.tar.gz -C "$bundle" images.tar.gz docker-compose.yml
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
+      - name: Deploy API and web
+        run: |
+          archive="/tmp/sinahm-release-$RELEASE.tar.gz"
+          scp -o BatchMode=yes -o StrictHostKeyChecking=yes release.tar.gz "$DEPLOY_USER@$DEPLOY_HOST:$archive"
+          command=$(python3 - <<'PYCODE'
+          import os, shlex
+          print(shlex.join(['bash', '-s', '--', os.environ['DEPLOY_PATH'], os.environ['RELEASE']]))
+          PYCODE
+          )
+          ssh -o BatchMode=yes -o StrictHostKeyChecking=yes "$DEPLOY_USER@$DEPLOY_HOST" "$command" < scripts/deploy-production.sh
+      - name: Verify public crawler files
+        run: python3 scripts/verify-seo-deploy.py
+      - name: Remove SSH credentials
+        if: always()
+        run: rm -f ~/.ssh/id_ed25519
