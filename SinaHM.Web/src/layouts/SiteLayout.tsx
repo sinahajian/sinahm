@@ -5,6 +5,7 @@ import { LoadingCards } from '../components/QueryState';
 import { SiteHeader } from '../components/SiteHeader';
 import { SiteFooter } from '../components/SiteFooter';
 import { RouteEffects } from '../components/RouteEffects';
+import { PrivacyNotice } from '../components/PrivacyNotice';
 
 export default function SiteLayout() {
   const { t } = useLocale();
@@ -27,6 +28,7 @@ export default function SiteLayout() {
       </main>
       <SiteFooter />
       <RouteEffects />
+      <PrivacyNotice />
     </>
   );
 }

@@ -122,6 +122,11 @@ export const de: Messages = {
   notFoundText: 'Sie wurde möglicherweise verschoben oder ist nicht verfügbar.',
   profileError: 'Profildaten sind vorübergehend nicht verfügbar.',
   profileRetry: 'Profil neu laden',
+  legalNotice: 'Impressum',
+  privacy: 'Datenschutz',
+  privacyNoticeText:
+    'Diese Website nutzt keine Cookies und kein Tracking. Ihre Einstellungen bleiben in Ihrem Browser.',
+  privacyNoticeOk: 'Verstanden',
   top: 'Nach oben',
   Planned: 'Geplant',
   InProgress: 'In Arbeit',

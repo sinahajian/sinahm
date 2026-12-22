@@ -20,12 +20,19 @@ export async function generateSeo(projectDirectory, config) {
       projectsContent,
       resumeContent,
       notFoundContent,
+      legalContent,
       projectContent,
       sectionContent,
       renderPage,
       renderSitemap,
       renderLlmsText,
     } = await server.ssrLoadModule('/src/seo/render.ts');
+    const { legalPaths, missingLegalDetails } = await server.ssrLoadModule('/src/legal/legal.ts');
+    const missingLegal = missingLegalDetails();
+    if (missingLegal.length)
+      console.warn(
+        `WARNING: the Impressum/Datenschutz is incomplete. Fill in ${missingLegal.join(', ')} in src/legal/legal.ts.`,
+      );
     const siteUrl = normalizeSiteUrl(env.VITE_SITE_URL || 'https://sinahm.de');
     const output = join(projectDirectory, 'dist');
     const template = await readFile(join(output, 'index.html'), 'utf8');
@@ -111,6 +118,17 @@ export async function generateSeo(projectDirectory, config) {
         { locale, pathname: `/${locale}/books`, page: 'books' },
         booksContent(locale, books),
       );
+
+      // Impressum and Datenschutzerklärung. noindex keeps the postal address out of search results.
+      for (const [kind, title] of [
+        ['impressum', locale === 'de' ? 'Impressum' : 'Legal notice'],
+        ['privacy', locale === 'de' ? 'Datenschutzerklärung' : 'Privacy policy'],
+      ]) {
+        await writePage(
+          { locale, pathname: `/${locale}/${legalPaths[kind]}`, title, noindex: true },
+          legalContent(kind, locale),
+        );
+      }
 
       for (const summary of projects) {
         if (!Number.isSafeInteger(summary.id) || summary.id < 1)

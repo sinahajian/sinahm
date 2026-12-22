@@ -16,6 +16,7 @@ import type {
 } from '../types/contracts';
 import { identity, personName, seoContent } from './content';
 import { createMetadata, serializeStructuredData, type SeoOptions } from './metadata';
+import { legalDocument, legalPaths, type LegalPageKind } from '../legal/legal';
 
 /**
  * Published API content for one language. The build reads it once and writes it into plain HTML,
@@ -234,6 +235,22 @@ export function booksContent(locale: Locale, books: FavoriteBook[] = []) {
     ${books.map((book) => `<article><h2>${escapeHtml(book.title)}</h2>${paragraphs(book.author)}${paragraphs(book.notes)}</article>`).join('\n')}`;
 }
 
+/** Impressum or Datenschutzerklärung, the same text as the React page (pages/LegalPage.tsx). */
+export function legalContent(kind: LegalPageKind, locale: Locale) {
+  const document = legalDocument(kind, locale);
+  const sections = document.sections.map(
+    (section) =>
+      `<section><h2>${escapeHtml(section.heading)}</h2>${
+        section.lines ? `<address>${section.lines.map(escapeHtml).join('<br />')}</address>` : ''
+      }${(section.paragraphs ?? []).map((text) => `<p>${escapeHtml(text)}</p>`).join('')}${list(
+        (section.items ?? []).map(escapeHtml),
+      )}</section>`,
+  );
+  return `<h1>${escapeHtml(document.title)}</h1>${document.note ? `<p>${escapeHtml(document.note)}</p>` : ''}
+    ${sections.join('\n    ')}
+    <p>${escapeHtml(document.updated)}</p>`;
+}
+
 /** Shown (with HTTP 404) for any URL that is not a page of this site. Never indexed. */
 export function notFoundContent() {
   return `<h1>Page not found</h1>
@@ -276,6 +293,8 @@ export function renderPage(
   const base = `/${options.locale}`;
   const navigation = `<nav aria-label="Language"><a href="/en" lang="en">English</a> · <a href="/de" lang="de">Deutsch</a> · <a href="/fa" lang="fa">فارسی</a></nav>
     <nav><a href="${base}">${copy.homeLabel}</a> · <a href="${base}/projects">${copy.projectsLabel}</a> · <a href="${base}/resume">${copy.resumeLabel}</a> · <a href="${base}/books">${copy.booksLabel}</a></nav>`;
+  const ui = messages[options.locale];
+  const legalLinks = `<nav aria-label="Legal"><a href="${base}/${legalPaths.impressum}">${escapeHtml(ui.legalNotice)}</a> · <a href="${base}/${legalPaths.privacy}">${escapeHtml(ui.privacy)}</a></nav>`;
 
   return template
     .replace(
@@ -288,7 +307,8 @@ export function renderPage(
     )
     .replace(
       '<div id="root"></div>',
-      () => `<div id="root"><main class="static-content">${navigation}${content}</main></div>`,
+      () =>
+        `<div id="root"><main class="static-content">${navigation}${content}${legalLinks}</main></div>`,
     );
 }
 
