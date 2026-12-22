@@ -38,7 +38,7 @@ server {
     }
 
     # Only real app routes fall back to the React shell.
-    location ~ ^/(en|de|fa)(/(projects|resume|books)|/projects/[0-9]+|/sections/[a-z0-9-]+)?/?$ {
+    location ~ ^/(en|de|fa)(/(projects|resume|books|impressum|datenschutz)|/projects/[0-9]+|/sections/[a-z0-9-]+)?/?$ {
         try_files $uri/index.html $uri /spa.html;
     }
 

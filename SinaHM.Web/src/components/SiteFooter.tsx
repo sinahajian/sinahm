@@ -4,6 +4,7 @@ import { Leaf } from 'lucide-react';
 import { useLocale } from '../i18n/LocaleProvider';
 import { usePreferences } from '../hooks/usePreferences';
 import { useSections } from '../hooks/usePortfolio';
+import { legalPaths } from '../legal/legal';
 
 export function SiteFooter() {
   const { locale, t } = useLocale();
@@ -42,6 +43,8 @@ export function SiteFooter() {
               </Link>
             ))}
           <Link to={`/${locale}#contact`}>{t('contact')}</Link>
+          <Link to={`/${locale}/${legalPaths.impressum}`}>{t('legalNotice')}</Link>
+          <Link to={`/${locale}/${legalPaths.privacy}`}>{t('privacy')}</Link>
           <a href="#main">{t('top')}</a>
         </div>
       </div>

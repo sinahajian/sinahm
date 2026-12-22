@@ -122,6 +122,11 @@ export const fa: Messages = {
   notFoundText: 'ممکن است جابه‌جا شده باشد یا در دسترس نباشد.',
   profileError: 'اطلاعات پروفایل موقتاً در دسترس نیست.',
   profileRetry: 'دریافت دوباره پروفایل',
+  legalNotice: 'اطلاعات قانونی (Impressum)',
+  privacy: 'حریم خصوصی',
+  privacyNoticeText:
+    'این سایت از کوکی و ردیابی استفاده نمی‌کند. تنظیمات شما فقط در مرورگرتان می‌ماند.',
+  privacyNoticeOk: 'متوجه شدم',
   top: 'بازگشت به بالا',
   Planned: 'برنامه‌ریزی‌شده',
   InProgress: 'در حال انجام',

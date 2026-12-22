@@ -120,6 +120,11 @@ export const en = {
   notFoundText: 'It may have moved or is not available in the portfolio.',
   profileError: 'Profile details are temporarily unavailable.',
   profileRetry: 'Reload profile',
+  legalNotice: 'Legal notice',
+  privacy: 'Privacy policy',
+  privacyNoticeText:
+    'This site uses no cookies and no tracking. Your settings stay in your browser.',
+  privacyNoticeOk: 'OK',
   top: 'Back to top',
   Planned: 'Planned',
   InProgress: 'In progress',
