@@ -1,5 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import type { ContactAdmin, CreatedResponse, SaveContactRequest } from '../contracts';
+import type {
+  AppAdmin,
+  ContactAdmin,
+  CreatedResponse,
+  SaveAppRequest,
+  SaveContactRequest,
+} from '../contracts';
 import { adminRequest } from './client';
 
 /** CRUD for one /api/admin/{path} resource, with its cache keys. */
@@ -31,6 +37,7 @@ export function createAdminResource<TDto extends { id: number }, TSave>(
 }
 
 export const contactsResource = createAdminResource<ContactAdmin, SaveContactRequest>('contacts');
+export const appsResource = createAdminResource<AppAdmin, SaveAppRequest>('apps');
 
 export function useResourceList<TDto extends { id: number }, TSave>(
   resource: AdminResource<TDto, TSave>,

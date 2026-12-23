@@ -30,6 +30,21 @@ export const contactTypes = [
   'Other',
 ] as const;
 
+/** Apps/AppContracts.cs. Version codes are whole numbers; latest must be at least minimum supported. */
+export interface SaveAppRequest {
+  name: string;
+  platform: string;
+  appIdentifier: string;
+  latestVersionCode: number;
+  minimumSupportedVersionCode: number;
+  updateMessage: string;
+  storeUrl: string;
+}
+export type AppAdmin = AdminDto<SaveAppRequest>;
+
+/** Domain/Enums/AppPlatform.cs */
+export const appPlatforms = ['Android', 'iOS'] as const;
+
 export interface LoginRequest {
   userName: string;
   password: string;

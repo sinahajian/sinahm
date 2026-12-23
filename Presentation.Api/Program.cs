@@ -44,6 +44,7 @@ app.UseAuthorization();
 app.UseRateLimiter();
 
 app.MapHealthChecks("/health");
+app.MapAppEndpoints();
 app.MapPublicEndpoints();   // queries – everyone
 app.MapAuthEndpoints();     // login
 app.MapAdminEndpoints();    // commands – JWT required

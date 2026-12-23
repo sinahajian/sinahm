@@ -13,6 +13,7 @@ namespace SinaHM.Data;
 /// </summary>
 public class SinaHMDbContext(DbContextOptions<SinaHMDbContext> options, IOptions<ContentPublishingOptions>? publishing = null, TimeProvider? clock = null) : DbContext(options)
 {
+    public DbSet<App> Apps => Set<App>();
     public DbSet<ContentPublishedEvent> ContentPublishedEvents => Set<ContentPublishedEvent>();
 
     public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
