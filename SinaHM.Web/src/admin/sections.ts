@@ -1,5 +1,5 @@
 import { contentSections } from './pages/contentSchema';
-import { AtSign, Users, KeyRound, type LucideIcon } from 'lucide-react';
+import { AtSign, Users, KeyRound, Smartphone, type LucideIcon } from 'lucide-react';
 
 /** The content areas in the sidebar and on the overview. Add one entry per new admin screen. */
 export interface AdminSection {
@@ -17,6 +17,12 @@ export const adminSections: AdminSection[] = [
     description: `Manage ${section.label.toLowerCase()}${section.translated.length ? ' and translations' : ''}.`,
     icon: AtSign,
   })),
+  {
+    path: 'apps',
+    label: 'Apps',
+    description: 'Version numbers and update messages for your published mobile apps.',
+    icon: Smartphone,
+  },
   {
     path: 'users',
     label: 'Users',

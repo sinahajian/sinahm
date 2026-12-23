@@ -37,6 +37,7 @@ jobs:
       - run: dotnet build sinahm.sln --configuration Release --no-restore
       - name: Backend checks
         run: |
+          dotnet run --project tests/AppChecks -c Release --no-build
           dotnet run --project tests/ResumeSeedChecks -c Release --no-build -- --unit
           dotnet run --project tests/ResumeSeedChecks -c Release --no-build
           dotnet run --project tests/ContentPublishingChecks -c Release --no-build

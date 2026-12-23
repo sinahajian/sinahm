@@ -15,6 +15,7 @@ public static class DependencyInjection
         services.AddDbContext<SinaHMDbContext>(options => options.UseNpgsql(connectionString));
 
         services.AddScoped<IUnitOfWork, UnitOfWork>();
+        services.AddScoped<IAppRepository, AppRepository>();
         services.AddScoped<ResumeSeeder>();
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<ISupportedLanguageRepository, SupportedLanguageRepository>();

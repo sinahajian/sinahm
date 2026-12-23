@@ -14,8 +14,10 @@ namespace Data.Migrations;
 [DbContext(typeof(SinaHMDbContext))]
 partial class SinaHMDbContextModelSnapshot : ModelSnapshot
 {
-    //(Codex , Cload ) Dont write migration after cammand has finish just say that we need migration
-    public override string LastMigrationId => "20261209120224_AddProfileDisplayName";
+    // If you encounter a merge conflict in the line below, it means you need to
+    // discard one of the migration branches and recreate its migrations on top of
+    // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
+    public override string LastMigrationId => "20261223085631_AddApps";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -72,6 +74,58 @@ partial class SinaHMDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("CreatedAtUtc");
 
                 b.ToTable("ContentPublishedEvents");
+            });
+
+        modelBuilder.Entity("SinaHM.Domain.Entities.App", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
+
+                b.Property<string>("AppIdentifier")
+                    .IsRequired()
+                    .HasMaxLength(255)
+                    .HasColumnType("character varying(255)");
+
+                b.Property<long>("LatestVersionCode")
+                    .HasColumnType("bigint");
+
+                b.Property<long>("MinimumSupportedVersionCode")
+                    .HasColumnType("bigint");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(200)
+                    .HasColumnType("character varying(200)");
+
+                b.Property<string>("Platform")
+                    .IsRequired()
+                    .HasMaxLength(10)
+                    .HasColumnType("character varying(10)");
+
+                b.Property<string>("StoreUrl")
+                    .IsRequired()
+                    .HasMaxLength(2048)
+                    .HasColumnType("character varying(2048)");
+
+                b.Property<string>("UpdateMessage")
+                    .IsRequired()
+                    .HasMaxLength(2000)
+                    .HasColumnType("character varying(2000)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("AppIdentifier", "Platform")
+                    .IsUnique();
+
+                b.ToTable("Apps", t =>
+                    {
+                        t.HasCheckConstraint("CK_Apps_Platform", "\"Platform\" IN ('Android', 'iOS')");
+
+                        t.HasCheckConstraint("CK_Apps_Versions", "\"MinimumSupportedVersionCode\" > 0 AND \"LatestVersionCode\" >= \"MinimumSupportedVersionCode\"");
+                    });
             });
 
         modelBuilder.Entity("SinaHM.Domain.Entities.Certification", b =>

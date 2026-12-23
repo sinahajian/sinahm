@@ -23,6 +23,7 @@ public static class DependencyInjection
 
         services.TryAddSingleton(TimeProvider.System);
         services.AddScoped<TranslationService>();
+        services.AddScoped<Features.Apps.IAppService, Features.Apps.AppService>();
 
         foreach (var type in handlerTypes)
         {

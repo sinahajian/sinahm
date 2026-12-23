@@ -6,6 +6,8 @@ import LoginPage from './auth/LoginPage';
 import LogoutPage from './auth/LogoutPage';
 import { RequireAuth } from './auth/RequireAuth';
 import AdminLayout from './layout/AdminLayout';
+import AppEditPage from './pages/apps/AppEditPage';
+import AppsPage from './pages/apps/AppsPage';
 import ContactEditPage from './pages/contacts/ContactEditPage';
 import ContactsPage from './pages/contacts/ContactsPage';
 import { AdminNotFoundPage, AdminRouteError } from './pages/ErrorPages';
@@ -32,6 +34,9 @@ export const adminRoutes: RouteObject[] = [
           { path: 'contacts', element: <ContactsPage /> },
           { path: 'contacts/new', element: <ContactEditPage /> },
           { path: 'contacts/:id', element: <ContactEditPage /> },
+          { path: 'apps', element: <AppsPage /> },
+          { path: 'apps/new', element: <AppEditPage /> },
+          { path: 'apps/:id', element: <AppEditPage /> },
           { path: 'users', element: <UsersPage /> },
           { path: 'users/new', element: <NewUserPage /> },
           { path: 'password', element: <PasswordPage /> },
