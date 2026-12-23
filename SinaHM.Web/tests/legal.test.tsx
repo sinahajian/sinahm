@@ -64,6 +64,19 @@ describe('Impressum, Datenschutzerklärung and privacy notice', () => {
     );
   });
 
+  it('shows the Persian privacy policy in the page and build-time HTML', async () => {
+    openPage('/fa/datenschutz');
+    expect(
+      await screen.findByRole('heading', { name: 'سیاست حفظ حریم خصوصی', level: 1 }),
+    ).toBeTruthy();
+    expect(screen.getByText(/این متن ترجمهٔ فارسی است/)).toBeTruthy();
+    const html = legalContent('privacy', 'fa');
+    for (const section of legalDocument('privacy', 'fa').sections) {
+      expect(screen.getByRole('heading', { name: section.heading })).toBeTruthy();
+      expect(html).toContain(`<h2>${section.heading}</h2>`);
+    }
+  });
+
   it('shows the privacy notice until it is closed, then remembers that', async () => {
     const page = openPage('/de/impressum');
     const notice = await screen.findByRole('complementary', { name: 'Datenschutz' });

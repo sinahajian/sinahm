@@ -18,7 +18,7 @@ services:
       AdminSeed__UserName: ${ADMIN_USERNAME:-}
       AdminSeed__Password: ${ADMIN_PASSWORD:-}
 
-      Database__MigrateOnStartup: "true"
+      Database__MigrateOnStartup: "false"
 
       ContentPublishing__Enabled: ${CONTENT_PUBLISHING_ENABLED:-false}
       ContentPublishing__Repository: ${CONTENT_PUBLISHING_REPOSITORY:-sinahajian/sinahm}

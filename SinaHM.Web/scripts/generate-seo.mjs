@@ -122,7 +122,14 @@ export async function generateSeo(projectDirectory, config) {
       // Impressum and Datenschutzerklärung. noindex keeps the postal address out of search results.
       for (const [kind, title] of [
         ['impressum', locale === 'de' ? 'Impressum' : 'Legal notice'],
-        ['privacy', locale === 'de' ? 'Datenschutzerklärung' : 'Privacy policy'],
+        [
+          'privacy',
+          locale === 'de'
+            ? 'Datenschutzerklärung'
+            : locale === 'fa'
+              ? 'سیاست حفظ حریم خصوصی'
+              : 'Privacy policy',
+        ],
       ]) {
         await writePage(
           { locale, pathname: `/${locale}/${legalPaths[kind]}`, title, noindex: true },
