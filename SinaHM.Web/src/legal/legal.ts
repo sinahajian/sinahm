@@ -49,7 +49,7 @@ export interface LegalSection {
 }
 export interface LegalDocument {
   title: string;
-  /** Shown on the Persian page: the legal text is German (binding) and English. */
+  /** Translation notice for non-German pages. */
   note?: string;
   sections: LegalSection[];
   updated: string;
@@ -265,12 +265,85 @@ function privacy(language: 'de' | 'en'): LegalDocument {
   };
 }
 
+function persianPrivacy(): LegalDocument {
+  const d = legalDetails;
+  return {
+    title: 'سیاست حفظ حریم خصوصی',
+    updated: `آخرین به‌روزرسانی: ${d.updated}`,
+    note: 'این متن ترجمهٔ فارسی است. متن آلمانی این صفحه در نسخهٔ آلمانی سایت ملاک حقوقی است.',
+    sections: [
+      {
+        heading: '۱. مسئول پردازش داده‌ها',
+        lines: [...addressLines('en'), ...contactLines('en')],
+      },
+      {
+        heading: '۲. نکات اصلی',
+        items: [
+          'این وب‌سایت از کوکی استفاده نمی‌کند.',
+          'ابزار تحلیل یا ردیابی، تبلیغات و محتوای جاسازی‌شدهٔ دیگر ارائه‌دهندگان، مانند ویدئو، نقشه یا افزونهٔ شبکه‌های اجتماعی، در سایت وجود ندارد.',
+          'فونت‌ها و تصاویر از سرور همین سایت بارگیری می‌شوند.',
+          'تنظیمات زبان، پوستهٔ روشن یا تیره و حالت سبک فقط در مرورگر شما ذخیره می‌شوند.',
+        ],
+      },
+      {
+        heading: '۳. میزبانی و گزارش‌های سرور',
+        paragraphs: [
+          `میزبان این وب‌سایت ${d.hostingProvider} است. قرارداد پردازش داده مطابق مادهٔ ۲۸ GDPR با ارائه‌دهنده منعقد شده است.`,
+          'در هر بازدید، سرور داده‌های فنی ارسالی مرورگر را پردازش می‌کند: نشانی IP، تاریخ و زمان، نشانی درخواست‌شده، حجم دادهٔ منتقل‌شده، کد وضعیت، صفحهٔ ارجاع‌دهنده و اطلاعات مرورگر و سیستم‌عامل.',
+          `هدف، نمایش سایت و حفظ امنیت و پایداری آن، از جمله مقابله با حملات است. مبنای قانونی، مادهٔ ۶ بند ۱ قسمت f از GDPR و منفعت مشروع در همین اهداف است. گزارش‌ها حداکثر پس از ${d.logRetentionDays} روز حذف می‌شوند، مگر اینکه بررسی یک رخداد امنیتی به نگهداری طولانی‌تر نیاز داشته باشد.`,
+        ],
+      },
+      {
+        heading: '۴. ذخیره‌سازی در مرورگر بدون کوکی',
+        paragraphs: [
+          'برای حفظ تنظیمات در بازدید بعدی، زبان (sinahm-locale)، پوسته (sinahm-theme)، حالت سبک (sinahm-lightweight) و بسته‌شدن اطلاعیهٔ حریم خصوصی (sinahm-privacy-notice) در localStorage مرورگر ذخیره می‌شوند. این مقادیر از مرورگر شما خارج نمی‌شوند و به سرور ارسال نمی‌شوند.',
+          'این ذخیره‌سازی برای عملکردی که درخواست کرده‌اید ضروری است (§ 25 Abs. 2 Nr. 2 TDDDG). می‌توانید این داده‌ها را هر زمان از تنظیمات مرورگر پاک کنید.',
+        ],
+      },
+      {
+        heading: '۵. تماس از طریق ایمیل',
+        paragraphs: [
+          'اگر ایمیل بفرستید، نشانی ایمیل و پیام شما برای پاسخ‌گویی پردازش می‌شود. اگر درخواست شما به قراردادی مربوط باشد، مانند پیشنهاد شغلی، مبنای قانونی مادهٔ ۶ بند ۱ قسمت b از GDPR و در غیر این صورت قسمت f همان بند است. پس از رسیدگی به درخواست، داده‌ها حذف می‌شوند، مگر اینکه الزام قانونی برای نگهداری وجود داشته باشد.',
+        ],
+      },
+      {
+        heading: '۶. پیوند به وب‌سایت‌های دیگر',
+        paragraphs: [
+          'پیوندهای GitHub، LinkedIn یا ORCID پیوندهای معمولی هستند. تنها با کلیک روی آن‌ها داده به ارائه‌دهندهٔ مربوط منتقل می‌شود و پس از آن سیاست حریم خصوصی همان ارائه‌دهنده اعمال می‌شود.',
+        ],
+      },
+      {
+        heading: '۷. حقوق شما',
+        items: [
+          'دسترسی به داده‌های ذخیره‌شدهٔ خود (مادهٔ ۱۵ GDPR).',
+          'اصلاح و حذف داده‌ها (مواد ۱۶ و ۱۷ GDPR).',
+          'محدودکردن پردازش (مادهٔ ۱۸ GDPR).',
+          'انتقال‌پذیری داده‌ها (مادهٔ ۲۰ GDPR).',
+          'اعتراض به پردازش مبتنی بر مادهٔ ۶ بند ۱ قسمت f از GDPR (مادهٔ ۲۱).',
+          'شکایت نزد مرجع نظارت بر حفاظت از داده‌ها (مادهٔ ۷۷ GDPR)، برای نمونه مسئول حفاظت از داده‌ها و آزادی اطلاعات ایالت نوردراین وستفالن (www.ldi.nrw.de).',
+        ],
+      },
+      {
+        heading: '۸. رمزگذاری',
+        paragraphs: ['ارتباط با این وب‌سایت با TLS (HTTPS) رمزگذاری می‌شود.'],
+      },
+      {
+        heading: '۹. اختیاری‌بودن ارائهٔ داده و نبود تصمیم‌گیری خودکار',
+        paragraphs: [
+          'الزامی به ارائهٔ داده‌های شخصی ندارید؛ بااین‌حال بدون داده‌های فنی ضروری اتصال، نمایش سایت ممکن نیست. تصمیم‌گیری خودکار یا پروفایل‌سازی انجام نمی‌شود.',
+        ],
+      },
+    ],
+  };
+}
+
 const persianNote =
   'این صفحه به زبان انگلیسی است. متن آلمانی این صفحه (در نسخهٔ آلمانی سایت) ملاک حقوقی است.';
 const englishNote = 'Translation for convenience. The German version is legally binding.';
 
-/** The page in the visitor's language: German, English, or English with a note on the Persian site. */
+/** Localized legal text, with a translation notice where applicable. */
 export function legalDocument(kind: LegalPageKind, locale: Locale): LegalDocument {
+  if (kind === 'privacy' && locale === 'fa') return persianPrivacy();
   const language = locale === 'de' ? 'de' : 'en';
   const document = kind === 'impressum' ? impressum(language) : privacy(language);
   return {
